@@ -95,7 +95,7 @@ h1,h2,h3,h4{line-height:1.22;margin:0;letter-spacing:-.01em}
 .hero-mapa{position:relative}
 .hero-mapa svg{width:100%;height:auto;max-height:470px;display:block}
 .hero-mapa figcaption{font-size:12px;color:#bfbfbf;text-align:center;margin-top:4px}
-.cifras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:-30px;position:relative;z-index:2}
+.cifras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:-30px;position:relative;z-index:2}
 .cifra{background:#fff;border:1px solid var(--borde);border-radius:var(--r);padding:16px 18px;box-shadow:var(--sombra)}
 .cifra b{display:block;font-size:28px;font-weight:750;letter-spacing:-.02em;color:var(--tinta)}
 .cifra span{font-size:13.5px;color:var(--tinta2)}
@@ -201,7 +201,7 @@ svg.mapa .hx:hover{stroke:#262626;stroke-width:1.2}
 .modal .caja{position:relative}
 .modal .caja>.cerrar{top:16px;right:16px}
 /* Alertas */
-.datos-alerta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.datos-alerta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
 .tipos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .tipo{padding:16px;display:flex;flex-direction:column;gap:8px}
 .tipo h3{font-size:16px}
@@ -333,7 +333,7 @@ details.plegable .dentro{padding:0 16px 16px}
 @keyframes carga{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
 @media (max-width:1020px){
  .hero .cont{grid-template-columns:1fr}.hero-mapa{display:none}
- .cifras,.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
  .planes{grid-template-columns:repeat(2,minmax(0,1fr))}
  .pasos{grid-template-columns:1fr}
  .tipos,.mini-lista{grid-template-columns:1fr 1fr}
@@ -353,7 +353,7 @@ details.plegable .dentro{padding:0 16px 16px}
  .filtros{top:96px}
  .hero h1{font-size:31px}.hero p.lead{font-size:16px}
  .sec-cab h1{font-size:25px}
- .tres,.tipos,.mini-lista,.encargo,.graficos,.dos,.datos-alerta,.pasos{grid-template-columns:1fr}
+ .tres,.tipos,.mini-lista,.encargo,.graficos,.dos,.datos-alerta,.pasos,.cifras{grid-template-columns:1fr}
  .planes{grid-template-columns:1fr}
  .res{grid-template-columns:44px 1fr;gap:10px;padding:12px}
  .res .forma{width:44px;height:44px}.res .forma svg{width:36px;height:36px}
@@ -768,12 +768,10 @@ function iniInicio(){
  $("#pruebasHero").innerHTML="Pruebe:"+pruebas.filter(x=>x[0]).map(([q])=>` <button type="button" data-q="${esc(q)}">${esc(q)}</button>`).join("");
  $("#pruebasHero").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(b)buscarDesde(b.dataset.q)});
  $("#fHero").addEventListener("submit",e=>{e.preventDefault();buscarDesde($("#qHero").value)});
- const conT=P.filter(p=>p.dias!=null),en6=conT.filter(p=>p.dias<=180).length;
  $("#cifrasInicio").innerHTML=[
   [miles(P.length),"petitorios mineros publicados desde 2013","petitorio"],
   [miles(P12.length),"en los últimos doce meses","ultimos12"],
-  [miles(C.length),"concesiones otorgadas en las listas publicadas","otorgada"],
-  [pct(en6,conT.length)+NB+"%","de los petitorios se publica dentro de los seis meses de presentado","tiempo"]
+  [miles(C.length),"concesiones otorgadas en las listas publicadas","otorgada"]
  ].map(([b,s,g])=>`<div class="cifra"><b>${b}</b><span>${s} ${ayuda(g)}</span></div>`).join("");
  const ult=P.filter(p=>p.f===ULT);
  $("#ultimoTxt").innerHTML=`El ${fDia(ULT)} se publicaron ${plural(ult.length,"petitorio minero","petitorios mineros")}. Estos son algunos.`;
@@ -910,8 +908,8 @@ function qr(t){let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;let g="";fo
 /* ====================================================================== ALERTAS */
 const SIM={tipo:"zona",disp:"cel"};let ALE=false;
 function iniAlertas(){if(ALE)return;ALE=true;
- const d12=masDias(ULT,-364),P12=P.filter(p=>p.f>=d12),dd=new Set(P12.map(p=>p.f)).size,t12=P12.filter(p=>p.dias!=null),m30=t12.filter(p=>p.dias>30).length;
- $("#datosAlerta").innerHTML=[[miles(P12.length),`petitorios mineros se publicaron en los últimos doce meses ${ayuda("ultimos12")}`],[miles(Math.round(P12.length/dd)),"por cada día con publicaciones, en promedio"],[`${pct(m30,t12.length)} de cada 100`,`se publicaron más de 30 días después de presentados ${ayuda("tiempo")}`]].map(([b,s])=>`<div class="cifra"><b>${b}</b><span>${s}</span></div>`).join("");
+ const d12=masDias(ULT,-364),P12=P.filter(p=>p.f>=d12),dd=new Set(P12.map(p=>p.f)).size;
+ $("#datosAlerta").innerHTML=[[miles(P12.length),`petitorios mineros se publicaron en los últimos doce meses ${ayuda("ultimos12")}`],[miles(Math.round(P12.length/dd)),"por cada día con publicaciones, en promedio"]].map(([b,s])=>`<div class="cifra"><b>${b}</b><span>${s}</span></div>`).join("");
  pintarTipos();
  $("#tipos").addEventListener("click",e=>{const b=e.target.closest("[data-ej]");if(b)abrirModal(`<h2>${esc(b.dataset.tit)}</h2><p class="nota" style="margin-top:0">Correo de ejemplo armado con avisos reales. No se envió a nadie.</p><div class="escritorio" style="margin-top:12px"><div class="barra-v"><i></i><i></i><i></i></div>${EJEMPLOS[b.dataset.ej]().html}</div>`,true)});
  /* simulador */

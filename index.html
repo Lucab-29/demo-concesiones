@@ -397,10 +397,8 @@ details.plegable .dentro{padding:0 16px 16px}
  <nav class="nav" aria-label="Secciones">
   <a href="#inicio" data-v="inicio">Inicio</a>
   <a href="#buscar" data-v="buscar">Buscar<span class="largo"> avisos</span></a>
-  <a href="#alertas" data-v="alertas">Alertas</a>
-  <a href="#mercado" data-v="mercado">Mercado</a>
+  <a href="#alertas" data-v="alertas">Alertas y planes</a>
   <a href="#infografias" data-v="infografias">Infografías</a>
-  <a href="#planes" data-v="planes">Planes</a>
  </nav>
  <a class="btn" href="#alertas-prueba" data-ir="alertas-prueba">Crear alerta gratis</a>
 </div></header>
@@ -427,13 +425,23 @@ details.plegable .dentro{padding:0 16px 16px}
    <div class="mini-lista" id="ultimos"></div>
    <p style="margin:14px 0 0"><button class="enlace" type="button" data-ir="buscar">Ver todos los avisos →</button></p>
   </div>
+  <div class="bloque" id="inicio-estadisticas">
+   <h2>Estadísticas principales</h2>
+   <p class="sub">Cuántos petitorios se publican, dónde y quién los pide. Cada gráfico se descarga como imagen, con su fuente.</p>
+   <div class="selects" style="margin:0 0 14px">
+    <select id="mPer" aria-label="Periodo"></select><select id="mDep" aria-label="Departamento"></select>
+    <span class="nota" id="mNota" style="margin:0"></span>
+   </div>
+   <div class="kpis" id="kpis"></div>
+   <div class="graficos" id="graficos"></div>
+  </div>
   <div class="bloque">
    <h2>Qué puede hacer aquí</h2>
-   <p class="sub">Cuatro usos, cada uno en su sección.</p>
+   <p class="sub">Cuatro usos de la plataforma.</p>
    <div class="tres cuatro">
     <a class="tarj camino" href="#buscar" data-ir="buscar"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><h3>Encontrar un aviso</h3><p>Por nombre, empresa, lugar o código. Cada resultado tiene su ficha con las fechas del trámite y el PDF oficial.</p><em>Buscar avisos →</em></a>
     <a class="tarj camino" href="#alertas" data-ir="alertas"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 1112 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 004 0"/></svg></span><h3>Enterarse sin revisar el diario</h3><p>Una alerta le escribe cuando se publica un petitorio en su zona, cerca de su derecho o de una empresa que sigue.</p><em>Ver las alertas →</em></a>
-    <a class="tarj camino" href="#mercado" data-ir="mercado"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3>Entender el mercado</h3><p>Dónde se pide más, quién lo pide y cuánto tarda la publicación, con gráficos que se pueden descargar.</p><em>Ver el mercado →</em></a>
+    <a class="tarj camino" href="#inicio-estadisticas" data-ir="inicio-estadisticas"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3>Entender el mercado</h3><p>Dónde se pide más y quién lo pide, con gráficos que se pueden descargar.</p><em>Ver las estadísticas →</em></a>
     <a class="tarj camino" href="#infografias" data-ir="infografias"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h3M8 17v-2M12 17v-4M16 17v-6"/></svg></span><h3>Compartir y explicar</h3><p>Una infografía de su departamento, o una guía para entender un aviso, lista para enviar por celular o presentar.</p><em>Ver las infografías →</em></a>
    </div>
   </div>
@@ -489,7 +497,7 @@ details.plegable .dentro{padding:0 16px 16px}
 
 <!-- ================================================================ ALERTAS -->
 <section class="vista" id="v-alertas" aria-label="Alertas">
- <div class="cont sec-cab"><div class="kicker">Alertas por correo</div><h1>Sepa qué se pide cerca de usted, sin revisar el diario</h1>
+ <div class="cont sec-cab"><div class="kicker">Alertas y planes</div><h1>Sepa qué se pide cerca de usted, sin revisar el diario</h1>
   <p>Le escribimos cuando se publica un petitorio minero en su zona, cerca de su derecho o a nombre de una empresa que usted sigue. Con el enlace al documento oficial.</p>
   <div class="datos-alerta" id="datosAlerta"></div>
  </div>
@@ -524,49 +532,9 @@ details.plegable .dentro{padding:0 16px 16px}
    <p class="sub" id="casoTxt"></p>
    <div class="tarj compara" id="caso"></div>
   </div>
-  <div class="bloque">
-   <h2>Preguntas sobre las alertas</h2>
-   <div class="tarj faq" style="padding:4px 18px" id="faqAlertas"></div>
-  </div>
- </div>
-</section>
-
-<!-- ================================================================ MERCADO -->
-<section class="vista" id="v-mercado" aria-label="Mercado">
- <div class="cont sec-cab"><div class="kicker">Indicadores públicos</div><h1>El mercado de petitorios mineros</h1>
-  <p>Cuántos petitorios se publican, dónde, quién los pide y cuánto tarda su publicación. Cada gráfico se descarga como imagen, con su fuente.</p></div>
- <div class="filtros"><div class="cont"><div class="selects" style="margin-top:0">
-  <select id="mPer" aria-label="Periodo"></select><select id="mDep" aria-label="Departamento"></select>
-  <span class="nota" id="mNota" style="margin:0"></span>
- </div></div></div>
- <div class="cont" style="padding-top:16px">
-  <div class="kpis" id="kpis"></div>
-  <div class="graficos" id="graficos"></div>
- </div>
-</section>
-
-<!-- ================================================================ INFOGRAFÍAS -->
-<section class="vista" id="v-infografias" aria-label="Infografías">
- <div class="cont sec-cab"><div class="kicker">Gratis para todos</div><h1>Infografías para compartir</h1>
-  <p>Elija un tema y descargue la imagen para enviarla por celular, imprimirla o ponerla en una presentación. Las cifras salen de los avisos publicados y los nombres de personas naturales nunca aparecen.</p></div>
- <div class="cont inf-grid">
-  <div class="tarj panel">
-   <span class="lbl">1. Elija el tema</span><div class="inf-temas" id="infTemas" role="group" aria-label="Tema de la infografía"></div>
-   <div class="campo" id="infCDep"><label for="infDep">Departamento</label><select id="infDep"></select></div>
-   <div class="campo" id="infCEmp"><label for="infEmp">Empresa</label><select id="infEmp"></select></div>
-   <div class="campo" id="infCPer"><label for="infPer">Periodo</label><select id="infPer"></select></div>
-   <div class="campo"><label for="infFmt">2. Elija la forma</label><select id="infFmt"><option value="v">Vertical, para el celular o para imprimir</option><option value="h">Horizontal, para una presentación</option></select></div>
-   <button class="btn" type="button" id="infPng">3. Descargar la imagen</button>
-  </div>
-  <div class="inf-vista" id="infVista"></div>
- </div>
-</section>
-
-<!-- ================================================================ PLANES -->
-<section class="vista" id="v-planes" aria-label="Planes">
- <div class="cont sec-cab"><div class="kicker">Planes</div><h1>Pague solo por lo que le ahorra tiempo</h1>
-  <p>Buscar, leer y descargar los avisos oficiales es gratis siempre. Los planes agregan avisos más rápidos, vigilancia alrededor de sus derechos y herramientas para quien trabaja con muchos derechos.</p></div>
- <div class="cont">
+  <div class="bloque" id="alertas-planes">
+   <h2>Planes: pague solo por lo que le ahorra tiempo</h2>
+   <p class="sub">Buscar, leer y descargar los avisos oficiales es gratis siempre. Los planes agregan avisos más rápidos, vigilancia alrededor de sus derechos y herramientas para quien trabaja con muchos derechos.</p>
   <p class="quiz-tit">¿Cuál es su caso? Elija uno y le marcamos el plan que le conviene.</p>
   <div class="quiz" id="quiz" role="group" aria-label="¿Cuál es su caso?"></div>
   <div class="planes" id="planes"></div>
@@ -588,12 +556,32 @@ details.plegable .dentro{padding:0 16px 16px}
     <div id="regLado"></div>
    </div>
   </div>
+  </div>
   <div class="bloque">
    <h2>Preguntas frecuentes</h2>
-   <div class="tarj faq" style="padding:4px 18px" id="faqPlanes"></div>
+   <div class="tarj faq" style="padding:4px 18px" id="faqAlertas"></div>
+   <div class="tarj faq" style="padding:4px 18px;margin-top:12px" id="faqPlanes"></div>
   </div>
  </div>
 </section>
+
+<!-- ================================================================ INFOGRAFÍAS -->
+<section class="vista" id="v-infografias" aria-label="Infografías">
+ <div class="cont sec-cab"><div class="kicker">Gratis para todos</div><h1>Infografías para compartir</h1>
+  <p>Elija un tema y descargue la imagen para enviarla por celular, imprimirla o ponerla en una presentación. Las cifras salen de los avisos publicados y los nombres de personas naturales nunca aparecen.</p></div>
+ <div class="cont inf-grid">
+  <div class="tarj panel">
+   <span class="lbl">1. Elija el tema</span><div class="inf-temas" id="infTemas" role="group" aria-label="Tema de la infografía"></div>
+   <div class="campo" id="infCDep"><label for="infDep">Departamento</label><select id="infDep"></select></div>
+   <div class="campo" id="infCEmp"><label for="infEmp">Empresa</label><select id="infEmp"></select></div>
+   <div class="campo" id="infCPer"><label for="infPer">Periodo</label><select id="infPer"></select></div>
+   <div class="campo"><label for="infFmt">2. Elija la forma</label><select id="infFmt"><option value="v">Vertical, para el celular o para imprimir</option><option value="h">Horizontal, para una presentación</option></select></div>
+   <button class="btn" type="button" id="infPng">3. Descargar la imagen</button>
+  </div>
+  <div class="inf-vista" id="infVista"></div>
+ </div>
+</section>
+
 </main>
 
 <footer class="pie"><div class="cont">
@@ -723,30 +711,33 @@ function mapaSVG(lista,o={}){
  return {svg:`<svg class="mapa" viewBox="0 0 ${m.W} ${m.H}" role="img" aria-label="Mapa del Perú con los petitorios"><g>${fondo}</g><g>${hx}</g>${bordes?`<g style="pointer-events:none">${bordes}</g>`:""}</svg>`,ley,c};
 }
 /* ====================================================================== navegación */
-const VISTAS=["inicio","buscar","alertas","mercado","infografias","planes"];let VISTA="";
+const VISTAS=["inicio","buscar","alertas","infografias"];let VISTA="";
+/* Planes está dentro de Alertas y las estadísticas dentro de Inicio: los enlaces viejos llevan a esos bloques */
+const ALIAS={planes:"alertas-planes",mercado:"inicio-estadisticas"},NAVEGA=v=>VISTAS.includes(v)||v in ALIAS;
 /* Dentro de otra página el demo no puede cambiar su dirección: se intenta y, si no se puede, la sección se muestra igual */
 function marcar(t){try{history.pushState(null,"","#"+t)}catch(e){}}
 /* Baja hasta un elemento moviendo solo el demo: scrollIntoView movería también la página donde está incrustado y escondería el menú */
 const bajar=(el,centro)=>{const q=el.getBoundingClientRect(),m=$(".cab").offsetHeight+16;scrollTo({top:Math.max(0,scrollY+q.top-(centro?Math.max(m,(innerHeight-q.height)/2):m)),behavior:"smooth"})};
 function ir(v,ancla){
+ if(v in ALIAS){ancla=ancla||ALIAS[v];v=ALIAS[v].split("-")[0]}
  if(!VISTAS.includes(v))v="inicio";
  if(v!==VISTA){$$(".vista").forEach(s=>s.classList.toggle("activa",s.id==="v-"+v));$$(".nav a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});VISTA=v;
-  ({buscar:iniBuscar,alertas:iniAlertas,mercado:iniMercado,infografias:iniInfografias,planes:iniPlanes,inicio:()=>{}})[v]()}
+  ({buscar:iniBuscar,alertas:()=>{iniAlertas();iniPlanes()},infografias:iniInfografias,inicio:()=>{}})[v]()}
  const el=ancla&&document.getElementById(ancla);if(el)setTimeout(()=>bajar(el),60);else scrollTo({top:0});
 }
-function desdeHash(){const h=location.hash.slice(1);const v=h.split("-")[0];ir(VISTAS.includes(v)?v:"inicio",h.includes("-")?h:null)}
+function desdeHash(){const h=location.hash.slice(1);const v=h.split("-")[0];ir(NAVEGA(v)?v:"inicio",h.includes("-")?h:null)}
 addEventListener("hashchange",desdeHash);addEventListener("popstate",desdeHash);
-document.addEventListener("click",e=>{const el=e.target.closest('[data-ir],a[href^="#"]');if(!el||el.hasAttribute("data-ficha")||el.hasAttribute("data-plan"))return;const t=el.dataset.ir||el.getAttribute("href").slice(1);const v=t.split("-")[0];if(!VISTAS.includes(v))return;e.preventDefault();
+document.addEventListener("click",e=>{const el=e.target.closest('[data-ir],a[href^="#"]');if(!el||el.hasAttribute("data-ficha")||el.hasAttribute("data-plan"))return;const t=el.dataset.ir||el.getAttribute("href").slice(1);const v=t.split("-")[0];if(!NAVEGA(v))return;e.preventDefault();
  marcar(t);ir(v,t.includes("-")?t:null)});
 /* ====================================================================== rol del demo */
 $("#rol").addEventListener("change",e=>{ROL=+e.target.value;refrescarRol()});
 function pintarRol(){const b=$("#rolbar");b.classList.remove("oculto");b.classList.remove("nuevo");void b.offsetWidth;b.classList.add("nuevo");
  const B=(t,a)=>`<button type="button" data-rol="${a}">${t}</button>`,titular=B("Quién pide cerca de un derecho","vecino")+B("Constancia incluida","constancia"),prof=B("Descargar resultados en Excel","excel")+B("Seguir a una empresa","empresa");
  $("#rolTxt").innerHTML=ROL===0?`<span><b>Vista de visitante.</b> Busca y lee todo gratis. Las funciones de los planes aparecen con un candado.</span>`
-  :`<span><b>Ahora ve la plataforma como ${ROL===1?"usuario gratuito":"Plan "+NOMBRE_PLAN[ROL]}.</b> Pulse para probar lo que se activó:</span>`+(ROL===1?B("Su alerta semanal","alerta"):titular+(ROL>2?prof:"")+(ROL>3?B("Empresas más activas","tablero"):""))}
+  :`<span><b>Ahora ve la plataforma como ${ROL===1?"usuario gratuito":"Plan "+NOMBRE_PLAN[ROL]}.</b> Pulse para probar lo que se activó:</span>`+(ROL===1?B("Su alerta semanal","alerta"):titular+(ROL>2?prof:""))}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-rol]");if(!b)return;const a=b.dataset.rol;cerrarTodo();
  if(a==="alerta"){marcar("alertas-prueba");ir("alertas","alertas-prueba")}else if(a==="vecino")abrirFicha("p:"+EJ.vecino.suyo);else if(a==="constancia")abrirModal(constanciaHTML(P[EJ.vecino.nuevo]),true);
- else if(a==="excel"){marcar("buscar");ir("buscar","csvBtn")}else if(a==="empresa"){const e=EMP.get(claveEmp(EJ.empresa.nombre));if(e)abrirFicha("p:"+e.p[e.p.length-1].i)}else if(a==="tablero"){marcar("mercado");ir("mercado","g-empresas")}});
+ else if(a==="excel"){marcar("buscar");ir("buscar","csvBtn")}else if(a==="empresa"){const e=EMP.get(claveEmp(EJ.empresa.nombre));if(e)abrirFicha("p:"+e.p[e.p.length-1].i)}});
 function refrescarRol(){pintarRol();if(BUS.listo)pintarBuscar(false);if(MER.listo)pintarMercado();if(FICHA_ACTUAL)abrirFicha(FICHA_ACTUAL,true);pintarPlanesRol()}
 function bloqueado(f,txt){const pl=planDe(f);return `<div class="bloqueo">${ICO.lock}<span><b>${esc(txt)}</b> Está en el Plan ${esc(PL.planes.find(x=>x.clave===pl).nombre)}.</span><button class="enlace" type="button" data-plan="${pl}">Ver el plan</button></div>`}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-plan]");if(!b)return;e.preventDefault();cerrarTodo();marcar("planes");ir("planes");setTimeout(()=>destacar(b.dataset.plan),120)});
@@ -760,7 +751,7 @@ $("#abrirAcerca").addEventListener("click",()=>abrirModal(`<h2>Qué es real y qu
  <p>Este demo funciona sin internet, con los avisos que la página de Concesiones Mineras de El Peruano publicó entre enero de 2013 y el ${fLarga(ULT)}.</p>
  <div class="dos"><div><h3 style="font-size:15px;margin:8px 0">Real</h3><ul>
   <li>Los ${miles(P.length)} petitorios, las ${miles(C.length)} concesiones otorgadas y los demás avisos, con sus fechas, lugares y áreas.</li>
-  <li>Los enlaces a los PDF oficiales de El Peruano.</li><li>Todas las cifras y gráficos del mercado.</li>
+  <li>Los enlaces a los PDF oficiales de El Peruano.</li><li>Todas las cifras y gráficos de las estadísticas.</li>
   <li>Los correos de ejemplo: se arman con avisos que de verdad se publicaron.</li></ul></div>
  <div><h3 style="font-size:15px;margin:8px 0">Simulado</h3><ul>
   <li>El registro, el envío de correos y los pagos: no se guarda ni se envía nada.</li>
@@ -793,7 +784,7 @@ function iniInicio(){
   <div class="burb"><small>Alertas El Peruano · lunes</small><b>Resumen semanal de su zona</b><br>Los petitorios publicados la semana anterior, con su PDF.</div>`;
  const t=PL.planes.find(x=>x.clave==="titular");
  $("#franjaPlanes").innerHTML=`<div><h3>Gratis para empezar. Su derecho protegido por S/${NB}1 al día.</h3><p>El Plan Titular cuesta S/${NB}${miles(t.precio)} al año, IGV incluido, y avisa si alguien pide un área cerca de sus derechos.</p></div><a class="btn" href="#planes" data-ir="planes">Ver los planes</a>`;
- topo();
+ topo();iniMercado();
 }
 function tarjetaMini(p){return `<div class="tarj res" style="grid-template-columns:44px 1fr" data-ficha="p:${p.i}" tabindex="0" role="button"><div class="forma" style="width:44px;height:44px">${formaSVG(p.v)}</div><div><h3 style="font-size:15px">${esc(p.n)}</h3><div class="meta"><span>${esc(lugarCorto(p))}</span><span>${esc(area(p))}</span></div></div></div>`}
 function topo(){const s=$("#topo");const w=1400,h=620;let g="";
@@ -1050,7 +1041,7 @@ function pintarMercado(){
  const G=[];
  G.push(grafSerie(L,a,b,dep));
  G.push(grafMapa(L,dep));G.push(grafDeps(L,dep));
- G.push(grafTiempo(dep));G.push(grafQuien(L));G.push(grafEmpresas(L,L0));
+ G.push(grafQuien(L));
  $("#graficos").innerHTML=G.join("");
 }
 const FUENTE="Fuente: avisos de la página de Concesiones Mineras del Diario Oficial El Peruano. Elaboración propia.";
@@ -1080,24 +1071,9 @@ function grafDeps(L,dep){const c=new Map();L.forEach(p=>p.dk.forEach(k=>c.set(k,
  const tot=L.length,t3=f.slice(0,3).map(x=>x[0]),top3=L.filter(p=>p.dk.some(k=>t3.includes(k))).length,varios=L.filter(p=>p.dk.length>1).length;
  const idea=!f.length?"No hay petitorios en este periodo.":dep!=null?(varios?`De los ${plural(tot,"petitorio","petitorios")} de ${depNom(dep)}, ${miles(varios)} ${varios===1?"abarca":"abarcan"} también otro departamento.`:`Ningún petitorio de ${depNom(dep)} abarca otro departamento.`):`${t3.map(depNom).join(", ").replace(/, ([^,]*)$/," y $1")} reúnen el ${pct(top3,tot)}${NB}% de los petitorios. Uno que abarca dos departamentos se cuenta en los dos.`;
  return tarjGraf("deps","Departamentos con más petitorios",idea,`<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Departamentos con más petitorios" font-family="Segoe UI,Arial,sans-serif">${g}</svg>`)}
-function grafTiempo(dep){const T=[["Hasta 90 días",0,90,"#f2d0d2","#262626"],["91 a 180 días",91,180,"#d9545a","#262626"],["181 días a un año",181,365,"#c00000","#fff"],["Más de un año",366,1e9,"#5c0a1e","#fff"]];
- const por=new Map();P.forEach(p=>{if(p.dias==null||(dep!=null&&!p.dk.includes(dep)))return;const y=p.f.slice(0,4);if(!por.has(y))por.set(y,[0,0,0,0]);const a=por.get(y);a[T.findIndex(t=>p.dias>=t[1]&&p.dias<=t[2])]++});
- const ys=[...por.keys()].sort(),W=1000,rh=28,pl=48,H=ys.length*rh+36,ww=W-pl-8;let g="";
- ys.forEach((y,i)=>{const a=por.get(y),n=a.reduce((s,v)=>s+v,0);let x=pl;g+=`<text x="${pl-8}" y="${i*rh+18}" text-anchor="end" font-size="12" fill="#595959">${y}</text>`;
-  a.forEach((v,j)=>{const w=ww*v/n;if(w>0){g+=`<rect x="${x.toFixed(1)}" y="${i*rh+4}" width="${Math.max(0,w-2).toFixed(1)}" height="${rh-8}" fill="${T[j][3]}" data-tip="Publicados en ${y}: ${pct(v,n)} % (${plural(v,"petitorio","petitorios")}) tardó ${T[j][0].toLowerCase()} desde su presentación"/>`;if(w>34)g+=`<text x="${(x+w/2).toFixed(1)}" y="${i*rh+18}" text-anchor="middle" font-size="11" fill="${T[j][4]}" pointer-events="none">${pct(v,n)}${NB}%</text>`}x+=w})});
- const ly=ys.length*rh+12;let lx=pl;T.forEach(t=>{g+=`<rect x="${lx}" y="${ly}" width="12" height="12" rx="2" fill="${t[3]}"/><text x="${lx+17}" y="${ly+10}" font-size="12" fill="#595959">${t[0]}</text>`;lx+=t[0].length*6.6+34});
- const todos=[...por.values()].reduce((s,a)=>s.map((v,j)=>v+a[j]),[0,0,0,0]),n=todos.reduce((s,v)=>s+v,0),ult=por.get(ULT.slice(0,4))||[0,0,0,0],nu=ult.reduce((s,v)=>s+v,0);
- const idea=n?`De 2013 a ${ULT.slice(0,4)}, el ${pct(todos[0]+todos[1],n)}${NB}% de los petitorios${dep!=null?" de "+depNom(dep):""} se publicó dentro de los seis meses de presentado${nu?`; en ${ULT.slice(0,4)}, el ${pct(ult[0]+ult[1],nu)}${NB}%`:""}.`:"No hay petitorios con las dos fechas.";
- return tarjGraf("tiempo","¿Cuánto tarda un petitorio en publicarse?",idea,`<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Tiempo entre la presentación y la publicación, por año" font-family="Segoe UI,Arial,sans-serif">${g}</svg>`,{ancho:true,g:"tiempo",extra:`<p class="nota">Cada barra suma 100 % de los petitorios publicados ese año que traen la fecha de presentación. No depende del periodo elegido arriba.</p>`})}
 function grafQuien(L){const em=L.filter(p=>p.em===1).length,na=L.filter(p=>p.em===0).length,sd=L.length-em-na,W=520,H=86,tot=Math.max(1,L.length);let x=0,g="";
  [[em,"#595959","Empresas"],[na,"#d9a0a5","Personas naturales"],[sd,"#d9d9d9","Sin dato legible"]].forEach(([v,c,t],i)=>{const w=W*v/tot;if(w>0)g+=`<rect x="${x.toFixed(1)}" y="4" width="${Math.max(0,w-2).toFixed(1)}" height="30" rx="4" fill="${c}" data-tip="${t}: ${plural(v,"petitorio","petitorios")} (${pct(v,tot)} %)"/>`;x+=w;g+=`<rect x="${i*175}" y="52" width="12" height="12" rx="2" fill="${c}"/><text x="${i*175+17}" y="62" font-size="12" fill="#595959">${t} ${pct(v,tot)}${NB}%</text>`});
  return tarjGraf("quien","Quién solicita",`${pct(em,tot)}${NB}% de los petitorios es de empresas y ${pct(na,tot)}${NB}% de personas naturales.`,`<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Quién solicita" font-family="Segoe UI,Arial,sans-serif">${g}</svg>`,{g:"titular"})}
-function grafEmpresas(L,L0){const c=new Map(),c0=new Map();L.forEach(p=>p.ek.forEach(k=>c.set(k,(c.get(k)||0)+1)));L0.forEach(p=>p.ek.forEach(k=>c0.set(k,(c0.get(k)||0)+1)));
- const f=[...c.entries()].sort((a,b)=>b[1]-a[1]).slice(0,8);
- const tabla=`<table class="tabla-m"><thead><tr><th>Empresa</th><th class="num">Petitorios</th><th class="num">Del total</th><th class="num">Periodo anterior</th></tr></thead><tbody>${f.map(([k,n])=>`<tr><td>${esc(EMP.get(k).n)}</td><td class="num">${miles(n)}</td><td class="num">${dec(n/Math.max(1,L.length)*100)}${NB}%</td><td class="num">${!MER.comp?"—":miles(c0.get(k)||0)}</td></tr>`).join("")}</tbody></table>`;
- const abierto=puede("tablero_empresas");
- return `<div class="tarj graf" id="g-empresas"><div class="graf-cab"><h3>Empresas más activas</h3><span class="badge pl-empresa" style="margin-left:auto">Plan Empresa</span></div><p class="idea">Quién pide más áreas y cómo cambió frente al periodo anterior. Las personas naturales no se nombran.</p>
- ${abierto?tabla:`<div class="velado"><div class="borroso" aria-hidden="true">${tabla}</div><div class="tapa">${ICO.lock.replace("<svg",'<svg style="width:22px;height:22px;color:#8a1130"')}<b>El tablero de competidores está en el Plan Empresa.</b><span style="font-size:13.5px;color:var(--tinta2)">Incluye este ranking, las zonas que más crecen y cuatro reportes regionales al año.</span><button class="btn chico" type="button" data-plan="empresa">Ver el Plan Empresa</button></div></div>`}<div class="fuente">${FUENTE}</div></div>`}
 function descargarPNG(id){const card=$("#g-"+id),svg=card.querySelector("svg.ch");if(!svg)return;const vb=svg.viewBox.baseVal,W=1200,esc2=W/vb.width,h=vb.height*esc2;
  const titulo=card.querySelector("h3").textContent.trim(),idea=card.querySelector(".idea").textContent.trim();const pad=48,top=150,H=Math.round(top+h+90);
  const clon=svg.cloneNode(true);clon.removeAttribute("class");clon.setAttribute("x",pad);clon.setAttribute("y",top);clon.setAttribute("width",W-2*pad);clon.setAttribute("height",h*(W-2*pad)/W);

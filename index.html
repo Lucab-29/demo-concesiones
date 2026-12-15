@@ -643,6 +643,7 @@ const ICO={
 const GLOS={
  aviso:"<b>Aviso.</b> Cada documento que publica el Boletín Oficial en la página de Concesiones Mineras. El de un petitorio trae su nombre, código, titular, lugar y coordenadas.",
  petitorio:"<b>Petitorio.</b> La solicitud para obtener una concesión minera sobre un área. Su aviso se publica para que todos puedan conocerla. El titular de una concesión con título puede oponerse hasta antes de que se expida el nuevo (D. S. 020-2020-EM, artículos 111 y 112).",
+ tituladas:"<b>Concesiones con título.</b> Suma las concesiones de las listas de títulos que publicó la página de Concesiones Mineras y las tituladas que figuran en el catastro minero del INGEMMET con petitorio desde 2013 y cuya lista no está en la página (la página no recibe las listas mensuales del INGEMMET desde mayo de 2023). Las del catastro se ven en el mapa en verde claro.",
  otorgada:"<b>Concesión otorgada.</b> El petitorio que ya obtuvo su título. El INGEMMET y los gobiernos regionales publican listas de las concesiones que otorgaron en un periodo.",
  lista:"<b>Lista de concesiones otorgadas.</b> El aviso en que el INGEMMET o un gobierno regional publica los títulos que otorgó el mes anterior (D. S. 020-2020-EM, artículo 38). La norma la llama «relación de concesiones mineras».",
  codigo:"<b>Código del derecho.</b> El número único que el INGEMMET da a cada petitorio. Con él se lo encuentra en el catastro minero.",
@@ -792,7 +793,7 @@ function iniInicio(){
  $("#cifrasInicio").innerHTML=[
   [miles(P.length),"petitorios mineros publicados desde 2013","petitorio"],
   [miles(P12.length),"en los últimos doce meses","ultimos12"],
-  [miles(C.length),"concesiones otorgadas en las listas publicadas","otorgada"]
+  [miles(C.length+KT.length),KT.length?`concesiones con título: ${miles(C.length)} en las listas de la página y ${miles(KT.length)} del catastro`:"concesiones otorgadas en las listas publicadas",KT.length?"tituladas":"otorgada"]
  ].map(([b,s,g])=>`<div class="cifra"><b>${b}</b><span>${s} ${ayuda(g)}</span></div>`).join("");
  const ult=P.filter(p=>p.f===ULT);
  $("#ultimoTxt").innerHTML=`El ${fDia(ULT)} se publicaron ${plural(ult.length,"petitorio minero","petitorios mineros")}. Estos son algunos.`;

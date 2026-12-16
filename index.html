@@ -96,10 +96,10 @@ h1,h2,h3,h4{line-height:1.22;margin:0;letter-spacing:-.01em}
 .pruebas{margin-top:10px;font-size:13px;color:#c9c9c9;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .pruebas button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:999px;padding:3px 10px;cursor:pointer;font-size:12.5px}
 .hero-acc{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
-.hero-corto .cont{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);padding-top:34px;padding-bottom:30px;align-items:end}.hero-corto h1{font-size:38px}
+.hero-corto .cont{grid-template-columns:1.25fr .75fr;padding-top:40px;padding-bottom:46px;align-items:center}.depo{fill:rgba(255,255,255,.05);stroke:none;cursor:pointer;transition:fill .15s}.depo:hover{fill:rgba(235,163,168,.35)}.hero-corto h1{font-size:38px}
 .cifras-hero{display:grid;gap:10px}.cifras-hero .cifra{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);box-shadow:none;padding:12px 16px}
 .cifras-hero .cifra b{color:#fff;font-size:26px}.cifras-hero .cifra span{color:#d9d9d9}.cifras-hero .i{border-color:#bfbfbf;color:#d9d9d9}
-#v-inicio .filtros{position:static;border-top:0}.pruebas-claro{color:var(--tinta2,#595959);margin-top:8px}.pruebas-claro button{background:#fff;border:1px solid var(--borde);color:var(--tinta)}
+#v-inicio .filtros{position:static;border-top:0;margin-top:14px}.pruebas-claro{color:var(--tinta2,#595959);margin-top:8px}.pruebas-claro button{background:#fff;border:1px solid var(--borde);color:var(--tinta)}
 .hero-mapa{position:relative}
 .hero-mapa svg{width:100%;height:auto;max-height:470px;display:block}
 .hero-mapa figcaption{font-size:12px;color:#bfbfbf;text-align:center;margin-top:4px}
@@ -451,8 +451,9 @@ details.plegable .dentro{padding:0 16px 16px}
    <h1>Todos los derechos mineros del Perú, <span>en un solo mapa</span></h1>
    <p class="lead">Busque entre los avisos de la página de Concesiones Mineras, de enero de 2013 al 30 de noviembre de 2026, véalos en el mapa con las concesiones del catastro y los mineros del REINFO, y reciba un aviso cuando pidan un área en su zona.</p>
   </div>
-  <div class="cifras-hero" id="cifrasInicio"></div>
+  <figure class="hero-mapa" style="margin:0"><div id="mapaHero"></div><figcaption>Petitorios mineros publicados en los últimos doce meses. Pulse un departamento para verlo en el mapa.</figcaption></figure>
  </div></div>
+ <div class="cont"><div class="cifras" id="cifrasInicio"></div></div>
 <div id="inicio-buscar">
  <div class="filtros"><div class="cont">
   <div class="fila-busca">
@@ -721,9 +722,9 @@ const RAMPA_OSC=["#4a1a22","#7a1a2c","#a8232f","#d9545a","#f2b3b6"];
 function mapaSVG(lista,o={}){
  PROY=PROY||proy();const m=DT.mapa,c=new Map();lista.forEach(p=>{if(p.hx)c.set(p.hx,(c.get(p.hx)||0)+1)});
  const max=Math.max(1,...c.values()),niv=n=>Math.min(4,Math.floor(Math.log(n)/Math.log(max+1)*5)),ram=o.oscuro?RAMPA_OSC:RAMPA;
- const fondo=m.deps.map(d=>o.oscuro?`<path d="${d.d}" style="fill:rgba(255,255,255,.05);stroke:none"/>`:`<path class="dep${o.dep!=null&&d.i===o.dep?" sel":""}" data-i="${d.i}" data-tip="${esc(d.n)}" d="${d.d}"/>`).join("");
+ const fondo=m.deps.map(d=>o.oscuro?`<path class="depo" data-i="${d.i}" data-tip="${esc(d.n)}" d="${d.d}"/>`:`<path class="dep${o.dep!=null&&d.i===o.dep?" sel":""}" data-i="${d.i}" data-tip="${esc(d.n)}" d="${d.d}"/>`).join("");
  const bordes=o.oscuro?m.deps.map(d=>`<path d="${d.d}" style="fill:none;stroke:rgba(255,255,255,.3);stroke-width:.6"/>`).join(""):"";
- const hx=[...c.entries()].map(([k,n])=>`<polygon class="hx" data-z="${k}"${o.oscuro?"":` data-tip="${plural(n,"petitorio","petitorios")} en este hexágono"`} points="${hexPts(k)}" fill="${ram[niv(n)]}"${o.oscuro?' style="stroke:#242424;cursor:default"':""}/>`).join("");
+ const hx=[...c.entries()].map(([k,n])=>`<polygon class="hx" data-z="${k}"${o.oscuro?"":` data-tip="${plural(n,"petitorio","petitorios")} en este hexágono"`} points="${hexPts(k)}" fill="${ram[niv(n)]}"${o.oscuro?' style="stroke:#242424;pointer-events:none"':""}/>`).join("");
  const ley=o.oscuro?"":`<div class="leyenda">Petitorios por hexágono: ${ram.map((x,i)=>{const a=i?Math.ceil(Math.exp(i*Math.log(max+1)/5)):1,b=i<4?Math.max(a,Math.ceil(Math.exp((i+1)*Math.log(max+1)/5))-1):max;return a<=max?`<span><i style="background:${x}"></i>${a===b?a:a+"–"+b}</span>`:""}).join("")} ${ayuda("hex")}</div>`;
  return {svg:`<svg class="mapa" viewBox="0 0 ${m.W} ${m.H}" role="img" aria-label="Mapa del Perú con los petitorios"><g>${fondo}</g><g>${hx}</g>${bordes?`<g style="pointer-events:none">${bordes}</g>`:""}</svg>`,ley,c};
 }
@@ -780,6 +781,8 @@ $("#abrirAcerca").addEventListener("click",()=>abrirModal(`<h2>Qué es real y qu
 /* ====================================================================== INICIO */
 function iniInicio(){
  const d12=masDias(ULT,-364),P12=P.filter(p=>p.f>=d12);
+ const m=mapaSVG(P12,{oscuro:true});$("#mapaHero").innerHTML=m.svg;
+ $("#mapaHero").addEventListener("click",e=>{const d=e.target.closest(".depo");if(!d)return;BUS.dep=d.dataset.i;BUS.zona="";BUS.modo="mapa";marcar("buscar");if(BUS.listo)pintarBuscar();bajar($("#inicio-buscar"))});
  const pruebas=[["Puno","Puno"],[EMP.get(claveEmp(EJ.empresa.nombre))?.n||"","empresa"],[P[EJ.propio].c,"código"]];
  $("#pruebasHero").innerHTML="Pruebe:"+pruebas.filter(x=>x[0]).map(([q])=>` <button type="button" data-q="${esc(q)}">${esc(q)}</button>`).join("");
  $("#pruebasHero").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(b)buscarDesde(b.dataset.q)});
@@ -1346,47 +1349,72 @@ const enLineas=(t,n)=>{const l=[];let s="";String(t).split(" ").forEach(w=>{if(s
 const parrafo=(x,y,s,t,n,o="",alto=1.32)=>enLineas(t,n).map((l,i)=>letra(x,y+i*s*alto,s,l,o)).join("");
 const corta=(t,n)=>t.length>n?t.slice(0,n-1).trim()+"…":t;
 const N9='fill="#262626" font-weight="700"',G6='fill="#595959"';
+const RINF=["#ecb3b3","#d9545a","#c00000","#8a1130","#4a0718"];
+const leyInf=(x,y,max)=>{const niv=n=>Math.min(4,Math.floor(Math.log(n)/Math.log(max+1)*5)),r=[];for(let n=1;n<=max;n++){const k=niv(n);if(!r[k])r[k]=[n,n];else r[k][1]=n}
+ let s="",lx=x;r.forEach((q,k)=>{if(!q)return;const t=q[0]===q[1]?String(q[0]):q[0]+"–"+q[1];s+=`<rect x="${lx}" y="${y}" width="18" height="18" rx="3" fill="${RINF[k]}"/>`+letra(lx+24,y+15,16,t,'fill="#595959"');lx+=24+t.length*9+18});return s};
 function mapaPlano(L,dep){PROY=PROY||proy();const m=DT.mapa,c=new Map();L.forEach(p=>{if(p.hx)c.set(p.hx,(c.get(p.hx)||0)+1)});
  const max=Math.max(1,...c.values()),niv=n=>Math.min(4,Math.floor(Math.log(n)/Math.log(max+1)*5));let vb=`0 0 ${m.W} ${m.H}`;
  if(dep!=null){const n=(m.deps.find(d=>d.i===dep)||{d:""}).d.match(/-?\d+(\.\d+)?/g);if(n){const xs=n.filter((_,i)=>i%2===0).map(Number),ys=n.filter((_,i)=>i%2).map(Number),x0=Math.min(...xs)-8,y0=Math.min(...ys)-8;vb=`${x0} ${y0} ${Math.max(...xs)+8-x0} ${Math.max(...ys)+8-y0}`}}
- return {vb,g:m.deps.map(d=>`<path d="${d.d}" fill="${dep!=null&&d.i===dep?"#fff":"#f2f2f2"}" stroke="#bfbfbf" stroke-width=".6"/>`).join("")+[...c.entries()].map(([k,n])=>`<polygon points="${hexPts(k)}" fill="${RAMPA[niv(n)]}" stroke="#fff" stroke-width=".4"/>`).join("")+m.deps.map(d=>`<path d="${d.d}" fill="none" stroke="${dep!=null&&d.i===dep?"#262626":"#8c8c8c"}" stroke-width="${dep!=null&&d.i===dep?1:.5}"/>`).join("")}}
-function marcoInf(titulo,sub,pie){const V=INF.fmt==="v",W=V?1080:1600,H=V?1350:900,alto=V?196:150,s=Math.min(V?50:48,Math.floor((W-112)/(titulo.length*.53)));
- return {V,W,H,alto,cab:`<rect width="${W}" height="${H}" fill="#fff"/><rect width="${W}" height="${alto}" fill="#c00000"/>`+letra(56,V?58:46,20,"EL PERUANO · BOLETÍN OFICIAL · CONCESIONES MINERAS",'fill="#fff" font-weight="700" letter-spacing="2"')+letra(56,V?122:98,s,titulo,'fill="#fff" font-weight="700"')+letra(56,V?166:132,23,sub,'fill="#fff"'),
+ return {vb,max,g:m.deps.map(d=>`<path d="${d.d}" fill="${dep!=null&&d.i===dep?"#fff":"#f2f2f2"}" stroke="#bfbfbf" stroke-width=".6"/>`).join("")+[...c.entries()].map(([k,n])=>`<polygon points="${hexPts(k)}" fill="${RINF[niv(n)]}" stroke="#fff" stroke-width=".4"/>`).join("")+m.deps.map(d=>`<path d="${d.d}" fill="none" stroke="${dep!=null&&d.i===dep?"#262626":"#8c8c8c"}" stroke-width="${dep!=null&&d.i===dep?1:.5}"/>`).join("")}}
+function marcoInf(titulo,sub,pie,idea){const V=INF.fmt==="v",W=V?1080:1600,H=V?1350:900,alto=(V?196:150)+(idea?(V?50:40):0),s=Math.min(V?50:48,Math.floor((W-112)/(titulo.length*.53)));
+ return {V,W,H,alto,cab:`<rect width="${W}" height="${H}" fill="#fff"/><rect width="${W}" height="${alto}" fill="#c00000"/>`+letra(56,V?58:46,20,"EL PERUANO · BOLETÍN OFICIAL · CONCESIONES MINERAS",'fill="#fff" font-weight="700" letter-spacing="2"')+letra(56,V?122:98,s,titulo,'fill="#fff" font-weight="700"')+letra(56,V?166:132,23,sub,'fill="#fff"')+(idea?`<rect x="56" y="${V?186:146}" width="5" height="${V?34:30}" fill="#fff"/>`+letra(74,V?212:169,V?25:24,idea,'fill="#fff" font-weight="700"'):""),
   fin:`<rect y="${H-72}" width="${W}" height="72" fill="#f7eaea"/>`+parrafo(56,pie.length>(V?112:170)?H-43:H-30,16.5,pie,V?118:178,G6)}}
 const envolver=(W,H,g,t)=>({W,H,svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Segoe UI,Arial,sans-serif" role="img" aria-label="${esc(t)}">${g}</svg>`});
+function maxTxt(S,porMes){if(!S.length)return"";const i=S.reduce((m,s,k)=>(s[1]||0)>(S[m][1]||0)?k:m,0),[,v,k]=S[i];if(!v)return"";const em=S.filter(s=>s[1]===v);
+ if(em.length>1){const n=em.map(s=>s[2].length===4?s[2]:s[2].length===7?MESES[+s[2].slice(5)-1]:fCorta(s[2]));if(em.length>3)return`${em.length} ${k.length===4?"años":k.length===7?"meses":"días"} empatan con ${miles(v)}, el máximo`;return`${k.length===4?"Los años":k.length===7?"Los meses":"Los días"} con más fueron ${n.slice(0,-1).join(", ")} y ${n[n.length-1]}, con ${miles(v)}`}
+ return k.length===4?`El año con más fue ${k}, con ${miles(v)}`:k.length===7?`El mes con más fue ${MESES[+k.slice(5)-1]} de ${k.slice(0,4)}, con ${miles(v)}`:`El día con más fue el ${fCorta(k)}, con ${miles(v)}`}
 function svgInf(){if(INF.tema==="zona")return infZona();if(INF.tema==="leer")return infLeer();
  const[a,b0]=rango(INF.per),b=b0>ULT?ULT:b0,tema=INF.tema,e=tema==="emp"?EMP.get(INF.emp):null;
  const L=P.filter(p=>p.f>=a&&p.f<=b&&(tema!=="dep"||p.dk.includes(INF.dep))&&(tema!=="emp"||p.ek.includes(INF.emp)));
  const tit=tema==="dep"?`Petitorios mineros en ${depNom(INF.dep)}`:tema==="emp"?corta(e.n,52):tema==="tiempo"?"¿Cuánto tarda un petitorio en publicarse?":"Petitorios mineros en el Perú";
  const ub=L.filter(p=>p.la!=null).length,con=L.filter(p=>p.dias!=null);
- const M=marcoInf(tit,`Publicados del ${fLarga(a)} al ${fLarga(b)}`,`Fuente: avisos de la página de Concesiones Mineras de El Peruano. ${tema==="tiempo"?`${miles(con.length)} de ${miles(L.length)} petitorios traen la fecha en que se pidieron.`:`${miles(ub)} de ${miles(L.length)} petitorios tienen ubicación legible para el mapa.`} Límites: INEI.`);
- const{V,W,H}=M;let g=M.cab;if(!L.length)return envolver(W,H,g+letra(56,V?300:240,28,"No hay petitorios con esta selección. Pruebe con otro periodo.",N9)+M.fin,tit);
  const en6=l=>{const t=l.filter(p=>p.dias!=null);return t.length?t.filter(p=>p.dias<=180).length/t.length*100:null};
- const ha=L.reduce((s,p)=>s+(p.hn||0),0),em=L.filter(p=>p.em===1).length,na=L.filter(p=>p.em===0).length;
- const kp=tema==="tiempo"?[[Math.round(en6(L)||0)+NB+"%","salió en seis meses o menos"],[pct(con.filter(p=>p.dias>365).length,con.length)+NB+"%","tardó más de un año"],[miles(con.length),"petitorios con las dos fechas"]]
-  :[[miles(L.length),"petitorios publicados"],[miles(ha),"hectáreas pedidas"],tema==="emp"?[miles(new Set(L.flatMap(p=>p.dk)).size),"departamentos donde pide"]:[pct(em,L.length)+NB+"%","pedidos por empresas"]];
- const ky=M.alto+32,kw=(W-112-48)/3,kh=V?132:112;kp.forEach(([v,t],i)=>{const x=56+i*(kw+24);g+=`<rect x="${x}" y="${ky}" width="${kw}" height="${kh}" rx="12" fill="#f7eaea"/>`+letra(x+22,ky+(V?64:54),V?46:42,v,'fill="#8a1130" font-weight="700"')+letra(x+22,ky+(V?106:90),20,t,G6)});
- const cy=ky+kh+50,m=mapaPlano(L,tema==="dep"?INF.dep:null);
- const mx=56,mw=V?440:470,mh=(V?H-72-150:H-72-24)-cy+20;
- g+=letra(mx,cy,22,"Dónde están",N9)+letra(mx,cy+27,16.5,"Más oscuro, más petitorios",G6)+`<svg x="${mx}" y="${cy+40}" width="${mw}" height="${mh-40}" viewBox="${m.vb}" preserveAspectRatio="xMidYMid meet">${m.g}</svg>`;
- /* por año, o por mes si el periodo es corto */
- const bx=V?548:580,bw=V?476:450,bh=V?250:270,unAnio=/^\d{4}$/.test(INF.per),porMes=unAnio||INF.per==="12m";let S=[];
- if(tema==="tiempo"||!porMes&&INF.per!=="30d"){for(let y=2013;y<=+ULT.slice(0,4);y++){const l=(tema==="tiempo"?P:L).filter(p=>p.f.slice(0,4)===String(y));S.push([String(y).slice(2),tema==="tiempo"?en6(l):l.length,String(y)])}}
- else if(INF.per==="30d"){const l=new Map();L.forEach(p=>l.set(p.f,(l.get(p.f)||0)+1));for(let d=a;d<=b;d=masDias(d,1))S.push([String(+d.slice(8)),l.get(d)||0,d])}
- else{let[y,q]=a.split("-").map(Number);const l=new Map();L.forEach(p=>l.set(p.f.slice(0,7),(l.get(p.f.slice(0,7))||0)+1));while(`${y}-${String(q).padStart(2,"0")}`<=b.slice(0,7)){const k=`${y}-${String(q).padStart(2,"0")}`;S.push([MESC[q-1],l.get(k)||0,k]);q++;if(q>12){q=1;y++}}}
- g+=letra(bx,cy,22,tema==="tiempo"?"De cada 100, cuántos salieron en seis meses":INF.per==="30d"?"Petitorios por día":porMes?"Petitorios por mes":"Petitorios por año",N9)+letra(bx,cy+27,16.5,tema==="tiempo"?"Según el año en que se publicaron":mesesVacios(a,b)?mesesVacios(a,b)+" la página no tiene avisos":"",G6);
- const sm=Math.max(1,...S.map(s=>s[1]||0)),cw=bw/S.length,base=cy+50+bh-24;S.forEach(([t,v],i)=>{const h=(v||0)/sm*(bh-60),x=bx+i*cw;if(v)g+=`<rect x="${(x+cw*.14).toFixed(1)}" y="${(base-h).toFixed(1)}" width="${(cw*.72).toFixed(1)}" height="${Math.max(2,h).toFixed(1)}" rx="3" fill="#c00000"/>`;
-  if(S.length<=14||i%5===0)g+=letra(x+cw/2,base+20,14.5,t,'fill="#737373" text-anchor="middle"');if(S.length<=14&&v)g+=letra(x+cw/2,base-h-7,S.length>13||sm>=1000?11.5:13.5,miles(v),'fill="#262626" text-anchor="middle"')});
- g+=`<line x1="${bx}" x2="${bx+bw}" y1="${base}" y2="${base}" stroke="#bfbfbf"/>`;
- /* los primeros */
- const tx=V?bx:1082,ty=V?cy+bh+96:cy,rw=V?476:462,c=new Map();let filas,tTop;
+ /* los primeros: departamentos, provincias o, en el tiempo, donde más salen en seis meses */
+ const c=new Map();let filas=[],tTop;
  if(tema==="tiempo"){const q=new Map();L.forEach(p=>p.dk.forEach(k=>{if(!q.has(k))q.set(k,[]);q.get(k).push(p)}));const r=[...q.entries()].filter(([,l])=>l.filter(p=>p.dias!=null).length>=30).map(([k,l])=>[depNom(k),Math.round(en6(l))]).sort((x,y)=>y[1]-x[1]);filas=r.slice(0,6).map(([n,v])=>[n,v,v+NB+"%"]);tTop="Donde más salen en seis meses"}
  else{if(tema==="dep"){L.forEach(p=>(p.pr||"").split("/").map(s=>s.trim()).filter(Boolean).forEach(n=>c.set(n,(c.get(n)||0)+1)));tTop="Provincias con más petitorios"}else{L.forEach(p=>p.dk.forEach(k=>c.set(depNom(k),(c.get(depNom(k))||0)+1)));tTop=tema==="emp"?"Dónde pide más":"Departamentos con más petitorios"}
   filas=[...c.entries()].sort((x,y)=>y[1]-x[1]).slice(0,6).map(([n,v])=>[n,v,`${miles(v)} (${pct(v,L.length)}${NB}%)`])}
- g+=letra(tx,ty,22,tTop,N9);const rm=Math.max(1,...filas.map(f=>f[1])),rh=V?50:58;filas.forEach(([n,v,t],i)=>{const y=ty+26+i*rh;g+=letra(tx,y+12,18.5,corta(n,26),'fill="#262626"')+letra(tx+rw,y+12,17.5,t,'fill="#595959" text-anchor="end"')+`<rect x="${tx}" y="${y+20}" width="${rw}" height="11" rx="4" fill="#f2f2f2"/><rect x="${tx}" y="${y+20}" width="${(rw*v/rm).toFixed(1)}" height="11" rx="4" fill="#c00000"/>`});
- if(tema==="pais"||tema==="dep"){const sy=V?H-72-92:H-72-84,sx=V?56:bx,sw=V?W-112:W-56-bx,sd=L.length-em-na;let x=sx;g+=letra(sx,sy-12,22,"Quién los pide",N9);
-  [[em,"#8a1130"],[na,"#e8a9a9"],[sd,"#d9d9d9"]].forEach(([v,co])=>{const w=sw*v/L.length;if(v)g+=`<rect x="${x.toFixed(1)}" y="${sy}" width="${Math.max(1,w-3).toFixed(1)}" height="22" rx="3" fill="${co}"/>`;x+=w});
-  let lx=sx;[["Empresas",em,"#8a1130"],["Personas naturales",na,"#e8a9a9"],["Sin dato legible",sd,"#d9d9d9"]].forEach(([n,v,co])=>{const t=`${n} ${pct(v,L.length)}${NB}%`;g+=`<rect x="${lx}" y="${sy+37}" width="15" height="15" rx="3" fill="${co}"/>`+letra(lx+22,sy+50,17.5,t,G6);lx+=t.length*9.2+50})}
+ const top=filas.map(f=>f[0]);let idea="";
+ if(L.length&&filas.length){if(tema==="pais"&&filas.length>=3)idea=`${top[0]}, ${top[1]} y ${top[2]} reúnen el ${pct(filas[0][1]+filas[1][1]+filas[2][1],L.length)}${NB}% de los petitorios`;
+  else if(tema==="dep")idea=`${corta(top[0],24)} tiene el ${pct(filas[0][1],L.length)}${NB}% de los petitorios de ${depNom(INF.dep)}`;
+  else if(tema==="emp")idea=`Pide sobre todo en ${top[0]}: ${miles(filas[0][1])} de sus ${miles(L.length)} petitorios`;
+  else if(tema==="tiempo"&&en6(L)!=null)idea=`${Math.round(en6(L)/10)} de cada 10 petitorios salieron en El Peruano en seis meses o menos`}
+ /* lo que hay hoy en el catastro: concesiones con título y derechos con mineros del REINFO */
+ let cat=null;if((tema==="pais"||tema==="dep")&&KT.length){const dk=tema==="dep"?INF.dep:null;let rf=null;
+  if(dk==null)rf=RF.length;else{const lim=limitesDep(dk);if(lim)rf=RF.filter(r=>{const k="_d"+dk;if(r[k]===undefined)r[k]=enDep(r,lim);return r[k]}).length}
+  cat={ct:dk==null?C.length+KT.length:C.filter(x=>x.dk.includes(dk)).length+KT.filter(x=>x.dk.includes(dk)).length,rf}}
+ const M=marcoInf(tit,`Publicados del ${fLarga(a)} al ${fLarga(b)}`,tema==="tiempo"?`Fuente: avisos de la página de Concesiones Mineras de El Peruano. ${miles(con.length)} de ${miles(L.length)} petitorios traen la fecha en que se pidieron.`
+  :cat?`Fuentes: avisos de la página de Concesiones Mineras de El Peruano (${miles(ub)} de ${miles(L.length)} petitorios con ubicación legible) y catastro minero del INGEMMET al 14 de diciembre de 2026. Límites: INEI.`
+  :`Fuente: avisos de la página de Concesiones Mineras de El Peruano. ${miles(ub)} de ${miles(L.length)} petitorios tienen ubicación legible para el mapa. Límites: INEI.`,idea);
+ const{V,W,H}=M;let g=M.cab;if(!L.length)return envolver(W,H,g+letra(56,V?300:240,28,"No hay petitorios con esta selección. Pruebe con otro periodo.",N9)+M.fin,tit);
+ const ha=L.reduce((s,p)=>s+(p.hn||0),0),em=L.filter(p=>p.em===1).length,na=L.filter(p=>p.em===0).length;
+ const kp=tema==="tiempo"?[[Math.round(en6(L)||0)+NB+"%","salió en seis meses o menos"],[pct(con.filter(p=>p.dias>365).length,con.length)+NB+"%","tardó más de un año"],[miles(con.length),"petitorios con las dos fechas"]]
+  :[[miles(L.length),"petitorios publicados"],[miles(ha),"hectáreas pedidas"],tema==="emp"?[miles(new Set(L.flatMap(p=>p.dk)).size),"departamentos donde pide"]:cat?[miles(cat.ct),"concesiones con título hoy"]:[pct(em,L.length)+NB+"%","pedidos por empresas"]];
+ const ky=M.alto+(V?32:28),kw=(W-112-48)/3,kh=V?132:104;kp.forEach(([v,t],i)=>{const x=56+i*(kw+24);g+=`<rect x="${x}" y="${ky}" width="${kw}" height="${kh}" rx="12" fill="#f7eaea"/>`+letra(x+22,ky+(V?64:52),V?46:40,v,'fill="#8a1130" font-weight="700"')+letra(x+22,ky+(V?106:86),20,t,G6)});
+ const cy=ky+kh+(V?50:44),mx=56,mw=V?440:470,mh=(V?H-72-150:H-72-24)-cy+20;
+ if(tema==="tiempo"){const T=[["Hasta 1 mes",0,30],["De 1 a 3 meses",31,90],["De 3 a 6 meses",91,180],["De 6 meses a 1 año",181,365],["Más de 1 año",366,1e9]].map(([n,a,z])=>[n,con.filter(p=>p.dias>=a&&p.dias<=z).length,z<=180]);
+  const tm=Math.max(1,...T.map(x=>x[1])),th=Math.min(V?112:84,(mh-80)/5);g+=letra(mx,cy,22,"Cuánto tardó",N9)+letra(mx,cy+27,16.5,"Del día en que se pidió al día en que salió",G6);
+  T.forEach(([n,v,ok],i)=>{const y=cy+66+i*th;g+=letra(mx,y+18,19,n,'fill="#262626"')+letra(mx+mw,y+18,18,`${miles(v)} (${pct(v,con.length)}${NB}%)`,'fill="#595959" text-anchor="end"')+`<rect x="${mx}" y="${y+28}" width="${mw}" height="16" rx="4" fill="#f2f2f2"/><rect x="${mx}" y="${y+28}" width="${(mw*v/tm).toFixed(1)}" height="16" rx="4" fill="${ok?"#c00000":"#e8a9a9"}"/>`});
+  const yl=cy+66+5*th+14;g+=`<rect x="${mx}" y="${yl}" width="16" height="16" rx="3" fill="#c00000"/>`+letra(mx+24,yl+14,16,"Seis meses o menos",G6)+`<rect x="${mx+210}" y="${yl}" width="16" height="16" rx="3" fill="#e8a9a9"/>`+letra(mx+234,yl+14,16,"Más de seis meses",G6)}
+ else{const m=mapaPlano(L,tema==="dep"?INF.dep:null);g+=letra(mx,cy,22,"Dónde están",N9)+letra(mx,cy+27,16.5,"Petitorios por hexágono",G6)+leyInf(mx,cy+42,m.max)+`<svg x="${mx}" y="${cy+72}" width="${mw}" height="${mh-72}" viewBox="${m.vb}" preserveAspectRatio="xMidYMid meet">${m.g}</svg>`}
+ /* por año, o por mes si el periodo es corto */
+ const bx=V?548:580,bw=V?476:450,bh=V?250:250,unAnio=/^\d{4}$/.test(INF.per),porMes=unAnio||INF.per==="12m";let S=[];
+ if(tema==="tiempo"||!porMes&&INF.per!=="30d"){for(let y=2013;y<=+ULT.slice(0,4);y++){const l=(tema==="tiempo"?P:L).filter(p=>p.f.slice(0,4)===String(y));S.push([String(y).slice(2),tema==="tiempo"?en6(l):l.length,String(y)])}}
+ else if(INF.per==="30d"){const l=new Map();L.forEach(p=>l.set(p.f,(l.get(p.f)||0)+1));for(let d=a;d<=b;d=masDias(d,1))S.push([String(+d.slice(8)),l.get(d)||0,d])}
+ else{let[y,q]=a.split("-").map(Number);const l=new Map();L.forEach(p=>l.set(p.f.slice(0,7),(l.get(p.f.slice(0,7))||0)+1));while(`${y}-${String(q).padStart(2,"0")}`<=b.slice(0,7)){const k=`${y}-${String(q).padStart(2,"0")}`;S.push([MESC[q-1],l.get(k)||0,k]);q++;if(q>12){q=1;y++}}}
+ g+=letra(bx,cy,22,tema==="tiempo"?"De cada 100, cuántos salieron en seis meses":INF.per==="30d"?"Petitorios por día":porMes?"Petitorios por mes":"Petitorios por año",N9)+letra(bx,cy+27,16.5,tema==="tiempo"?"Según el año en que se publicaron":mesesVacios(a,b)?mesesVacios(a,b)+" la página no tiene avisos":maxTxt(S,porMes),G6);
+ const sm=Math.max(1,...S.map(s=>s[1]||0)),cw=bw/S.length,base=cy+50+bh-24;S.forEach(([t,v],i)=>{const h=(v||0)/sm*(bh-60),x=bx+i*cw;if(v)g+=`<rect x="${(x+cw*.14).toFixed(1)}" y="${(base-h).toFixed(1)}" width="${(cw*.72).toFixed(1)}" height="${Math.max(2,h).toFixed(1)}" rx="3" fill="${v===sm&&tema!=="tiempo"?"#5c0a1e":"#c00000"}"/>`;
+  if(S.length<=14||i%5===0)g+=letra(x+cw/2,base+20,14.5,t,'fill="#737373" text-anchor="middle"');if(S.length<=14&&v)g+=letra(x+cw/2,base-h-7,S.length>13||sm>=1000?11.5:13.5,miles(v),'fill="#262626" text-anchor="middle"')});
+ g+=`<line x1="${bx}" x2="${bx+bw}" y1="${base}" y2="${base}" stroke="#bfbfbf"/>`;
+ if(S.length<=20){let i=0;while(i<S.length){if(S[i][1]==null||S[i][2].length===4&&anioVacio(+S[i][2])){let j=i;while(j+1<S.length&&(S[j+1][1]==null||S[j+1][2].length===4&&anioVacio(+S[j+1][2])))j++;g+=letra(bx+(i+j+1)/2*cw,base-12,13,"sin avisos",'fill="#737373" text-anchor="middle"');i=j+1}else i++}}
+ /* los primeros */
+ const tx=V?bx:1082,ty=V?cy+bh+96:cy,rw=V?476:462;
+ g+=letra(tx,ty,22,tTop,N9);const rm=Math.max(1,...filas.map(f=>f[1])),rh=V?50:52;filas.forEach(([n,v,t],i)=>{const y=ty+26+i*rh;g+=letra(tx,y+12,18.5,corta(n,26),'fill="#262626"')+letra(tx+rw,y+12,17.5,t,'fill="#595959" text-anchor="end"')+`<rect x="${tx}" y="${y+20}" width="${rw}" height="11" rx="4" fill="#f2f2f2"/><rect x="${tx}" y="${y+20}" width="${(rw*v/rm).toFixed(1)}" height="11" rx="4" fill="#c00000"/>`});
+ if(tema==="pais"||tema==="dep"){const sy=V?H-72-92:H-72-84,sx=V?56:bx,sw=cat&&cat.rf!=null?(V?464:1050-bx):(V?W-112:W-56-bx),sd0=L.length-em-na,sd=pct(sd0,L.length)?sd0:0;let x=sx;
+  if(cat&&cat.rf!=null){const rx=V?548:1082,rw2=V?476:462;g+=`<rect x="${rx}" y="${sy-40}" width="${rw2}" height="104" rx="12" fill="#f3ecfb"/>`+letra(rx+22,sy+8,V?40:38,miles(cat.rf),'fill="#5b1597" font-weight="700"')
+   +parrafo(rx+22+miles(cat.rf).length*23+18,sy+2,17.5,`derechos mineros con mineros en formalización inscritos en el REINFO`,V?34:34,G6,1.3)}g+=letra(sx,sy-12,22,"Quién los pide",N9);
+  [[em,"#8a1130"],[na,"#e8a9a9"],[sd,"#d9d9d9"]].forEach(([v,co])=>{const w=sw*v/(em+na+sd||1);if(v)g+=`<rect x="${x.toFixed(1)}" y="${sy}" width="${Math.max(1,w-3).toFixed(1)}" height="22" rx="3" fill="${co}"/>`;x+=w});
+  let lx=sx;[["Empresas",em,"#8a1130"],["Personas naturales",na,"#e8a9a9"],["Sin dato legible",sd,"#d9d9d9"]].filter(([,v],i)=>i<2||v).forEach(([n,v,co])=>{const t=`${n} ${pct(v,L.length)}${NB}%`;g+=`<rect x="${lx}" y="${sy+37}" width="15" height="15" rx="3" fill="${co}"/>`+letra(lx+22,sy+50,17.5,t,G6);lx+=t.length*9.2+50})}
  return envolver(W,H,g+M.fin,tit)}
 function infZona(){const M=marcoInf("¿Pidieron un área minera en su zona?","Qué significa y qué puede hacer, en seis pasos","Fuentes: D. S. 020-2020-EM, artículos 38, 111 y 112; texto de los avisos de petitorio de El Peruano. Es una explicación general y no reemplaza una asesoría legal.");
  const{V,W,H}=M,C6=[["Es un pedido, no un permiso","Un petitorio es la solicitud de una concesión minera sobre un área. Todavía no se ha otorgado nada."],

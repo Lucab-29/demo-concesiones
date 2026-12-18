@@ -140,8 +140,15 @@ h1,h2,h3,h4{line-height:1.22;margin:0;letter-spacing:-.01em}
 .ult-t h3{font-size:15px;margin:2px 0 0;line-height:1.3}.ult-t .badge{align-self:flex-start}.ult-t .meta{display:flex;flex-direction:column;gap:2px;font-size:13px;color:#595959}
 .ult-f{width:46px;height:46px}.ult-f svg{width:100%;height:100%}.ult-ver{margin-top:auto;font-size:13px;font-weight:600;color:#c00000}
 .ult-fl{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid #d9d9d9;background:#fff;font-size:22px;line-height:1;cursor:pointer;color:#262626}.ult-fl:hover{border-color:#c00000;color:#c00000}
+.ult [hidden]{display:none!important}
+.ult-tipos{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0 12px;border-bottom:1px solid #e3e3e3}
+.ult-tipos button{display:flex;flex-direction:column;align-items:flex-start;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:8px 14px 10px;cursor:pointer;font:inherit;color:#595959;text-align:left;line-height:1.3}
+.ult-tipos button b{font-size:15px;color:#262626}.ult-tipos button small{font-size:12px}
+.ult-tipos button[aria-selected="true"]{border-bottom-color:#c00000}.ult-tipos button[aria-selected="true"] b{color:#c00000}
+.ult-tipos button:hover b{color:#c00000}
+.ult-r{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}.ult-r .kpi b{color:#7a1fa2}.ult-r .ult-rnota{grid-column:1/-1;margin:0;font-size:14px;color:#595959}
 .ult-pie{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}.ult-pie .nota{margin:0}
-@media (max-width:700px){.ult-fl{display:none}.ult-t{flex-basis:78%}.ult-dias{flex-wrap:nowrap;overflow-x:auto;width:100%}.ult-dias button{flex:none}}
+@media (max-width:700px){.ult-tipos{flex-wrap:nowrap;overflow-x:auto}.ult-tipos button{flex:none}.ult-r{grid-template-columns:1fr}.ult-fl{display:none}.ult-t{flex-basis:78%}.ult-dias{flex-wrap:nowrap;overflow-x:auto;width:100%}.ult-dias button{flex:none}}
 @media (prefers-reduced-motion:reduce){.ult-pista{scroll-behavior:auto}.ult-t{transition:none}}
 /* Resultados */
 .filtros{position:sticky;top:62px;z-index:20;background:var(--papel);padding:12px 0 10px;border-bottom:1px solid var(--borde)}
@@ -545,8 +552,10 @@ details.plegable .dentro{padding:0 16px 16px}
  <div class="cont"><div class="cifras" id="cifrasInicio"></div></div>
  <div class="cont">
   <div class="bloque ult" id="inicio-ultimo">
+   <h2>Lo último que se publicó</h2>
+   <div class="ult-tipos" id="ultTipos" role="tablist" aria-label="Qué se publicó"></div>
    <div class="ult-cab">
-    <div><h2>Lo último que se publicó</h2><p class="sub" id="ultimoTxt"></p></div>
+    <p class="sub" id="ultimoTxt"></p>
     <div class="ult-dias" id="ultDias" role="group" aria-label="Día de publicación"></div>
    </div>
    <div class="ult-carril">
@@ -554,6 +563,7 @@ details.plegable .dentro{padding:0 16px 16px}
     <div class="ult-pista" id="ultimos" tabindex="0" aria-label="Petitorios publicados ese día"></div>
     <button class="ult-fl" type="button" data-fl="1" aria-label="Siguientes">›</button>
    </div>
+   <div class="ult-r" id="ultR" hidden></div>
    <div class="ult-pie"><span class="nota" id="ultNota"></span><button class="btn chico" type="button" id="ultMapa">Ver estos petitorios en el mapa</button></div>
   </div>
  </div>
@@ -909,33 +919,67 @@ function iniInicio(){
  $("#franjaPlanes").innerHTML=`<div><h3>Gratis para empezar. Y un plan para cuidar sus derechos.</h3><p>El Plan Titular avisa el mismo día si alguien pide un área cerca de sus derechos.</p></div><a class="btn" href="#planes" data-ir="planes">Ver los planes</a>`;
  topo();iniMercado();
 }
-/* Lo último que se publicó: los cinco últimos días con petitorios; cada día con su resumen y todas sus tarjetas en un carril */
-const ULTI={dia:"",t:null};
-function iniUltimo(){const dias=[...new Set(P.map(p=>p.f))].sort().reverse().slice(0,5);
- const cuenta=d=>P.filter(p=>p.f===d).length,corto=d=>{const[a,m,x]=ymd(d);return `${DIAS[new Date(a,m-1,x).getDay()].slice(0,3)} ${x} ${MESES[m-1].slice(0,3)}`};
- $("#ultDias").innerHTML=dias.map(d=>`<button type="button" data-dia="${d}"><b>${corto(d)}</b><small>${plural(cuenta(d),"petitorio","petitorios")}</small></button>`).join("");
+/* Lo último que se publicó, en tres partes: petitorios nuevos y concesiones otorgadas (las dos de El Peruano, por día de publicación)
+   y el padrón del REINFO del MINEM, que no dice qué día se inscribió cada minero: de él solo se muestra la última revisión */
+const ULTI={tipo:"p",dia:"",t:null},ULT_DE={p:()=>P,c:()=>C};
+const diasUlt=k=>[...new Set(ULT_DE[k]().map(x=>x.f))].sort().reverse().slice(0,5);
+const diaCorto=d=>{const[a,m,x]=ymd(d);return `${DIAS[new Date(a,m-1,x).getDay()].slice(0,3)} ${x} ${MESES[m-1].slice(0,3)}`};
+function iniUltimo(){
+ const tabs=[["p","Petitorios nuevos","En El Peruano",diasUlt("p")[0]],["c","Concesiones otorgadas","Listas de títulos en El Peruano",diasUlt("c")[0]]];
+ if(RF.length&&DT.padron)tabs.push(["r","Mineros en el REINFO","Padrón del MINEM",DT.padron.fecha]);
+ $("#ultTipos").innerHTML=tabs.map(([k,n,s,f])=>`<button type="button" role="tab" data-tipo="${k}" aria-selected="false"><b>${n}</b><small>${s} · ${k==="r"?"revisado el":"último"} ${fCorta(f)}</small></button>`).join("");
+ $("#ultTipos").addEventListener("click",e=>{const b=e.target.closest("[data-tipo]");if(b)pintarTipo(b.dataset.tipo)});
  $("#ultDias").addEventListener("click",e=>{const b=e.target.closest("[data-dia]");if(b)pintarUltimo(b.dataset.dia)});
  $$(".ult-fl").forEach(b=>b.addEventListener("click",()=>{moverUlt(+b.dataset.fl);pausarUlt()}));
  const pista=$("#ultimos");["pointerenter","focusin","touchstart"].forEach(ev=>pista.addEventListener(ev,pausarUlt,{passive:true}));
  pista.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();moverUlt(e.key==="ArrowRight"?1:-1);pausarUlt()}});
- $("#ultMapa").addEventListener("click",()=>{Object.assign(BUS,{q:"",k:"p",per:"todo",dep:"",tit:"",ha:0,zona:"",emp:"",dia:ULTI.dia,n:20});const q=$("#q");if(q)q.value="";
-  if(BUS.listo)pintarBuscar();bajar($("#inicio-buscar"))});
+ $("#ultMapa").addEventListener("click",()=>{const r=ULTI.tipo==="r";
+  Object.assign(BUS,{q:"",k:r?"todo":ULTI.tipo,per:"todo",dep:"",tit:"",ha:0,zona:"",emp:"",dia:r?"":ULTI.dia,n:20});const q=$("#q");if(q)q.value="";
+  if(BUS.listo)pintarBuscar();
+  if(r){CAPAS.forEach(k=>MB_VER[k]=!!SOLO.r[k]);const s=$("#pmSolo");if(s){s.value="r";s.dispatchEvent(new Event("change"))}}
+  bajar($("#inicio-buscar"))});
+ $("#ultR").addEventListener("click",e=>{if(e.target.closest("[data-irr]")){e.preventDefault();bajar($("#estReinfo"))}});
+ pintarTipo("p")}
+function pintarTipo(k){ULTI.tipo=k;$$("#ultTipos button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tipo===k)));
+ const r=k==="r";$("#ultDias").hidden=r;$(".ult-carril").hidden=r;$("#ultR").hidden=!r;
+ if(r){pausarUlt();pintarReinfoUlt();return}
+ const dias=diasUlt(k),cuenta=d=>ULT_DE[k]().filter(x=>x.f===d).length;
+ $("#ultDias").innerHTML=dias.map(d=>`<button type="button" data-dia="${d}"><b>${diaCorto(d)}</b><small>${k==="p"?plural(cuenta(d),"petitorio","petitorios"):plural(cuenta(d),"concesión","concesiones")}</small></button>`).join("");
+ $("#ultimos").setAttribute("aria-label",k==="p"?"Petitorios publicados ese día":"Concesiones otorgadas publicadas ese día");
  pintarUltimo(dias[0])}
-function pintarUltimo(d){ULTI.dia=d;const ps=P.filter(p=>p.f===d).sort((x,y)=>(y.hn||0)-(x.hn||0));
+function pintarUltimo(d){ULTI.dia=d;const k=ULTI.tipo,L=ULT_DE[k]().filter(x=>x.f===d);
  $$("#ultDias button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.dia===d));
- const deps=new Set();ps.forEach(p=>p.dk.forEach(k=>deps.add(k)));const ha=ps.reduce((a,p)=>a+(p.hn||0),0),em=ps.filter(p=>p.em===1).length;
- const top=[...deps].map(k=>[k,ps.filter(p=>p.dk.includes(k)).length]).sort((a,b)=>b[1]-a[1])[0];
- $("#ultimoTxt").innerHTML=`El <b>${fDia(d)}</b> se publicaron <b>${plural(ps.length,"petitorio minero","petitorios mineros")}</b> en ${plural(deps.size,"departamento","departamentos")}: ${miles(ha)}${NB}ha en total, ${pct(em,ps.length)}${NB}% pedidos por empresas.`+(top&&deps.size>1?` Donde más se pidió: ${esc(depNom(top[0]))} (${miles(top[1])}).`:"");
- $("#ultimos").innerHTML=ps.map(tarjetaUlt).join("");$("#ultimos").scrollLeft=0;
- $("#ultNota").textContent="Ordenados de mayor a menor área. Pulse una tarjeta para ver su ficha, su área en el mapa y el aviso oficial.";
- $("#ultMapa").textContent=ps.length===1?"Ver este petitorio en el mapa":`Ver los ${miles(ps.length)} en el mapa`;
- clearInterval(ULTI.t);if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&ps.length>3)ULTI.t=setInterval(()=>moverUlt(1,true),4500)}
+ const deps=new Set();L.forEach(x=>x.dk.forEach(j=>deps.add(j)));const top=[...deps].map(j=>[j,L.filter(x=>x.dk.includes(j)).length]).sort((a,b)=>b[1]-a[1])[0];
+ if(k==="p"){L.sort((x,y)=>(y.hn||0)-(x.hn||0));const ha=L.reduce((a,p)=>a+(p.hn||0),0),em=L.filter(p=>p.em===1).length;
+  $("#ultimoTxt").innerHTML=`El <b>${fDia(d)}</b> El Peruano publicó los avisos de <b>${plural(L.length,"petitorio minero","petitorios mineros")}</b>, pedidos nuevos de un área, en ${plural(deps.size,"departamento","departamentos")}: ${miles(ha)}${NB}ha en total, ${pct(em,L.length)}${NB}% pedidos por empresas.`+(top&&deps.size>1?` Donde más se pidió: ${esc(depNom(top[0]))} (${miles(top[1])}).`:"");
+  $("#ultimos").innerHTML=L.map(tarjetaUlt).join("");
+  $("#ultNota").textContent="Ordenados de mayor a menor área. Pulse una tarjeta para ver su ficha, su área en el mapa y el aviso oficial.";
+  $("#ultMapa").textContent=L.length===1?"Ver este petitorio en el mapa":`Ver los ${miles(L.length)} en el mapa`}
+ else{L.sort((x,y)=>(y.fr||"").localeCompare(x.fr||"")||x.n.localeCompare(y.n,"es"));const listas=new Set(L.map(x=>x.a)).size,fr=L.map(x=>x.fr).filter(Boolean).sort();
+  $("#ultimoTxt").innerHTML=`El <b>${fDia(d)}</b> El Peruano publicó ${listas===1?"una lista de títulos":miles(listas)+" listas de títulos"} con <b>${plural(L.length,"concesión otorgada","concesiones otorgadas")}</b> ${deps.size===1?"en "+esc(depNom([...deps][0])):"en "+miles(deps.size)+" departamentos"}: derechos que ya recibieron su título.`+(fr.length?` ${fr[0]===fr[fr.length-1]?`Su resolución es del ${fLarga(fr[0])}`:`Sus resoluciones son del ${fLarga(fr[0])} al ${fLarga(fr[fr.length-1])}`}: la lista sale después del título.`:"");
+  $("#ultimos").innerHTML=L.map(tarjetaUltC).join("");
+  $("#ultNota").textContent="Ordenadas de la resolución más reciente a la más antigua. Pulse una tarjeta para ver su ficha y la lista oficial.";
+  $("#ultMapa").textContent=L.length===1?"Ver esta concesión en el mapa":`Ver las ${miles(L.length)} en el mapa`}
+ $("#ultimos").scrollLeft=0;
+ clearInterval(ULTI.t);if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&L.length>3)ULTI.t=setInterval(()=>moverUlt(1,true),4500)}
+function pintarReinfoUlt(){const PD=DT.padron,F=(PD.fotos||[]).filter(f=>f[0]<PD.fecha),ins=RF.reduce((s,r)=>s+r.n,0);
+ const cambio=F.length?(()=>{const a=F[F.length-1],dv=PD.vigentes-a[1];return ` Desde la revisión anterior, del ${fLarga(a[0])}, ${dv===0?"no cambió el número de vigentes":`hay ${miles(Math.abs(dv))} ${dv>0?"vigentes más":"vigentes menos"}`}.`})():"";
+ $("#ultimoTxt").innerHTML=`El padrón del REINFO del Ministerio de Energía y Minas, que registra a los mineros que se están formalizando, se revisó por última vez el <b>${fDia(PD.fecha)}</b>.${cambio}`;
+ $("#ultR").innerHTML=[["Inscripciones vigentes",miles(PD.vigentes),"Mineros que pueden seguir trabajando mientras se formalizan"],
+  ["Inscripciones suspendidas",miles(PD.suspendidas),"Suspendidas por el MINEM"],
+  ["Derechos mineros con mineros inscritos",miles(RF.length),`Con ${miles(ins)} de las inscripciones vigentes; las demás son plantas de beneficio o no se ubican en un derecho`]]
+  .map(([l,v,s])=>`<div class="tarj kpi"><div class="lbl">${l}</div><b>${v}</b><div class="var"><span>${s}</span></div></div>`).join("")
+  +`<p class="ult-rnota">El padrón no dice qué día se inscribió cada minero: por eso aquí no hay una lista de los últimos inscritos. ${F.length?"":"Cada vez que se actualizan los datos se guarda la revisión; desde la próxima se verá cuánto cambió. "}<a href="#estReinfo" data-irr>Ver las estadísticas del REINFO por departamento</a></p>`;
+ $("#ultNota").textContent="Fuente: padrón del REINFO del Ministerio de Energía y Minas y catastro minero del INGEMMET.";
+ $("#ultMapa").textContent="Ver los derechos con mineros del REINFO en el mapa"}
 function moverUlt(dir,solo){const s=$("#ultimos"),c=s.querySelector(".ult-t");if(!c)return;const paso=c.offsetWidth+12;
  if(solo&&s.scrollLeft+s.clientWidth>=s.scrollWidth-4){s.scrollTo({left:0,behavior:"smooth"});return}
  s.scrollBy({left:dir*paso,behavior:"smooth"})}
 function pausarUlt(){clearInterval(ULTI.t);ULTI.t=null}
 function tarjetaUlt(p){return `<div class="tarj ult-t" data-ficha="p:${p.i}" tabindex="0" role="button"><div class="ult-f">${formaSVG(p.v)}</div><span class="badge b-p">Petitorio</span>
  <h3>${esc(p.n)}</h3><div class="meta"><span>${esc(lugarCorto(p))}</span><span><b>${esc(area(p))}</b></span><span>${esc(titular(p))}</span></div><span class="ult-ver">Ver ficha →</span></div>`}
+function tarjetaUltC(c){return `<div class="tarj ult-t" data-ficha="c:${c.i}" tabindex="0" role="button"><div class="ult-f"><svg viewBox="0 0 24 24" fill="none" stroke="#2d7a4d" stroke-width="1.8"><path d="M7 3h10v18l-5-3-5 3z"/><path d="M9.5 9l2 2 3.5-4"/></svg></div><span class="badge b-c">Concesión otorgada</span>
+ <h3>${esc(c.n)}</h3><div class="meta"><span>${esc(c.dk.map(depNom).join(" / ")||"Departamento no legible")}</span><span>Código <b>${esc(c.c)}</b></span><span>${esc(titular(c))}</span>${c.fr?`<span>Título del ${fCorta(c.fr)}</span>`:""}</div><span class="ult-ver">Ver ficha →</span></div>`}
 function tarjetaMini(p){return `<div class="tarj res" style="grid-template-columns:44px 1fr" data-ficha="p:${p.i}" tabindex="0" role="button"><div class="forma" style="width:44px;height:44px">${formaSVG(p.v)}</div><div><h3 style="font-size:15px">${esc(p.n)}</h3><div class="meta"><span>${esc(lugarCorto(p))}</span><span>${esc(area(p))}</span></div></div></div>`}
 function topo(){const s=$("#topo");const w=1400,h=620;let g="";
  [[1050,120,26],[260,520,20],[760,640,14]].forEach(([cx,cy,n],j)=>{for(let i=1;i<=n;i++){const r=i*22;let d="";for(let a=0;a<=72;a++){const t=a/72*Math.PI*2,rr=r*(1+.12*Math.sin(3*t+j+i*.15)+.06*Math.sin(5*t+i*.3));d+=(a?"L":"M")+(cx+rr*Math.cos(t)*1.35).toFixed(1)+","+(cy+rr*Math.sin(t)).toFixed(1)}g+=`<path d="${d}Z" fill="none" stroke="#fff" stroke-opacity="${i%5?.05:.1}" stroke-width="1"/>`}});

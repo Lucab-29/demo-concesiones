@@ -129,6 +129,20 @@ h1,h2,h3,h4{line-height:1.22;margin:0;letter-spacing:-.01em}
 .franja p{margin:4px 0 0;color:#d6d6d6}
 .franja .btn{margin-left:auto}
 .mini-lista{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ult{margin-top:26px}.ult-cab{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}.ult-cab .sub{max-width:640px;margin-bottom:0}
+.ult-dias{display:flex;gap:6px;flex-wrap:wrap}.ult-dias button{display:flex;flex-direction:column;align-items:flex-start;background:#fff;border:1px solid #d9d9d9;border-radius:10px;padding:6px 12px;cursor:pointer;font:inherit;color:#262626;line-height:1.25}
+.ult-dias button b{font-size:14px;text-transform:capitalize}.ult-dias button small{font-size:12px;color:#595959}
+.ult-dias button[aria-pressed="true"]{background:#262626;border-color:#262626;color:#fff}.ult-dias button[aria-pressed="true"] small{color:#e0e0e0}
+.ult-carril{position:relative;display:flex;align-items:center;gap:8px;margin-top:14px}
+.ult-pista{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 10px;flex:1;scrollbar-width:thin}
+.ult-t{flex:0 0 250px;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;padding:14px;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s}
+.ult-t:hover,.ult-t:focus-visible{border-color:#c00000;box-shadow:0 4px 14px rgba(0,0,0,.08);transform:translateY(-2px)}
+.ult-t h3{font-size:15px;margin:2px 0 0;line-height:1.3}.ult-t .badge{align-self:flex-start}.ult-t .meta{display:flex;flex-direction:column;gap:2px;font-size:13px;color:#595959}
+.ult-f{width:46px;height:46px}.ult-f svg{width:100%;height:100%}.ult-ver{margin-top:auto;font-size:13px;font-weight:600;color:#c00000}
+.ult-fl{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid #d9d9d9;background:#fff;font-size:22px;line-height:1;cursor:pointer;color:#262626}.ult-fl:hover{border-color:#c00000;color:#c00000}
+.ult-pie{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}.ult-pie .nota{margin:0}
+@media (max-width:700px){.ult-fl{display:none}.ult-t{flex-basis:78%}.ult-dias{flex-wrap:nowrap;overflow-x:auto;width:100%}.ult-dias button{flex:none}}
+@media (prefers-reduced-motion:reduce){.ult-pista{scroll-behavior:auto}.ult-t{transition:none}}
 /* Resultados */
 .filtros{position:sticky;top:62px;z-index:20;background:var(--papel);padding:12px 0 10px;border-bottom:1px solid var(--borde)}
 .fila-busca{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -527,6 +541,20 @@ details.plegable .dentro{padding:0 16px 16px}
   <figure class="hero-mapa" style="margin:0"><div id="mapaHero"></div><figcaption>Petitorios mineros publicados en los últimos doce meses. Pulse un departamento para verlo en el mapa.</figcaption></figure>
  </div></div>
  <div class="cont"><div class="cifras" id="cifrasInicio"></div></div>
+ <div class="cont">
+  <div class="bloque ult" id="inicio-ultimo">
+   <div class="ult-cab">
+    <div><h2>Lo último que se publicó</h2><p class="sub" id="ultimoTxt"></p></div>
+    <div class="ult-dias" id="ultDias" role="group" aria-label="Día de publicación"></div>
+   </div>
+   <div class="ult-carril">
+    <button class="ult-fl" type="button" data-fl="-1" aria-label="Anteriores">‹</button>
+    <div class="ult-pista" id="ultimos" tabindex="0" aria-label="Petitorios publicados ese día"></div>
+    <button class="ult-fl" type="button" data-fl="1" aria-label="Siguientes">›</button>
+   </div>
+   <div class="ult-pie"><span class="nota" id="ultNota"></span><button class="btn chico" type="button" id="ultMapa">Ver estos petitorios en el mapa</button></div>
+  </div>
+ </div>
 <div id="inicio-buscar">
  <div class="filtros"><div class="cont">
   <div class="fila-busca">
@@ -548,15 +576,12 @@ details.plegable .dentro{padding:0 16px 16px}
   <div class="resumen-res">
    <div class="tot" id="tot"></div>
    <div class="der">
-    <div class="segm" id="modoSeg" role="group" aria-label="Ver como"><button type="button" data-m="mapa" aria-pressed="true">Mapa</button><button type="button" data-m="lista" aria-pressed="false">Lista</button></div>
     <button class="btn sec chico" type="button" id="copiarEnlace" title="Copia una dirección que abre esta misma búsqueda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1"/><path d="M14 10a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg><span>Copiar enlace</span></button>
     <button class="btn sec chico" type="button" id="alertaBusq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 1112 0c0 7 3 8 3 8H3s3-1 3-8"/></svg>Crear alerta con esta búsqueda</button>
     <span id="csvBtn"></span>
    </div>
   </div>
-  <div id="lista" class="lista"></div>
-  <div class="mas"><button class="btn sec" type="button" id="verMas">Ver más resultados</button></div>
-  <div id="mapaVista" class="vista-mapa oculto"></div>
+  <div id="mapaVista" class="vista-mapa"></div>
  </div>
 </div>
  <div class="cont">
@@ -564,11 +589,6 @@ details.plegable .dentro{padding:0 16px 16px}
    <h2>Lo que suma un plan</h2>
    <p class="sub">Buscar y leer es gratis. Esto es lo que se agrega al pagar; pulse «Pruébelo» para verlo funcionando con avisos reales.</p>
    <div class="valor-grid" id="valorPlan"></div>
-  </div>
-  <div class="bloque" id="inicio-ultimo">
-   <h2>Lo último que se publicó</h2>
-   <p class="sub" id="ultimoTxt"></p>
-   <div class="mini-lista" id="ultimos"></div>
   </div>
   <div class="bloque" id="inicio-estadisticas">
    <h2>Estadísticas principales</h2>
@@ -876,13 +896,38 @@ function iniInicio(){
   ...(RF.length?[[miles(RF.length),"derechos mineros con mineros del REINFO","con personas inscritas en el padrón del Ministerio de Energía y Minas","reinfo",COLOR.r]]:[[miles(P12.length),"petitorios mineros","en los últimos doce meses","ultimos12",COLOR.p]]),
   [miles(C.length+KT.length),KT.length?"concesiones con título":"concesiones otorgadas",KT.length?`${miles(C.length)} en las listas de El Peruano y ${miles(KT.length)} que solo están en el catastro del INGEMMET (de todos los años)`:"en las listas publicadas",KT.length?"tituladas":"otorgada",COLOR.c]
  ].map(([b,s,d,g,c])=>`<div class="cifra" style="--c:${c}"><b>${b}</b><div><span>${s} ${ayuda(g)}</span><small>${d}</small></div></div>`).join("");
- const ult=P.filter(p=>p.f===ULT);
- $("#ultimoTxt").innerHTML=`El ${fDia(ULT)} se publicaron ${plural(ult.length,"petitorio minero","petitorios mineros")}. Estos son algunos.`;
- $("#ultimos").innerHTML=ult.slice(0,6).map(tarjetaMini).join("");
+ iniUltimo();
  const t=PL.planes.find(x=>x.clave==="titular");
  $("#franjaPlanes").innerHTML=`<div><h3>Gratis para empezar. Y un plan para cuidar sus derechos.</h3><p>El Plan Titular avisa el mismo día si alguien pide un área cerca de sus derechos.</p></div><a class="btn" href="#planes" data-ir="planes">Ver los planes</a>`;
  topo();iniMercado();
 }
+/* Lo último que se publicó: los cinco últimos días con petitorios; cada día con su resumen y todas sus tarjetas en un carril */
+const ULTI={dia:"",t:null};
+function iniUltimo(){const dias=[...new Set(P.map(p=>p.f))].sort().reverse().slice(0,5);
+ const cuenta=d=>P.filter(p=>p.f===d).length,corto=d=>{const[a,m,x]=ymd(d);return `${DIAS[new Date(a,m-1,x).getDay()].slice(0,3)} ${x} ${MESES[m-1].slice(0,3)}`};
+ $("#ultDias").innerHTML=dias.map(d=>`<button type="button" data-dia="${d}"><b>${corto(d)}</b><small>${plural(cuenta(d),"petitorio","petitorios")}</small></button>`).join("");
+ $("#ultDias").addEventListener("click",e=>{const b=e.target.closest("[data-dia]");if(b)pintarUltimo(b.dataset.dia)});
+ $$(".ult-fl").forEach(b=>b.addEventListener("click",()=>{moverUlt(+b.dataset.fl);pausarUlt()}));
+ const pista=$("#ultimos");["pointerenter","focusin","touchstart"].forEach(ev=>pista.addEventListener(ev,pausarUlt,{passive:true}));
+ pista.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();moverUlt(e.key==="ArrowRight"?1:-1);pausarUlt()}});
+ $("#ultMapa").addEventListener("click",()=>{Object.assign(BUS,{q:"",k:"p",per:"todo",dep:"",tit:"",ha:0,zona:"",emp:"",dia:ULTI.dia,n:20});const q=$("#q");if(q)q.value="";
+  if(BUS.listo)pintarBuscar();bajar($("#inicio-buscar"))});
+ pintarUltimo(dias[0])}
+function pintarUltimo(d){ULTI.dia=d;const ps=P.filter(p=>p.f===d).sort((x,y)=>(y.hn||0)-(x.hn||0));
+ $$("#ultDias button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.dia===d));
+ const deps=new Set();ps.forEach(p=>p.dk.forEach(k=>deps.add(k)));const ha=ps.reduce((a,p)=>a+(p.hn||0),0),em=ps.filter(p=>p.em===1).length;
+ const top=[...deps].map(k=>[k,ps.filter(p=>p.dk.includes(k)).length]).sort((a,b)=>b[1]-a[1])[0];
+ $("#ultimoTxt").innerHTML=`El <b>${fDia(d)}</b> se publicaron <b>${plural(ps.length,"petitorio minero","petitorios mineros")}</b> en ${plural(deps.size,"departamento","departamentos")}: ${miles(ha)}${NB}ha en total, ${pct(em,ps.length)}${NB}% pedidos por empresas.`+(top&&deps.size>1?` Donde más se pidió: ${esc(depNom(top[0]))} (${miles(top[1])}).`:"");
+ $("#ultimos").innerHTML=ps.map(tarjetaUlt).join("");$("#ultimos").scrollLeft=0;
+ $("#ultNota").textContent="Ordenados de mayor a menor área. Pulse una tarjeta para ver su ficha, su área en el mapa y el aviso oficial.";
+ $("#ultMapa").textContent=ps.length===1?"Ver este petitorio en el mapa":`Ver los ${miles(ps.length)} en el mapa`;
+ clearInterval(ULTI.t);if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&ps.length>3)ULTI.t=setInterval(()=>moverUlt(1,true),4500)}
+function moverUlt(dir,solo){const s=$("#ultimos"),c=s.querySelector(".ult-t");if(!c)return;const paso=c.offsetWidth+12;
+ if(solo&&s.scrollLeft+s.clientWidth>=s.scrollWidth-4){s.scrollTo({left:0,behavior:"smooth"});return}
+ s.scrollBy({left:dir*paso,behavior:"smooth"})}
+function pausarUlt(){clearInterval(ULTI.t);ULTI.t=null}
+function tarjetaUlt(p){return `<div class="tarj ult-t" data-ficha="p:${p.i}" tabindex="0" role="button"><div class="ult-f">${formaSVG(p.v)}</div><span class="badge b-p">Petitorio</span>
+ <h3>${esc(p.n)}</h3><div class="meta"><span>${esc(lugarCorto(p))}</span><span><b>${esc(area(p))}</b></span><span>${esc(titular(p))}</span></div><span class="ult-ver">Ver ficha →</span></div>`}
 function tarjetaMini(p){return `<div class="tarj res" style="grid-template-columns:44px 1fr" data-ficha="p:${p.i}" tabindex="0" role="button"><div class="forma" style="width:44px;height:44px">${formaSVG(p.v)}</div><div><h3 style="font-size:15px">${esc(p.n)}</h3><div class="meta"><span>${esc(lugarCorto(p))}</span><span>${esc(area(p))}</span></div></div></div>`}
 function topo(){const s=$("#topo");const w=1400,h=620;let g="";
  [[1050,120,26],[260,520,20],[760,640,14]].forEach(([cx,cy,n],j)=>{for(let i=1;i<=n;i++){const r=i*22;let d="";for(let a=0;a<=72;a++){const t=a/72*Math.PI*2,rr=r*(1+.12*Math.sin(3*t+j+i*.15)+.06*Math.sin(5*t+i*.3));d+=(a?"L":"M")+(cx+rr*Math.cos(t)*1.35).toFixed(1)+","+(cy+rr*Math.sin(t)).toFixed(1)}g+=`<path d="${d}Z" fill="none" stroke="#fff" stroke-opacity="${i%5?.05:.1}" stroke-width="1"/>`}});
@@ -891,7 +936,7 @@ function formaSVG(v){if(!v||v.length<3)return `<svg viewBox="0 0 10 10"><rect x=
  const xs=v.map(q=>q[0]),ys=v.map(q=>q[1]),w=Math.max(...xs)||1,h=Math.max(...ys)||1,s=Math.max(w,h);
  return `<svg viewBox="${-s*.08} ${-s*.08} ${s*1.16} ${s*1.16}"><polygon points="${v.map(q=>`${q[0]+(s-w)/2},${s-q[1]-(s-h)/2}`).join(" ")}" fill="#ffd84d" stroke="#7a5200" stroke-width="${s/34}" stroke-linejoin="round"/></svg>`}
 /* ====================================================================== BUSCAR */
-const BUS={listo:false,q:"",k:"todo",per:"todo",dep:"",tit:"",ha:0,orden:"d",zona:"",emp:"",n:20,modo:"mapa"};
+const BUS={listo:false,q:"",k:"todo",per:"todo",dep:"",tit:"",ha:0,orden:"d",zona:"",emp:"",dia:"",n:20,modo:"mapa"};
 /* Meses en que la página no tiene ningún aviso (DT.vacios), dichos con palabras para el periodo elegido */
 function mesesVacios(a,b){const v=DT.vacios.filter(k=>k>=a.slice(0,7)&&k<=b.slice(0,7));if(!v.length)return"";const x=v[0],z=v[v.length-1],m=k=>MESES[+k.slice(5)-1],y=k=>k.slice(0,4);
  return x===z?`En ${m(x)} de ${y(x)}`:y(x)===y(z)?`De ${m(x)} a ${m(z)} de ${y(x)}`:`De ${m(x)} de ${y(x)} a ${m(z)} de ${y(z)}`}
@@ -907,15 +952,11 @@ function iniBuscar(){if(BUS.listo)return;BUS.listo=true;
  $("#q").addEventListener("input",()=>{clearTimeout(BUS.t);BUS.t=setTimeout(()=>{BUS.q=$("#q").value.trim();BUS.n=20;pintarBuscar()},250)});
  [["fPer","per"],["fDep","dep"],["fTit","tit"],["fHa","ha"],["fOrden","orden"]].forEach(([id,k])=>$("#"+id).addEventListener("change",e=>{BUS[k]=k==="ha"?+e.target.value:e.target.value;BUS.n=20;pintarBuscar()}));
  $("#tipoSeg").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;BUS.k=b.dataset.k;BUS.n=20;pintarBuscar()});
- $("#modoSeg").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;BUS.modo=b.dataset.m;if(BUS.modo!=="mapa"&&MB_LLENO)pantallaMapa(false);pintarBuscar(false)});
- $("#verMas").addEventListener("click",()=>{BUS.n+=20;pintarBuscar(false)});
  $("#chips").addEventListener("click",e=>{const b=e.target.closest("[data-quita]");if(!b)return;const k=b.dataset.quita;
-  if(k==="todo")Object.assign(BUS,{q:"",k:"todo",per:"todo",dep:"",tit:"",ha:0,zona:"",emp:""});else BUS[k]=k==="ha"?0:k==="per"?"todo":k==="k"?"todo":"";
+  if(k==="todo")Object.assign(BUS,{q:"",k:"todo",per:"todo",dep:"",tit:"",ha:0,zona:"",emp:"",dia:""});else BUS[k]=k==="ha"?0:k==="per"?"todo":k==="k"?"todo":"";
   if(k==="q"||k==="todo")$("#q").value="";BUS.n=20;pintarBuscar()});
  $("#copiarEnlace").addEventListener("click",copiarEnlace);
  $("#alertaBusq").addEventListener("click",()=>{const dep=BUS.dep!==""?+BUS.dep:null;marcar("alertas-prueba");ir("alertas","alertas-prueba");if(dep!=null){$("#simDep").value=dep;simProvincias();pintarSim()}});
- $("#lista").addEventListener("click",e=>{const r=e.target.closest("[data-ficha]");if(r&&!e.target.closest("a"))abrirFicha(r.dataset.ficha)});
- $("#lista").addEventListener("keydown",e=>{if(e.key==="Enter"){const r=e.target.closest("[data-ficha]");if(r)abrirFicha(r.dataset.ficha)}});
  pintarBuscar();
 }
 /* Enlaces que guardan la búsqueda. Fuera de internet (dentro de otra página o con doble clic) el enlace apunta al demo publicado */
@@ -926,23 +967,23 @@ function enlaceBusqueda(){const u=new URLSearchParams();
  const base=/^https?:$/.test(location.protocol)?location.href.split("#")[0]:WEB_DEMO;const q=u.toString();return base+"#buscar"+(q?"?"+q:"")}
 function leerEnlace(qs){const u=new URLSearchParams(qs);let algo=false;const ok=(k,v)=>{BUS[k]=v;algo=true};
  if(u.has("q"))ok("q",u.get("q").slice(0,120));
- if(["todo","p","c","o"].includes(u.get("k")))ok("k",u.get("k"));
+ if(["todo","p","c"].includes(u.get("k")))ok("k",u.get("k"));
  const per=u.get("per");if(per&&(["todo","12m","30d"].includes(per)||(/^\d{4}$/.test(per)&&per>="2013"&&per<=ULT.slice(0,4))))ok("per",per);
  if(u.has("dep")){const d=DT.deps.findIndex(n=>sinT(n)===sinT(u.get("dep")));if(d>=0)ok("dep",String(d))}
  if(["","1","0"].includes(u.get("tit"))&&u.has("tit"))ok("tit",u.get("tit"));
  if(["500","1000","5000"].includes(u.get("ha")))ok("ha",+u.get("ha"));
  if(["d","a","h"].includes(u.get("orden")))ok("orden",u.get("orden"));
  if(u.has("emp")&&EMP.has(u.get("emp")))ok("emp",u.get("emp"));
- if(["mapa","lista"].includes(u.get("modo")))ok("modo",u.get("modo"));
  if(algo){BUS.zona="";BUS.n=20;const q=$("#q");if(q)q.value=BUS.q}return algo}
 async function copiarEnlace(){const url=enlaceBusqueda(),b=$("#copiarEnlace"),s=b.querySelector("span");
  try{await navigator.clipboard.writeText(url);s.textContent="Enlace copiado";setTimeout(()=>{s.textContent="Copiar enlace"},2200)}
  catch(e){abrirModal(`<h2>Enlace de esta búsqueda</h2><p class="nota" style="margin-top:0">Cópielo y péguelo en un correo o un mensaje. Abre la plataforma con los mismos filtros.</p><input id="enlaceTxt" readonly style="width:100%;margin-top:10px" value="${esc(url)}">`);const i=$("#enlaceTxt");i.focus();i.select()}}
 function buscarDesde(q){BUS.q=(q||"").trim();marcar("buscar");ir("buscar");$("#q").value=BUS.q;BUS.n=20;if(BUS.listo)pintarBuscar()}
 document.addEventListener("click",e=>{const r=e.target.closest("#ultimos [data-ficha],#mapaVista [data-ficha],.mail [data-ficha]");if(r){e.preventDefault();abrirFicha(r.dataset.ficha)}});
+document.addEventListener("keydown",e=>{if(e.key!=="Enter")return;const r=e.target.closest&&e.target.closest("#ultimos [data-ficha]");if(r){e.preventDefault();abrirFicha(r.dataset.ficha)}});
 function coincide(x,palabras,codigo){if(codigo&&x.k!=="o"&&dig(x.c).includes(codigo))return true;return palabras.every(w=>x.s.includes(w))}
 function filtrar(salvo){const[a,b]=rango(BUS.per);const palabras=sinT(BUS.q).split(/\s+/).filter(Boolean);const codigo=/^[\d\s-]{6,}$/.test(BUS.q)?dig(BUS.q):"";
- return R.filter(x=>{if(x.f<a||x.f>b)return false;if(salvo!=="k"&&BUS.k!=="todo"&&(BUS.k==="c"?x.k!=="c"&&x.k!=="t":x.k!==BUS.k))return false;
+ return R.filter(x=>{if(x.k==="o")return false;if(BUS.dia&&x.f!==BUS.dia)return false;if(x.f<a||x.f>b)return false;if(salvo!=="k"&&BUS.k!=="todo"&&(BUS.k==="c"?x.k!=="c"&&x.k!=="t":x.k!==BUS.k))return false;
   if(salvo!=="dep"&&BUS.dep!==""&&!x.dk.includes(+BUS.dep))return false;
   if(BUS.tit!==""&&!(x.k==="p"&&String(x.em)===BUS.tit))return false;if(BUS.ha&&!(x.k==="p"&&x.hn>=BUS.ha))return false;
   if(BUS.zona&&!(x.k==="p"&&x.hx===BUS.zona))return false;if(BUS.emp&&!(x.k==="p"&&x.ek.includes(BUS.emp)))return false;
@@ -950,21 +991,18 @@ function filtrar(salvo){const[a,b]=rango(BUS.per);const palabras=sinT(BUS.q).spl
 function pintarBuscar(recalc=true){
  const L=filtrar();if(BUS.orden==="a")L.reverse();else if(BUS.orden==="h")L.sort((x,y)=>(y.hn||0)-(x.hn||0));
  const porK=filtrar("k").reduce((c,x)=>{const k=x.k==="t"?"c":x.k;c[k]=(c[k]||0)+1;return c},{});const tot=Object.values(porK).reduce((a,b)=>a+b,0);
- $("#tipoSeg").innerHTML=[["todo","Todo",tot],["p","Petitorios",porK.p||0],["c","Concesiones con título",porK.c||0],["o","Otros avisos",porK.o||0]].map(([k,n,c])=>`<button type="button" data-k="${k}" aria-pressed="${BUS.k===k}">${n}<small>${miles(c)}</small></button>`).join("");
+ $("#tipoSeg").innerHTML=[["todo","Todo",tot],["p","Petitorios",porK.p||0],["c","Concesiones con título",porK.c||0]].map(([k,n,c])=>`<button type="button" data-k="${k}" aria-pressed="${BUS.k===k}">${n}<small>${miles(c)}</small></button>`).join("");
  const porD=new Map();filtrar("dep").forEach(x=>x.dk&&x.dk.forEach(k=>porD.set(k,(porD.get(k)||0)+1)));
  $("#fDep").innerHTML=`<option value="">Todo el Perú</option>`+DT.deps.map((n,i)=>[n,i]).sort((x,y)=>x[0].localeCompare(y[0],"es")).map(([n,i])=>`<option value="${i}"${String(i)===BUS.dep?" selected":""}>${esc(n)} (${miles(porD.get(i)||0)})</option>`).join("");
  $("#fPer").value=BUS.per;$("#fTit").value=BUS.tit;$("#fHa").value=BUS.ha;$("#fOrden").value=BUS.orden;
- const ch=[];if(BUS.q)ch.push(["q",`«${BUS.q}»`]);if(BUS.per!=="todo")ch.push(["per",$("#fPer").selectedOptions[0].text]);if(BUS.dep!=="")ch.push(["dep",depNom(+BUS.dep)]);
+ const ch=[];if(BUS.q)ch.push(["q",`«${BUS.q}»`]);if(BUS.per!=="todo")ch.push(["per",$("#fPer").selectedOptions[0].text]);if(BUS.dep!=="")ch.push(["dep",depNom(+BUS.dep)]);if(BUS.dia)ch.push(["dia","Publicados el "+fCorta(BUS.dia)]);
  if(BUS.tit!=="")ch.push(["tit",BUS.tit==="1"?"Empresas":"Personas naturales"]);if(BUS.ha)ch.push(["ha",`${miles(BUS.ha)} ha o más`]);if(BUS.zona)ch.push(["zona","Zona del mapa"]);if(BUS.emp)ch.push(["emp",EMP.get(BUS.emp).n]);
  $("#chips").innerHTML=ch.map(([k,t])=>`<button class="chip" type="button" data-quita="${k}" aria-label="Quitar filtro ${esc(t)}">${esc(t)}<span>×</span></button>`).join("")+(ch.length>1?`<button class="enlace" type="button" data-quita="todo" style="font-size:13px">Quitar todos</button>`:"");
  const ps=L.filter(x=>x.k==="p"),ha=ps.reduce((a,p)=>a+(p.hn||0),0),em=ps.filter(p=>p.em===1).length;
  $("#tot").innerHTML=`<b>${miles(L.length)}</b> ${L.length===1?"resultado":"resultados"}`+(ps.length?` · ${plural(ps.length,"petitorio","petitorios")} · ${miles(ha)}${NB}ha · ${pct(em,ps.length)}${NB}% de empresas ${ayuda("empresas")}`:"");
  $("#csvBtn").innerHTML=puede("csv")?`<span class="con-plan"><button class="btn sec chico" type="button" id="csv">${ICO.dl}Descargar en Excel</button>${insignia("csv")}</span>`:`<button class="btn bloq chico" type="button" data-plan="${planDe("csv")}">${ICO.lock}Descargar en Excel <small>Plan Profesional</small></button>`;
  const csv=$("#csv");if(csv)csv.onclick=()=>descargarCSV(L);
- $$("#modoSeg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===BUS.modo));
- const enMapa=BUS.modo==="mapa";$("#lista").classList.toggle("oculto",enMapa);$(".mas").classList.toggle("oculto",enMapa||L.length<=BUS.n);$("#mapaVista").classList.toggle("oculto",!enMapa);
- if(enMapa){pintarMapaBusqueda(L.filter(x=>x.k==="p"||x.k==="c"));return}
- $("#lista").innerHTML=L.length?L.slice(0,BUS.n).map(filaRes).join(""):`<div class="vacio tarj"><b>No hay avisos con esta búsqueda.</b><br>Pruebe con menos palabras o quite algún filtro.</div>`;
+ pintarMapaBusqueda(L.filter(x=>x.k==="p"||x.k==="c"));
 }
 function filaRes(x){
  if(x.k==="p")return `<div class="tarj res" data-ficha="p:${x.i}" tabindex="0" role="button"><div class="forma">${formaSVG(x.v)}</div><div><h3>${esc(x.n)} <span class="badge b-p">Petitorio</span>${x.tit?`<span class="badge b-c">Ya tiene título</span>`:""}</h3>

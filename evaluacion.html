@@ -195,7 +195,7 @@ h2.sin-margen{margin:6px 0 8px;font-size:30px}
 .reg-filtros input,.reg-filtros select{font:inherit;font-size:14.5px;font-weight:400;color:var(--tinta);background:var(--superficie);border:1px solid var(--borde);border-radius:8px;padding:8px 10px;min-width:0}
 .reg-barra{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 10px;flex-wrap:wrap}.reg-barra p{margin:0;color:var(--tinta2)}
 .boton.sec2{background:var(--superficie);color:var(--acento);border:1px solid var(--borde);padding:8px 14px;font-size:14px}.boton.sec2:disabled{opacity:.5;cursor:default}
-table.reg-tabla{min-width:980px}table.reg-tabla td small{display:block;color:var(--tinta2);font-size:12.5px}
+table.reg-tabla{min-width:1140px}.reg-t span{display:block;font-size:12.5px;margin-bottom:3px;line-height:1.35}.reg-t small{color:var(--tinta2)}table.reg-tabla td small{display:block;color:var(--tinta2);font-size:12.5px}
 .reg-f a,.reg-f span{display:inline-block;margin:0 6px 3px 0;font-size:12.5px;white-space:nowrap}.reg-f span{color:var(--tinta2)}
 .reg-mas{text-align:center;margin:14px 0 0}
 @media (max-width:980px){.reg-filtros{grid-template-columns:1fr 1fr}.reg-q{grid-column:1/-1}}
@@ -311,7 +311,7 @@ table.comparacion tr.total th,table.comparacion tr.total td{font-weight:700;bord
    <div class="kpi"><div class="kpi-v">6 033</div><div class="kpi-e"><b>petitorios mineros</b> se publicaron en 2025. Cada uno es un área que alguien pide. <span class="etq dato">Dato</span></div></div>
    <div class="kpi alerta"><div class="kpi-v">23 de cada 100</div><div class="kpi-e"><b>petitorios</b> impresos en el Boletín Oficial no están en la página de Concesiones Mineras. <span class="etq dato">Dato</span></div></div>
    <div class="kpi"><div class="kpi-v">S/ 1,55 millones</div><div class="kpi-e"><b>de ingresos al año</b> desde el tercer año, en el escenario base, sin IGV. <span class="etq prop">Propuesta por validar</span></div></div>
-   <div class="kpi"><div class="kpi-v">Año 5</div><div class="kpi-e"><b>se recupera la inversión</b> en el escenario base, con S/ 720 042 puestos en el peor momento. <span class="etq prop">Propuesta por validar</span></div></div>
+   <div class="kpi"><div class="kpi-v">Año 5</div><div class="kpi-e"><b>se recupera la inversión</b> en el escenario base, con S/ 720 042 puestos en el peor momento. <span class="etq prop">Propuesta por validar</span></div></div>
   </div>
   <div class="hero-meta">Datos de los avisos de enero de 2013 al 17 de diciembre de 2026. Precios, clientes y costos son hipótesis del modelo de negocio.</div>
  </div>
@@ -339,7 +339,7 @@ table.comparacion tr.total th,table.comparacion tr.total td{font-weight:700;bord
  <h2>Decisiones que se piden</h2>
  <ol class="decide">
   <li><b>Aprobar la primera etapa:</b> el servicio gratuito con buscador, mapa, estadísticas y la alerta de cada lunes.</li>
-  <li><b>Probar los precios con clientes</b> en una página de registro antes de cobrar, empezando por el Plan Titular de S/ 360 al año con IGV.</li>
+  <li><b>Probar los precios con clientes</b> en una página de registro antes de cobrar, empezando por el Plan Titular de S/ 360 al año con IGV.</li>
   <li><b>Encargar al área legal</b> la revisión de los términos de uso del catastro del INGEMMET y de la forma de mostrar los precios.</li>
  </ol>
  <p class="centro"><button type="button" class="boton" id="imprimirResumen">Imprimir el resumen ejecutivo (una página)</button></p>
@@ -368,18 +368,18 @@ table.comparacion tr.total th,table.comparacion tr.total td{font-weight:700;bord
  y universidades.</p>
 
  <h3 class="h3-sec">Planes y precios del escenario base</h3>
- <div class="tabla-envoltura"><table class="comparacion"><thead><tr><th>Servicio</th><th>Unidad</th><th class="n">Precio con IGV</th><th class="n">Ventas al año</th><th class="n">Ingreso al año sin IGV</th></tr></thead><tbody><tr><th scope="row">Constancia digital de publicación</th><td>por aviso</td><td class="n">S/ 40</td><td class="n">2 600</td><td class="n">S/ 88 140</td></tr><tr><th scope="row">Plan Titular</th><td>al año</td><td class="n">S/ 360</td><td class="n">600</td><td class="n">S/ 183 048</td></tr><tr><th scope="row">Plan Profesional</th><td>al año por usuario</td><td class="n">S/ 2 940</td><td class="n">150</td><td class="n">S/ 373 730</td></tr><tr><th scope="row">Plan Empresa</th><td>al año</td><td class="n">S/ 17 700</td><td class="n">30</td><td class="n">S/ 450 000</td></tr><tr><th scope="row">Datos y conexión automática (API)</th><td>al año</td><td class="n">S/ 49 500</td><td class="n">5</td><td class="n">S/ 209 746</td></tr><tr><th scope="row">Informes de antecedentes</th><td>por derecho minero</td><td class="n">S/ 210</td><td class="n">500</td><td class="n">S/ 88 985</td></tr><tr><th scope="row">Reportes regionales</th><td>por reporte</td><td class="n">S/ 1 060</td><td class="n">40</td><td class="n">S/ 35 932</td></tr><tr><th scope="row">Convenios con entidades públicas</th><td>al año por entidad</td><td class="n">S/ 47 200</td><td class="n">3</td><td class="n">S/ 120 000</td></tr><tr class="total"><th scope="row">Total</th><td></td><td></td><td></td><td class="n">S/ 1 549 581</td></tr></tbody></table></div>
+ <div class="tabla-envoltura"><table class="comparacion"><thead><tr><th>Servicio</th><th>Unidad</th><th class="n">Precio con IGV</th><th class="n">Ventas al año</th><th class="n">Ingreso al año sin IGV</th></tr></thead><tbody><tr><th scope="row">Constancia digital de publicación</th><td>por aviso</td><td class="n">S/ 40</td><td class="n">2 600</td><td class="n">S/ 88 140</td></tr><tr><th scope="row">Plan Titular</th><td>al año, para una persona</td><td class="n">S/ 360</td><td class="n">600</td><td class="n">S/ 183 048</td></tr><tr><th scope="row">Plan Profesional</th><td>al año por persona</td><td class="n">S/ 2 940</td><td class="n">150</td><td class="n">S/ 373 730</td></tr><tr><th scope="row">Plan Empresa</th><td>al año, hasta diez personas</td><td class="n">S/ 17 700</td><td class="n">30</td><td class="n">S/ 450 000</td></tr><tr><th scope="row">Datos y conexión automática (API)</th><td>al año</td><td class="n">S/ 49 500</td><td class="n">5</td><td class="n">S/ 209 746</td></tr><tr><th scope="row">Informes de antecedentes</th><td>por derecho minero</td><td class="n">S/ 210</td><td class="n">500</td><td class="n">S/ 88 985</td></tr><tr><th scope="row">Reportes regionales</th><td>por reporte</td><td class="n">S/ 1 060</td><td class="n">40</td><td class="n">S/ 35 932</td></tr><tr><th scope="row">Convenios con entidades públicas</th><td>al año por entidad</td><td class="n">S/ 47 200</td><td class="n">3</td><td class="n">S/ 120 000</td></tr><tr class="total"><th scope="row">Total</th><td></td><td></td><td></td><td class="n">S/ 1 549 581</td></tr></tbody></table></div>
  <p class="nota-chica">Fuente: modelo de negocio (carpeta «Modelo de negocio»). Editora Perú recibe el precio sin el IGV de 18 %. Las ventas son hipótesis por validar.</p>
 
  <h3 class="h3-sec">Cuánto puede rendir</h3>
- <div class="tabla-envoltura"><table class="comparacion"><thead><tr><th>Escenario</th><th class="n">Conservador</th><th class="n">Base</th><th class="n">Optimista</th></tr></thead><tbody><tr><th scope="row">Ingresos al año, desde el tercer año</th><td class="n">S/ 590 104</td><td class="n">S/ 1 549 581</td><td class="n">S/ 3 077 126</td></tr><tr><th scope="row">Costo del equipo completo al año</th><td class="n">S/ 1 259 500</td><td class="n">S/ 1 259 500</td><td class="n">S/ 1 259 500</td></tr><tr><th scope="row">Resultado al año</th><td class="n">S/ -669 396</td><td class="n">S/ 290 081</td><td class="n">S/ 1 817 626</td></tr><tr><th scope="row">Lo que hay que poner en el peor momento</th><td class="n">S/ 1 550 626</td><td class="n">S/ 720 042</td><td class="n">S/ 567 287</td></tr><tr><th scope="row">Resultado acumulado en cinco años</th><td class="n">S/ -1 550 626</td><td class="n">S/ 224 990</td><td class="n">S/ 5 164 655</td></tr><tr><th scope="row">Año en que se recupera la inversión</th><td class="n">No se recupera en cinco años</td><td class="n">Año 5</td><td class="n">Año 3</td></tr></tbody></table></div>
- <p class="lead2">En el escenario base la plataforma deja S/ 290 081 al año desde el tercer año y recupera lo invertido en el año 5.
- La inversión inicial se estima entre S/ 450 000 y S/ 600 000. El escenario conservador no la recupera en cinco años: por eso se propone
+ <div class="tabla-envoltura"><table class="comparacion"><thead><tr><th>Escenario</th><th class="n">Conservador</th><th class="n">Base</th><th class="n">Optimista</th></tr></thead><tbody><tr><th scope="row">Ingresos al año, desde el tercer año</th><td class="n">S/ 590 104</td><td class="n">S/ 1 549 581</td><td class="n">S/ 3 077 126</td></tr><tr><th scope="row">Costo del equipo completo al año</th><td class="n">S/ 1 272 627</td><td class="n">S/ 1 272 627</td><td class="n">S/ 1 272 627</td></tr><tr><th scope="row">Resultado al año</th><td class="n">S/ -682 523</td><td class="n">S/ 276 954</td><td class="n">S/ 1 804 499</td></tr><tr><th scope="row">Lo que hay que poner en el peor momento</th><td class="n">S/ 1 550 626</td><td class="n">S/ 720 042</td><td class="n">S/ 567 287</td></tr><tr><th scope="row">Resultado acumulado en cinco años</th><td class="n">S/ -1 550 626</td><td class="n">S/ 185 609</td><td class="n">S/ 5 112 147</td></tr><tr><th scope="row">Año en que se recupera la inversión</th><td class="n">No se recupera en cinco años</td><td class="n">Año 5</td><td class="n">Año 3</td></tr></tbody></table></div>
+ <p class="lead2">En el escenario base la plataforma deja S/ 276 954 al año desde el tercer año y recupera lo invertido en el año 5.
+ La inversión inicial se estima entre S/ 450 000 y S/ 600 000. El escenario conservador no la recupera en cinco años: por eso se propone
  probar los precios antes de construir los planes de pago.</p>
  <p class="nota-chica">Fuente: modelo de negocio, hoja Resumen del Excel. Soles sin IGV. «Lo que hay que poner» es el mayor saldo negativo acumulado en los cinco años.</p>
 
  <h3 class="h3-sec" id="verificado">Qué está verificado y qué falta</h3>
- <div class="tabla-envoltura"><table class="comparacion"><thead><tr><th>Cifra</th><th>Estado</th><th>Por qué</th></tr></thead><tbody><tr><th scope="row">Petitorios publicados, faltantes y tiempos</th><td><span class="estado ok">Verificado</span></td><td>Se leyeron todos los avisos de la página de Concesiones Mineras y se compararon con los cuadernillos del Boletín Oficial.</td></tr><tr><th scope="row">Mostrar los precios con el IGV incluido</th><td><span class="estado ok">Verificado</span></td><td>El Código de Protección y Defensa del Consumidor (Ley N.º 29571, artículo 4.1) pide mostrar el precio total, con los tributos, y alcanza también a las empresas del Estado. A una empresa que compra para su negocio se le puede cotizar el precio más IGV.</td></tr><tr><th scope="row">Precio de la constancia digital, S/ 40 con IGV</th><td><span class="estado pend">Alto frente a sus referencias</span></td><td>Editora Perú vende la página digitalizada con valor legal a S/ 15,00 y la constancia de no publicación a S/ 5,00 (tarifa vigente desde el 15 de diciembre de 2021). Un certificado literal de SUNARP cuesta S/ 21,90 por hoja. Conviene probar entre S/ 15 y S/ 25.</td></tr><tr><th scope="row">Mineros del REINFO en el mapa</th><td><span class="estado ok">Verificado</span></td><td>El mapa usa el padrón público del Ministerio de Energía y Minas leído completo el 17 de diciembre de 2026: 22 166 inscripciones vigentes y 9 427 suspendidas, que no se muestran. Son inscripciones, no personas, y el REINFO se cierra el 31 de diciembre de 2026 según la ley que aprobó el Congreso, pendiente de promulgación.</td></tr><tr><th scope="row">Cantidad de clientes de cada plan</th><td><span class="estado pend">Hipótesis</span></td><td>Ninguna prueba con clientes la respalda todavía. La primera etapa propone medirla con una página de registro.</td></tr><tr><th scope="row">Costos del equipo y de la nube</th><td><span class="estado pend">Hipótesis</span></td><td>Son estimaciones del modelo de negocio. Deben cotizarse con quien construya la plataforma.</td></tr></tbody></table></div>
+ <div class="tabla-envoltura"><table class="comparacion"><thead><tr><th>Cifra</th><th>Estado</th><th>Por qué</th></tr></thead><tbody><tr><th scope="row">Petitorios publicados, faltantes y tiempos</th><td><span class="estado ok">Verificado</span></td><td>Se leyeron todos los avisos de la página de Concesiones Mineras y se compararon con los cuadernillos del Boletín Oficial.</td></tr><tr><th scope="row">Mostrar los precios con el IGV incluido</th><td><span class="estado ok">Verificado</span></td><td>El Código de Protección y Defensa del Consumidor (Ley N.º 29571, artículo 4.1) pide mostrar el precio total, con los tributos, y alcanza también a las empresas del Estado. A una empresa que compra para su negocio se le puede cotizar el precio más IGV.</td></tr><tr><th scope="row">Precio de la constancia digital, S/ 40 con IGV</th><td><span class="estado pend">Alto frente a sus referencias</span></td><td>Editora Perú vende la página digitalizada con valor legal a S/ 15,00 y la constancia de no publicación a S/ 5,00 (tarifa vigente desde el 15 de diciembre de 2021). Un certificado literal de SUNARP cuesta S/ 21,90 por hoja. Conviene probar entre S/ 15 y S/ 25.</td></tr><tr><th scope="row">Mineros del REINFO en el mapa</th><td><span class="estado ok">Verificado</span></td><td>El mapa usa el padrón público del Ministerio de Energía y Minas leído completo el 17 de diciembre de 2026: 22 166 inscripciones vigentes y 9 427 suspendidas, que no se muestran. Son inscripciones, no personas, y el REINFO se cierra el 31 de diciembre de 2026 según la ley que aprobó el Congreso, pendiente de promulgación.</td></tr><tr><th scope="row">Qué hay en el área de cada derecho</th><td><span class="estado ok">Verificado</span></td><td>Las capas públicas del INGEMMET (áreas naturales protegidas, zonas arqueológicas y urbanas, comunidades campesinas y nativas, cartera de proyectos, pasivos ambientales, UEA y libre denunciabilidad) se bajaron y se cruzaron con el área de cada derecho. Están en «Buscar un derecho» y en la ficha del demo. Cuándo actualizó cada entidad su capa no se sabe.</td></tr><tr><th scope="row">Cantidad de clientes de cada plan</th><td><span class="estado pend">Hipótesis</span></td><td>Ninguna prueba con clientes la respalda todavía. La primera etapa propone medirla con una página de registro.</td></tr><tr><th scope="row">Costos del equipo y de la nube</th><td><span class="estado pend">Hipótesis</span></td><td>Son estimaciones del modelo de negocio. Deben cotizarse con quien construya la plataforma.</td></tr></tbody></table></div>
 
  <h3 class="h3-sec">Etapas de la plataforma</h3>
  <div class="tabla-envoltura"><table class="comparacion"><thead><tr><th>Etapa</th><th>Qué se construye</th><th>Qué se necesita</th></tr></thead><tbody><tr><th scope="row">1. Servicio gratuito</th><td>Inicio con la búsqueda, el mapa y las estadísticas, y la alerta gratuita de cada lunes.</td><td>Un servidor con base de datos, la lectura diaria de avisos y un servicio de correos.</td></tr><tr><th scope="row">2. Plan Titular</th><td>Alertas el mismo día, petitorios cercanos, recordatorio de plazo y constancia digital.</td><td>Cobro en línea, la constancia con firma digital de Editora Perú y el cálculo de distancias entre áreas.</td></tr><tr><th scope="row">3. Planes Profesional y Empresa</th><td>Carpetas por cliente, seguimiento de empresas, descarga en Excel, tablero y aviso temprano.</td><td>La descarga diaria del catastro del INGEMMET, una vez revisados sus términos de uso.</td></tr></tbody></table></div>
@@ -428,7 +428,9 @@ table.comparacion tr.total th,table.comparacion tr.total td{font-weight:700;bord
  <p class="lead2">Una fila por derecho minero con lo que publican seis fuentes públicas: la página de Concesiones Mineras,
  el Boletín Oficial impreso de El Peruano, las listas de títulos, el catastro minero del INGEMMET, su registro de
  titulares y el REINFO. Así se completa lo que a la página le falta. Cubre los derechos con algún hecho
- (presentación, aviso, título o extinción) desde 2012.</p></div>
+ (presentación, aviso, título o extinción) desde 2012. La última columna dice qué hay en el área de cada derecho según
+ otras capas públicas: áreas naturales protegidas, zonas arqueológicas y urbanas, comunidades campesinas y nativas,
+ proyectos de la cartera minera, pasivos ambientales y áreas que quedaron libres para pedir.</p></div>
  <div class="tres">
   <div class="caja-n"><div class="cifra">78 153</div><p>derechos mineros reunidos, cada uno con el enlace a su fuente.</p></div>
   <div class="caja-n"><div class="cifra">33 129</div><p>no tienen aviso en la página de Concesiones Mineras: 11 271 salieron en el Boletín impreso, 856 están en una lista de títulos y 21 002 solo figuran en los registros del INGEMMET.</p></div>
@@ -452,16 +454,32 @@ table.comparacion tr.total th,table.comparacion tr.total td{font-weight:700;bord
    <option value="falta">Salió en el Boletín impreso y no está en la página</option>
    <option value="titfuera">Con título que no está en las listas</option>
    <option value="reinfo">Con mineros inscritos en el REINFO</option>
+   <option value="terr">Su área toca un área protegida, arqueológica, urbana o una comunidad</option>
+   <option value="anp">Toca un área natural protegida o su zona de amortiguamiento</option>
+   <option value="arq">Toca una zona arqueológica</option>
+   <option value="com">Toca una comunidad campesina o nativa</option>
+   <option value="pro">A 10 km o menos de un proyecto de la cartera minera</option>
+   <option value="uea">Integra una unidad económica administrativa (UEA)</option>
+   <option value="libre">Extinguido y libre para pedir</option>
   </select></label>
  </form>
  <div class="reg-barra"><p id="regCuenta" aria-live="polite">Cargando el registro…</p><button class="boton sec2" id="regCsv" type="button" disabled>Descargar resultados (CSV)</button></div>
- <div class="tabla-envoltura"><table class="comparacion reg-tabla" id="regTabla"><thead><tr><th scope="col">Derecho</th><th scope="col">Estado hoy</th><th scope="col">Departamento</th><th scope="col">Hectáreas</th><th scope="col">Presentado</th><th scope="col">Título</th><th scope="col">Titular</th><th scope="col">Fuentes</th></tr></thead><tbody></tbody></table></div>
+ <div class="tabla-envoltura"><table class="comparacion reg-tabla" id="regTabla"><thead><tr><th scope="col">Derecho</th><th scope="col">Estado hoy</th><th scope="col">Departamento</th><th scope="col">Hectáreas</th><th scope="col">Presentado</th><th scope="col">Título</th><th scope="col">Titular</th><th scope="col">Fuentes</th><th scope="col">Qué hay en el área</th></tr></thead><tbody></tbody></table></div>
  <p class="reg-mas"><button class="boton sec2" id="regMas" type="button" hidden>Ver 50 más</button></p>
  <p class="nota-chica">Fuentes: página de Concesiones Mineras y Boletín Oficial de El Peruano (datos al 17 de diciembre de 2026); catastro minero
  del INGEMMET en GEOCATMIN (actualizado el 17 de diciembre de 2026); registro de titulares del INGEMMET; padrón del REINFO del Ministerio de Energía y Minas,
  solo inscripciones vigentes. «Estado hoy» es el del catastro. Las personas naturales aparecen como «persona natural», sin su nombre. En la página:
  45 024 derechos; Boletín impreso: 47 861; listas de títulos: 15 578;
  catastro: 55 979; registro de titulares: 22 445; REINFO: 3 604.</p>
+ <p class="nota-chica">«Qué hay en el área»: cruce del área de cada derecho (la del catastro o, si ya no está,
+ la de su aviso) con las capas públicas del INGEMMET en GEOCATMIN, que reúnen datos del SERNANP, el Ministerio de Cultura,
+ COFOPRI y el Ministerio de Energía y Minas. Se marca cuando al menos el 1 % del área cae dentro de la capa: no quiere decir
+ que el derecho sea ilegal ni que no se pueda trabajar, sino que conviene revisarlo. De los 78 153 derechos,
+ 18 960 tocan alguna área protegida, arqueológica, urbana o una comunidad:
+ 879 un área natural protegida, 2 602 una zona de amortiguamiento,
+ 2 874 una zona arqueológica, 11 397 una comunidad campesina y
+ 982 una comunidad nativa. 9 696 están a 10 km o menos de un proyecto de la
+ cartera minera, 409 integran una UEA y 555 se extinguieron y quedaron libres para pedir.</p>
 </div></section>
 <section class="sec" id="sec-pagina" role="tabpanel"><div class="contenedor">
  <div class="sec-cab"><div class="eyebrow oscuro">Parte I</div><h2 class="sin-margen">La página hoy</h2>
@@ -718,11 +736,11 @@ table.comparacion tr.total th,table.comparacion tr.total td{font-weight:700;bord
  <h2>La propuesta</h2>
  <ul><li>Una plataforma gratuita con buscador por nombre, empresa, lugar y código, mapa con las áreas y estadísticas.</li>
   <li>Alertas por zona, empresa o código: gratis cada lunes y el mismo día en los planes de pago.</li>
-  <li>Planes desde S/ 360 al año con IGV, servicios por encargo y datos para entidades.</li></ul>
+  <li>Planes desde S/ 360 al año con IGV, servicios por encargo y datos para entidades.</li></ul>
  <h2>Los números del modelo de negocio</h2>
  <table><thead><tr><th></th><th>Conservador</th><th>Base</th><th>Optimista</th></tr></thead><tbody>
-  <tr><th>Ingresos al año</th><td>S/ 590 104</td><td>S/ 1 549 581</td><td>S/ 3 077 126</td></tr>
-  <tr><th>Resultado al año</th><td>S/ -669 396</td><td>S/ 290 081</td><td>S/ 1 817 626</td></tr>
+  <tr><th>Ingresos al año</th><td>S/ 590 104</td><td>S/ 1 549 581</td><td>S/ 3 077 126</td></tr>
+  <tr><th>Resultado al año</th><td>S/ -682 523</td><td>S/ 276 954</td><td>S/ 1 804 499</td></tr>
   <tr><th>Recupera la inversión</th><td>No se recupera en cinco años</td><td>Año 5</td><td>Año 3</td></tr></tbody></table>
  <p class="ri-nota">Soles sin IGV, desde el tercer año. Precios, clientes y costos son hipótesis por validar.</p>
  <h2>Decisiones que se piden</h2>
@@ -1116,7 +1134,9 @@ document.querySelectorAll("table.comparacion").forEach(t=>{const h=[...t.querySe
 /* Columnas: 0 código, 1 nombre, 2 estado, 3 departamentos (lista), 4 prov., 5 ha, 6 presentado, 7 título, 8 resolución, 9 extinción,
    10 titular, 11 sustancia, 12 aviso, 13 fecha del aviso, 14 fecha del Boletín, 15 página del Boletín, 16 Boletín,
    17 lista de títulos, 18 fuentes (bits: 1 página, 2 Boletín, 4 lista de títulos, 8 catastro, 16 registro de titulares,
-   32 REINFO, 64 título en una lista de la página), 19 inscripciones del REINFO */
+   32 REINFO, 64 título en una lista de la página), 19 inscripciones del REINFO, 20 territorio (bits del paso 36: 1 área
+   natural protegida, 2 amortiguamiento, 4 arqueológica, 8 urbana, 16 comunidad campesina, 32 comunidad nativa, 64 otra
+   restringida, 128 libre para pedir, 256 UEA, 512 pasivo, 1024 proyecto a 10 km, 2048 extinguido por la DAC), 21 texto */
 let REG=null,regCarga=null,regRes=[],regN=50,regClave=[],regAnio=[];
 const fdia=s=>s?`${s.slice(8,10)}/${s.slice(5,7)}/${s.slice(0,4)}`:"";
 const milesR=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ");
@@ -1147,7 +1167,8 @@ function armarReg(){const F=REG.filas;
   $("#regCsv").addEventListener("click",csvReg);$("#regCsv").disabled=false}
 function filtrarReg(){const F=REG.filas,q=normR($("#regQ").value.trim()).split(/\s+/).filter(Boolean),
     dep=$("#regDep").value,est=$("#regEst").value,an=$("#regAnio").value,fte=$("#regFte").value;
-  const ok={"":()=>true,pag:f=>f[18]&1,sinpag:f=>!(f[18]&1),falta:f=>!(f[18]&1)&&f[18]&2,titfuera:f=>f[7]&&!(f[18]&64),reinfo:f=>f[19]>0}[fte];
+  const ok={"":()=>true,pag:f=>f[18]&1,sinpag:f=>!(f[18]&1),falta:f=>!(f[18]&1)&&f[18]&2,titfuera:f=>f[7]&&!(f[18]&64),reinfo:f=>f[19]>0,
+    terr:f=>f[20]&63,anp:f=>f[20]&3,arq:f=>f[20]&4,com:f=>f[20]&48,pro:f=>f[20]&1024,uea:f=>f[20]&256,libre:f=>f[20]&128}[fte];
   regRes=[];for(let i=0;i<F.length;i++){const f=F[i];
     if(dep!==""&&!f[3].includes(+dep))continue;if(est!==""&&f[2]!==+est)continue;if(an&&regAnio[i]!==an)continue;if(!ok(f))continue;
     if(q.length&&!q.every(w=>regClave[i].includes(w)))continue;regRes.push(f)}
@@ -1160,19 +1181,19 @@ function fuentesR(f){const o=[];
   if(f[18]&8)o.push("<span>Catastro</span>");if(f[18]&16)o.push("<span>Registro de titulares</span>");
   if(f[19])o.push(`<span>REINFO: ${f[19]} ${f[19]===1?"inscripción":"inscripciones"}</span>`);
   return o.join(" ")}
-function pintarReg(){const H=["Derecho","Estado hoy","Departamento","Hectáreas","Presentado","Título","Titular","Fuentes"];
+function pintarReg(){const H=["Derecho","Estado hoy","Departamento","Hectáreas","Presentado","Título","Titular","Fuentes","Qué hay en el área"];
   const filas=regRes.slice(0,regN).map(f=>{const c=[
     `<b>${escR(f[1]||"Sin nombre")}</b><small>${escR(f[0])}</small>`,
     escR(REG.estados[f[2]])+(f[9]?`<small>Extinción: ${fdia(f[9])}</small>`:""),
     escR(f[3].map(i=>REG.deps[i]).join(", "))+(REG.provs[f[4]]?`<small>${escR(REG.provs[f[4]])}</small>`:""),
-    haR(f[5]),fdia(f[6]),(f[7]?fdia(f[7]):"Sin título")+(f[8]?`<small>${escR(f[8])}</small>`:""),escR(f[10]||"Sin dato"),fuentesR(f)];
-    return "<tr>"+c.map((x,i)=>`<td${i?` data-t="${H[i]}"`:""}${i===7?' class="reg-f"':""}>${x}</td>`).join("")+"</tr>"});
-  $("#regTabla tbody").innerHTML=filas.join("")||`<tr><td colspan="8">Ningún derecho cumple esos filtros.</td></tr>`;
+    haR(f[5]),fdia(f[6]),(f[7]?fdia(f[7]):"Sin título")+(f[8]?`<small>${escR(f[8])}</small>`:""),escR(f[10]||"Sin dato"),fuentesR(f),f[21]?f[21].split(" · ").map(x=>`<span>${escR(x)}</span>`).join(""):"<small>Nada en las capas revisadas</small>"];
+    return "<tr>"+c.map((x,i)=>`<td${i?` data-t="${H[i]}"`:""}${i===7?' class="reg-f"':i===8?' class="reg-t"':""}>${x}</td>`).join("")+"</tr>"});
+  $("#regTabla tbody").innerHTML=filas.join("")||`<tr><td colspan="9">Ningún derecho cumple esos filtros.</td></tr>`;
   const n=regRes.length;$("#regCuenta").textContent=`${milesR(n)} ${n===1?"derecho":"derechos"} de ${milesR(REG.filas.length)}`+(n>regN?` · se muestran los primeros ${milesR(Math.min(regN,n))}`:"");
   $("#regMas").hidden=n<=regN}
-function csvReg(){const cab=["Código","Nombre","Estado hoy","Departamento","Provincia","Hectáreas","Presentado","Título","Resolución del título","Extinción","Titular","Aviso en la página","Fecha del aviso","Boletín impreso","Página del Boletín","Fecha del Boletín","Lista de títulos","En el catastro","En el registro de titulares","Inscripciones del REINFO","Salió en el Boletín impreso y no está en la página"];
+function csvReg(){const cab=["Código","Nombre","Estado hoy","Departamento","Provincia","Hectáreas","Presentado","Título","Resolución del título","Extinción","Titular","Aviso en la página","Fecha del aviso","Boletín impreso","Página del Boletín","Fecha del Boletín","Lista de títulos","En el catastro","En el registro de titulares","Inscripciones del REINFO","Salió en el Boletín impreso y no está en la página","Qué hay en el área"];
   const q=v=>{v=String(v??"");return /[;"\n]/.test(v)?`"${v.replace(/"/g,'""')}"`:v};
-  const L=[cab.join(";")].concat(regRes.map(f=>[f[0],f[1],REG.estados[f[2]],f[3].map(i=>REG.deps[i]).join(", "),REG.provs[f[4]],haR(f[5]),fdia(f[6]),fdia(f[7]),f[8],fdia(f[9]),f[10],urlR(f[12]),fdia(f[13]),urlR(f[16]),f[15]||"",fdia(f[14]),urlR(f[17]),f[18]&8?"sí":"no",f[18]&16?"sí":"no",f[19]||"",!(f[18]&1)&&f[18]&2?"sí":"no"].map(q).join(";")));
+  const L=[cab.join(";")].concat(regRes.map(f=>[f[0],f[1],REG.estados[f[2]],f[3].map(i=>REG.deps[i]).join(", "),REG.provs[f[4]],haR(f[5]),fdia(f[6]),fdia(f[7]),f[8],fdia(f[9]),f[10],urlR(f[12]),fdia(f[13]),urlR(f[16]),f[15]||"",fdia(f[14]),urlR(f[17]),f[18]&8?"sí":"no",f[18]&16?"sí":"no",f[19]||"",!(f[18]&1)&&f[18]&2?"sí":"no",f[21]||""].map(q).join(";")));
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+L.join("\r\n")],{type:"text/csv;charset=utf-8"}));
   a.download="derechos_mineros_consolidado.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 /* ---------- Pestañas ---------- */

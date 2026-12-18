@@ -358,7 +358,9 @@ details.plegable .dentro{padding:0 16px 16px}
 .kpi .var .sube{color:var(--ok);font-weight:700}.kpi .var .baja{color:#a3121f;font-weight:700}
 .graficos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
 .graf{padding:16px 18px;display:flex;flex-direction:column;min-width:0}
-.graf.ancho{grid-column:1/-1}
+.graf.ancho{grid-column:1/-1}.graf.alto{grid-row:span 2}
+.est-reinfo{margin-top:30px;padding-top:22px;border-top:1px solid #e3e3e3}.est-reinfo h3{font-size:20px;margin:0 0 4px;display:flex;align-items:center;gap:8px}.est-reinfo h3::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--r,#c02cff)}
+.est-reinfo .kpi b{color:#7a1fa2}
 .graf-cab{display:flex;gap:10px;align-items:flex-start}
 .graf-cab h3{font-size:16.5px}
 .graf-cab .dl{margin-left:auto;flex:none}
@@ -599,6 +601,12 @@ details.plegable .dentro{padding:0 16px 16px}
    </div>
    <div class="kpis" id="kpis"></div>
    <div class="graficos" id="graficos"></div>
+   <div class="est-reinfo" id="estReinfo">
+    <h3>Mineros en formalización (REINFO) <span class="i" tabindex="0" role="button" data-g="reinfo" aria-label="Ayuda">i</span></h3>
+    <p class="sub" id="rNota"></p>
+    <div class="kpis" id="kpisR"></div>
+    <div class="graficos" id="grafR"></div>
+   </div>
   </div>
   <div class="bloque"><div class="franja" id="franjaPlanes"></div></div>
  </div>
@@ -1540,6 +1548,7 @@ function iniMercado(){if(MER.listo)return;MER.listo=true;periodos($("#mPer"),fal
  $("#graficos").addEventListener("click",e=>{const d=e.target.closest("[data-dep]");if(d){MER.dep=MER.dep===d.dataset.dep?"":d.dataset.dep;pintarMercado();return}
   const m=e.target.closest("svg.mapa .dep");if(m&&m.dataset.i>=0){MER.dep=MER.dep===m.dataset.i?"":m.dataset.i;pintarMercado();return}
   const b=e.target.closest("[data-png]");if(b)descargarPNG(b.dataset.png)});
+ $("#grafR").addEventListener("click",e=>{const d=e.target.closest("[data-depr]");if(d){MER.dep=d.dataset.depr;pintarMercado();return}const b=e.target.closest("[data-png]");if(b)descargarPNG(b.dataset.png)});
  pintarMercado()}
 function anterior(per){if(/^\d{4}$/.test(per)){const y=+per-1,f=per===ULT.slice(0,4)?ULT.slice(4):"-12-31";return[y+"-01-01",y+(f==="-02-29"?"-02-28":f)]}
  const[a,b]=rango(per);const n=dias(a,b)+1;return[masDias(a,-n),masDias(a,-1)]}
@@ -1561,9 +1570,47 @@ function pintarMercado(){
  G.push(grafDeps(L,dep));
  G.push(grafQuien(L));
  $("#graficos").innerHTML=G.join("");
+ pintarReinfo(dep);
 }
+/* REINFO: el padrón del MINEM es una foto (no dice cuándo se inscribió cada minero), así que no cambia con el periodo */
+const FUENTE_R="Fuente: padrón del REINFO del Ministerio de Energía y Minas y catastro minero del INGEMMET. Elaboración propia.";
+function depRF(r){if(r._dk===undefined){r._dk=null;for(const k of Object.keys(DT.LD||{})){const l=limitesDep(+k);if(l&&enDep(r,l)){r._dk=+k;break}}}return r._dk}
+function pintarReinfo(dep){const caja=$("#estReinfo");if(!caja)return;if(!RF.length||!DT.padron){caja.classList.add("oculto");return}
+ const PD=DT.padron,todos=RF,rr=dep==null?todos:todos.filter(r=>depRF(r)===dep),ins=rr.reduce((s,r)=>s+r.n,0),insT=todos.reduce((s,r)=>s+r.n,0);
+ const zona=dep==null?"todo el Perú":depNom(dep);
+ $("#rNota").innerHTML=`Foto del padrón al ${fLarga(PD.fecha)}. El padrón no dice cuándo se inscribió cada minero, por eso estas cifras no cambian con el periodo; sí con el departamento. Cada inscripción es un minero anotado para trabajar en un derecho minero.`;
+ const k=dep==null?[
+   ["Inscripciones vigentes en el padrón",miles(PD.vigentes),`<span>Y ${miles(PD.suspendidas)} suspendidas: ${miles(PD.vigentes+PD.suspendidas)} en total</span>`],
+   ["Dentro de un derecho minero",miles(insT),`<span>${pct(insT,PD.vigentes)}${NB}% de las vigentes. Las otras ${miles(PD.vigentes-insT)} son plantas de beneficio o no se ubican en un derecho</span>`],
+   ["Derechos mineros con mineros inscritos",miles(todos.length),`<span>En promedio ${String(Math.round(insT/todos.length*10)/10).replace(".",",")} inscripciones por derecho</span>`],
+   ["Derechos con un solo minero",miles(todos.filter(r=>r.n===1).length),`<span>${pct(todos.filter(r=>r.n===1).length,todos.length)}${NB}% de los derechos; ${miles(todos.filter(r=>r.n>=10).length)} tienen diez o más</span>`]]
+  :[["Derechos con mineros inscritos",miles(rr.length),`<span>${pct(rr.length,todos.length)}${NB}% de los del país</span>`],
+   ["Inscripciones vigentes en esos derechos",miles(ins),`<span>${pct(ins,insT)}${NB}% de las del país</span>`],
+   ["Derechos con un solo minero",miles(rr.filter(r=>r.n===1).length),`<span>${pct(rr.filter(r=>r.n===1).length,rr.length||1)}${NB}% de los derechos de ${esc(zona)}</span>`],
+   ["Derechos con diez o más",miles(rr.filter(r=>r.n>=10).length),`<span>Donde más mineros hay anotados</span>`]];
+ $("#kpisR").innerHTML=k.map(([l,v,s])=>`<div class="tarj kpi"><div class="lbl">${l}</div><b>${v}</b><div class="var">${s}</div></div>`).join("");
+ const G=[];
+ // 1. Departamentos
+ if(dep==null){const c=new Map();todos.forEach(r=>{const d=depRF(r);if(d!=null){const x=c.get(d)||[0,0];x[0]++;x[1]+=r.n;c.set(d,x)}});
+  const fl=[...c.entries()].sort((a,b)=>b[1][0]-a[1][0]).slice(0,12),max=Math.max(1,...fl.map(x=>x[1][0])),W=520,rh=30,H=fl.length*rh+6;
+  const g=fl.map(([d,[n,i]],j)=>{const w=(W-250)*n/max,y=j*rh+4;return `<g data-depr="${d}" style="cursor:pointer" data-tip="${esc(depNom(d))}: ${plural(n,"derecho","derechos")} con ${plural(i,"inscripción","inscripciones")}. Pulse para filtrar."><text x="0" y="${y+17}" font-size="13" fill="#262626">${esc(depNom(d))}</text><rect x="130" y="${y+6}" width="${Math.max(2,w).toFixed(1)}" height="16" rx="4" fill="#b35ad6"/><text x="${(136+w).toFixed(1)}" y="${y+19}" font-size="12" fill="#595959">${miles(n)} · ${miles(i)} insc.</text></g>`}).join("");
+  const t3=fl.slice(0,3),s3=t3.reduce((s,x)=>s+x[1][0],0);
+  G.push(tarjGraf("rdeps","Dónde hay más derechos con mineros del REINFO",t3.length?`${t3.map(x=>depNom(x[0])).join(", ").replace(/, ([^,]*)$/," y $1")} reúnen el ${pct(s3,todos.length)}${NB}% de los derechos con mineros inscritos.`:"",`<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Departamentos con más derechos con mineros del REINFO" font-family="Segoe UI,Arial,sans-serif">${g}</svg>`,{fuente:FUENTE_R,alto:true}))}
+ // 2. En qué derechos trabajan (estado en el catastro)
+ {const nom={TITULADO:"Concesión con título",BLOQUEADO:"Bloqueado",TRAMITE:"Petitorio en trámite",EXTINGUIDO:"Extinguido",OTROS:"Otro estado"},col={TITULADO:"#00b050",BLOQUEADO:"#8c8c8c",TRAMITE:"#e3a600",EXTINGUIDO:"#d9a0a5",OTROS:"#d9d9d9"};
+  const c=new Map();rr.forEach(r=>c.set(r.ley,(c.get(r.ley)||0)+1));const fl=[...c.entries()].sort((a,b)=>b[1]-a[1]),tot=Math.max(1,rr.length),W=520,rh=30,H=fl.length*rh+6,max=Math.max(1,...fl.map(x=>x[1]));
+  const g=fl.map(([e,n],j)=>{const w=(W-250)*n/max,y=j*rh+4;return `<g data-tip="${nom[e]||e}: ${plural(n,"derecho","derechos")} (${pct(n,tot)} %)"><text x="0" y="${y+17}" font-size="13" fill="#262626">${nom[e]||esc(e)}</text><rect x="170" y="${y+6}" width="${Math.max(2,w).toFixed(1)}" height="16" rx="4" fill="${col[e]||"#bfbfbf"}"/><text x="${(176+w).toFixed(1)}" y="${y+19}" font-size="12" fill="#595959">${miles(n)} (${pct(n,tot)}${NB}%)</text></g>`}).join("");
+  const ti=c.get("TITULADO")||0;
+  G.push(tarjGraf("rley","En qué derechos trabajan",rr.length?`${pct(ti,tot)}${NB}% trabaja dentro de una concesión con título. «Bloqueado» es el estado que el catastro del INGEMMET da a algunos derechos.`:"No hay derechos con mineros del REINFO en esta zona.",`<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Estado de los derechos con mineros del REINFO" font-family="Segoe UI,Arial,sans-serif">${g}</svg>`,{fuente:FUENTE_R}))}
+ // 3. Cuántos mineros hay en cada derecho
+ {const tr=[["1 inscripción",r=>r.n===1],["2 o 3",r=>r.n>=2&&r.n<=3],["4 a 9",r=>r.n>=4&&r.n<=9],["10 o más",r=>r.n>=10]].map(([l,f])=>[l,rr.filter(f).length]);
+  const W=520,H=150,max=Math.max(1,...tr.map(x=>x[1])),bw=W/tr.length;
+  const g=tr.map(([l,n],j)=>{const h=(H-50)*n/max,x=j*bw;return `<g data-tip="${l}: ${plural(n,"derecho","derechos")}"><rect x="${(x+bw*.2).toFixed(1)}" y="${(H-26-h).toFixed(1)}" width="${(bw*.6).toFixed(1)}" height="${Math.max(1,h).toFixed(1)}" rx="4" fill="#b35ad6"/><text x="${(x+bw/2).toFixed(1)}" y="${(H-32-h).toFixed(1)}" text-anchor="middle" font-size="12" fill="#262626">${miles(n)}</text><text x="${(x+bw/2).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="12" fill="#595959">${l}</text></g>`}).join("");
+  const uno=tr[0][1],diez=tr[3][1];
+  G.push(tarjGraf("rnum","Cuántos mineros hay en cada derecho",rr.length?`En ${pct(uno,rr.length||1)}${NB}% de los derechos hay un solo minero inscrito; en ${plural(diez,"derecho","derechos")} hay diez o más.`:"",`<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Inscripciones del REINFO por derecho" font-family="Segoe UI,Arial,sans-serif">${g}</svg>`,{fuente:FUENTE_R}))}
+ $("#grafR").innerHTML=G.join("")}
 const FUENTE="Fuente: avisos de la página de Concesiones Mineras del Diario Oficial El Peruano. Elaboración propia.";
-function tarjGraf(id,tit,idea,svg,{ancho,extra,g}={}){return `<div class="tarj graf${ancho?" ancho":""}" id="g-${id}"><div class="graf-cab"><h3>${tit} ${g?ayuda(g):""}</h3><button class="btn sec chico dl" type="button" data-png="${id}" aria-label="Descargar el gráfico como imagen">${ICO.dl}PNG</button></div><p class="idea">${idea}</p>${svg}${extra||""}<div class="fuente">${FUENTE}</div></div>`}
+function tarjGraf(id,tit,idea,svg,{ancho,alto,extra,g,fuente}={}){return `<div class="tarj graf${ancho?" ancho":""}${alto?" alto":""}" id="g-${id}"><div class="graf-cab"><h3>${tit} ${g?ayuda(g):""}</h3><button class="btn sec chico dl" type="button" data-png="${id}" aria-label="Descargar el gráfico como imagen">${ICO.dl}PNG</button></div><p class="idea">${idea}</p>${svg}${extra||""}<div class="fuente">${fuente||FUENTE}</div></div>`}
 function grafSerie(L,a,b,dep){const modo=MER.per==="todo"?"anio":MER.per==="30d"?"dia":"mes",porAnio=modo==="anio",fin=b>ULT?ULT:b;
  const clave=p=>modo==="anio"?p.f.slice(0,4):modo==="mes"?p.f.slice(0,7):p.f;const c=new Map();L.forEach(p=>{const k=clave(p);c.set(k,(c.get(k)||0)+1)});
  const ks=[];if(porAnio){for(let y=2013;y<=+ULT.slice(0,4);y++)ks.push(String(y))}else if(modo==="mes"){let[y,m]=a.split("-").map(Number);const[y2,m2]=fin.split("-").map(Number);while(y<y2||(y===y2&&m<=m2)){ks.push(`${y}-${String(m).padStart(2,"0")}`);m++;if(m>12){m=1;y++}}}else{let d=a;while(d<=fin){ks.push(d);d=masDias(d,1)}}
@@ -1599,7 +1646,7 @@ function descargarPNG(id){const card=$("#g-"+id),svg=card.querySelector("svg.ch"
  const s=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Segoe UI,Arial,sans-serif"><rect width="${W}" height="${H}" fill="#fff"/><rect width="${W}" height="8" fill="#c00000"/>
  <text x="${pad}" y="56" font-size="15" font-weight="700" fill="#c00000" letter-spacing="1.5">EL PERUANO · CONCESIONES MINERAS</text><text x="${pad}" y="94" font-size="30" font-weight="700" fill="#262626">${esc(titulo)}</text>
  ${ideaL.map((l,i)=>`<text x="${pad}" y="${122+i*22}" font-size="17" fill="#595959">${esc(l)}</text>`).join("")}${new XMLSerializer().serializeToString(clon)}
- <text x="${pad}" y="${H-40}" font-size="14" fill="#737373">${esc(MER.txt?MER.txt.charAt(0).toUpperCase()+MER.txt.slice(1)+". ":"")}${esc(FUENTE)}</text><text x="${pad}" y="${H-20}" font-size="14" fill="#737373">Datos al ${fLarga(ULT)}.</text></svg>`;
+ <text x="${pad}" y="${H-40}" font-size="14" fill="#737373">${esc(MER.txt&&!/^r[a-z]/.test(id)?MER.txt.charAt(0).toUpperCase()+MER.txt.slice(1)+". ":"")}${esc(card.querySelector(".fuente").textContent)}</text><text x="${pad}" y="${H-20}" font-size="14" fill="#737373">Datos al ${fLarga(ULT)}.</text></svg>`;
  const img=new Image();img.onload=()=>{const cv=document.createElement("canvas");cv.width=W*2;cv.height=H*2;const x=cv.getContext("2d");x.scale(2,2);x.drawImage(img,0,0);cv.toBlob(bl=>{const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=`grafico_${id}.png`;a.click()})};
  img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s)}
 /* ====================================================================== INFOGRAFÍAS */

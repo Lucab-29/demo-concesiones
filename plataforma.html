@@ -7,7 +7,7 @@
 <!-- Mapa real gratuito: Leaflet con OpenStreetMap (y vista satelital de Esri). Necesita internet; sin él, el demo usa su mapa propio. -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script async src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" onload="window.alCargarMapa&&alCargarMapa()"></script>
-<script async onload="window.alCargarMapa&&alCargarMapa()" src="https://unpkg.com/polygon-clipping@0.15.7/dist/polygon-clipping.umd.min.js" integrity="sha384-2gzcIyrtB96QDjrxsFcJ1O461CWiXJ8fiHgIkJLwTgy4WTktHXTOXt4dviXz9Y5Q" crossorigin="anonymous" onload="window.alCargarMapa&&alCargarMapa()"></script>
+<script async src="https://unpkg.com/polygon-clipping@0.15.7/dist/polygon-clipping.umd.min.js" integrity="sha384-2gzcIyrtB96QDjrxsFcJ1O461CWiXJ8fiHgIkJLwTgy4WTktHXTOXt4dviXz9Y5Q" crossorigin="anonymous" onload="window.alCargarMapa&&alCargarMapa()"></script>
 <style>
 :root{
  --pizarra:#1f1f1f;--pizarra2:#2e2e2e;--tinta:#262626;--tinta2:#595959;--tenue:#737373;
@@ -1250,7 +1250,7 @@ function mapaFicha(x,viaje){const fm=$("#fichaMapa");if(!fm||!x.g)return;FM=L.ma
  if(anima)m.setView([-9.3,-75],5);else m.fitBounds(caja,{padding:[28,28]});
  pol.bringToFront();encima.forEach(l=>l.bringToFront());
  setTimeout(()=>{if(FM!==m)return;m.invalidateSize();if(anima)m.flyToBounds(caja,{padding:[28,28],duration:3.2});else m.fitBounds(caja,{padding:[28,28]})},anima?600:350)}
-function fichaT(x){return `<span class="badge b-c">Concesión con título</span> <span class="badge b-o">Catastro del INGEMMET</span><h2>${esc(x.n)}</h2><div class="dos" style="margin-top:10px"><div><b>Código</b><br>${esc(x.c)}</div><div><b>Área en el catastro</b><br>${miles(Math.round(x.gha))}${NB}ha</div><div><b>Petitorio formulado</b><br>${fCorta(x.fp)}</div><div><b>Departamento</b><br>${esc(x.dk.map(depNom).join(" / ")||"No legible")}</div></div><p class="nota" style="margin-top:14px">Figura como titulada en el catastro minero del INGEMMET (GEOCATMIN, consultado el 14 de diciembre de 2026). Su lista de títulos no está en la página de Concesiones Mineras, por eso no tiene aviso ni PDF de El Peruano. No se muestran titulares.</p>${x.pet?`<p><a href="#" data-ficha="p:${x.pet.i}">Ver el aviso de su petitorio</a></p>`:""}`}
+function fichaT(x){return `<span class="badge b-c">Concesión con título</span> <span class="badge b-o">Catastro del INGEMMET</span><h2>${esc(x.n)}</h2><div class="dos" style="margin-top:10px"><div><b>Código</b><br>${esc(x.c)}</div><div><b>Área en el catastro</b><br>${miles(Math.round(x.gha))}${NB}ha</div><div><b>Petitorio formulado</b><br>${fCorta(x.fp)}</div><div><b>Departamento</b><br>${esc(x.dk.map(depNom).join(" / ")||"No legible")}</div></div><p class="nota" style="margin-top:14px">Figura como titulada en el catastro minero del INGEMMET (GEOCATMIN, consultado el ${DT.fuentes_fecha.catastro}). Su lista de títulos no está en la página de Concesiones Mineras, por eso no tiene aviso ni PDF de El Peruano. No se muestran titulares.</p>${x.pet?`<p><a href="#" data-ficha="p:${x.pet.i}">Ver el aviso de su petitorio</a></p>`:""}`}
 function abrirFicha(ref,quieto){if(ref.startsWith("t:")){abrirModal(fichaT(KT[+ref.slice(2)]));return}FICHA_ACTUAL=ref;const[k,i]=ref.split(":");const x=k==="p"?P[+i]:k==="c"?C[+i]:O.find(o=>o.i===+i);
  let cab="",cu="";
  if(k==="p"){const t=x.tit;
@@ -1454,8 +1454,6 @@ function grafSerie(L,a,b,dep){const modo=MER.per==="todo"?"anio":MER.per==="30d"
  const unidad={anio:"año",mes:"mes",dia:"día"}[modo];
  const idea=tot?`El ${unidad} con más petitorios fue ${modo==="dia"?"el "+fDia(pico):nomK(pico)}, con ${miles(c.get(pico)||0)}.${mesesVacios(a,fin)?` ${mesesVacios(a,fin)} la página de Concesiones Mineras no tiene avisos${hueco!=null?" (franjas rayadas)":""}.`:""}${incompleto}`:"No hay petitorios en este periodo.";
  return tarjGraf("serie",`Petitorios publicados por ${unidad}`,idea,`<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Petitorios por ${unidad}" font-family="Segoe UI,Arial,sans-serif">${defs}${g}</svg>`,{ancho:true})}
-function grafMapa(L,dep){const m=mapaSVG(L,{dep});const sin=L.filter(p=>p.la==null).length;
- return tarjGraf("mapa","Dónde se pide",`${miles(L.length-sin)} de ${plural(L.length,"petitorio","petitorios")} tienen ubicación legible. Pulse un departamento para filtrar.`,m.svg.replace('class="mapa"','class="mapa ch"'),{extra:m.ley,g:"hex"})}
 function grafDeps(L,dep){const c=new Map();L.forEach(p=>p.dk.forEach(k=>c.set(k,(c.get(k)||0)+1)));const f=[...c.entries()].sort((a,b)=>b[1]-a[1]).slice(0,14);const max=Math.max(1,...f.map(x=>x[1])),W=520,rh=30,H=f.length*rh+6;
  const g=f.map(([k,n],i)=>{const w=(W-200)*n/max,y=i*rh+4;return `<g data-dep="${k}" style="cursor:pointer" data-tip="${esc(depNom(k))}: ${plural(n,"petitorio","petitorios")}. Pulse para filtrar."><text x="0" y="${y+17}" font-size="13" fill="#262626"${dep===k?' font-weight="700"':""}>${esc(depNom(k))}</text><rect x="130" y="${y+6}" width="${Math.max(2,w).toFixed(1)}" height="16" rx="4" fill="${dep===k?"#8a1130":"#d9545a"}"/><text x="${(136+w).toFixed(1)}" y="${y+19}" font-size="12" fill="#595959">${miles(n)}</text></g>`}).join("");
  const tot=L.length,t3=f.slice(0,3).map(x=>x[0]),top3=L.filter(p=>p.dk.some(k=>t3.includes(k))).length,varios=L.filter(p=>p.dk.length>1).length;
@@ -1538,7 +1536,7 @@ function svgInf(){if(INF.tema==="zona")return infZona();if(INF.tema==="leer")ret
   if(dk==null)rf=RF.length;else{const lim=limitesDep(dk);if(lim)rf=RF.filter(r=>{const k="_d"+dk;if(r[k]===undefined)r[k]=enDep(r,lim);return r[k]}).length}
   cat={ct:dk==null?C.length+KT.length:C.filter(x=>x.dk.includes(dk)).length+KT.filter(x=>x.dk.includes(dk)).length,rf}}
  const M=marcoInf(tit,`Publicados del ${fLarga(a)} al ${fLarga(b)}`,tema==="tiempo"?`Fuente: avisos de la página de Concesiones Mineras de El Peruano. ${miles(con.length)} de ${miles(L.length)} petitorios traen la fecha en que se pidieron.`
-  :cat?`Fuentes: avisos de la página de Concesiones Mineras de El Peruano (${miles(ub)} de ${miles(L.length)} petitorios con ubicación legible) y catastro minero del INGEMMET al 14 de diciembre de 2026. Límites: INEI.`
+  :cat?`Fuentes: avisos de la página de Concesiones Mineras de El Peruano (${miles(ub)} de ${miles(L.length)} petitorios con ubicación legible) y catastro minero del INGEMMET al ${DT.fuentes_fecha.catastro}. Límites: INEI.`
   :`Fuente: avisos de la página de Concesiones Mineras de El Peruano. ${miles(ub)} de ${miles(L.length)} petitorios tienen ubicación legible para el mapa. Límites: INEI.`,idea);
  const{V,W,H}=M;let g=M.cab;if(!L.length)return envolver(W,H,g+letra(56,V?300:240,28,"No hay petitorios con esta selección. Pruebe con otro periodo.",N9)+M.fin,tit);
  const ha=L.reduce((s,p)=>s+(p.hn||0),0),em=L.filter(p=>p.em===1).length,na=L.filter(p=>p.em===0).length;

@@ -197,6 +197,8 @@ h1,h2,h3,h4{line-height:1.22;margin:0;letter-spacing:-.01em}
 .dep-n{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;background:rgba(255,255,255,.92);border:1px solid #8b1030;border-radius:6px;padding:1px 7px;font:700 13px/1.15 system-ui,sans-serif;color:#111;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:opacity .4s}
 .dep-n span{font-weight:400;font-size:10.5px;color:#404040}
 .dep-n.max{background:#8b1030;color:#fff}.dep-n.max span{color:#f3d9df}
+.dep-hover{position:absolute;z-index:700;pointer-events:none;display:flex;flex-direction:column;gap:1px;background:#fff;border:1px solid #8b1030;border-radius:8px;padding:5px 10px;font:13px/1.3 system-ui,sans-serif;color:#111;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.22);transform:translate(-50%,calc(-100% - 16px));opacity:0;transition:opacity .15s}
+.dep-hover.ver{opacity:1}.dep-hover.abajo{transform:translate(-50%,20px)}.dep-hover b{font-size:14px;color:#8b1030}.dep-hover span{color:#404040;font-size:12px}.dep-hover em{font-style:normal;font-size:11.5px;font-weight:600;color:#c8102e}.leaflet-container.dep-clic{cursor:pointer}
 .mb-anio{font:700 14px/1.2 system-ui,sans-serif;color:#8b1030;background:rgba(255,255,255,.9);padding:4px 9px;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.22);pointer-events:none}
 @media (prefers-reduced-motion:reduce){.dep-coro,.dep-n{transition:none}}
 /* Mapa en toda la pantalla: ocupa la ventana completa encima de todo; Esc o el botón lo devuelven a su lugar. */
@@ -1373,15 +1375,16 @@ function textoPadron(){const y=anioVer(),x=fotoR(y);
  if(x.sin_susp)s+=" Hasta 2020 no había suspensiones: todas las inscripciones estaban vigentes.";
  return s}
 const datoR=y=>{if(!RHAm().size)return"";const x=fotoR(y);return y<2017?" · REINFO: aún no existía":x?` · REINFO: ${miles(x.v)} vigentes al ${fCorta(x.f)}`:` · REINFO: sin cifra publicada de ${y}`};
-function tiraR(y){if(!RHAm().size)return"";const n=A1()-A0+1,W=430,H=30,bw=W/n,mx=Math.max(1,...[...RHAm().values()].map(x=>x.v+(x.s||0)));let g="";
+function tiraR(y){if(!RHAm().size)return"";const n=A1()-A0+1,W=430,H=30,bw=W/n,mx=Math.max(1,...[...RHAm().values()].map(x=>x.v+(x.s||0))),faltan=[];let g="";
  for(let i=0;i<n;i++){const a=A0+i,x=fotoR(a),fon=`<rect x="${(i*bw).toFixed(1)}" y="0" width="${bw.toFixed(1)}" height="${H}" fill="transparent"/>`;
-  if(!x){if(a>=2017)g+=`<g data-y="${a}">${fon}<text x="${(i*bw+bw/2).toFixed(1)}" y="${H-3}" font-size="9.5" text-anchor="middle" fill="#a6a6a6">s/d</text><title>${a}: no se encontró una cifra publicada del REINFO</title></g>`;continue}
+  if(!x){if(a>=2017){faltan.push(a);g+=`<g data-y="${a}">${fon}<rect x="${(i*bw+bw*.18).toFixed(1)}" y="${H-7}" width="${(bw*.64).toFixed(1)}" height="6" fill="none" stroke="#a6a6a6" stroke-width="1.2" stroke-dasharray="2 1.5"/><title>${a}: el MINEM no publicó una cifra del REINFO de ese año</title></g>`}continue}
   const hv=x.v/mx*(H-3),hs=(x.s||0)/mx*(H-3),op=a===y?1:.45,xx=(i*bw+bw*.18).toFixed(1),w=(bw*.64).toFixed(1);
   g+=`<g data-y="${a}">${fon}${hs>2?`<rect x="${xx}" y="${(H-hv-hs).toFixed(1)}" width="${w}" height="${(hs-1.5).toFixed(1)}" fill="#d9b8ec" opacity="${op}"/>`:""}<rect x="${xx}" y="${(H-hv).toFixed(1)}" width="${w}" height="${Math.max(1.5,hv).toFixed(1)}" fill="${COLOR.r}" opacity="${op}"/><title>REINFO ${a} (al ${fCorta(x.f)}): ${miles(x.v)} vigentes${x.s!=null?` y ${miles(x.s)} suspendidas`:""}. Fuente: ${esc(fuenteR(x).n)}</title></g>`}
- return `<div class="mt-tira"><span>REINFO en el país, con las cifras publicadas de cada año:<i style="background:${COLOR.r}"></i>vigentes<i style="background:#d9b8ec"></i>suspendidas</span><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Inscripciones del REINFO por año">${g}</svg></div>`}
+ return `<div class="mt-tira"><span>REINFO en el país, con las cifras publicadas de cada año:<i style="background:${COLOR.r}"></i>vigentes<i style="background:#d9b8ec"></i>suspendidas${faltan.length?`<i style="background:none;border:1.2px dashed #a6a6a6;box-sizing:border-box"></i>sin cifra publicada (${faltan.join(" y ")})`:""}</span><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Inscripciones del REINFO por año">${g}</svg></div>`}
 function filaR(fila,dep){const y=anioVer(),x=fotoR(y);
  if(y<2017)return fila(COLOR.r,"—","REINFO","El registro existe desde fines de 2016.");
- if(!x)return fila(COLOR.r,"s/d",`REINFO en ${y}`,"No se encontró una cifra publicada de ese año.");
+ if(!x){const q=(DT.RH.pais||[]).filter(p=>p.t||p.v).map(p=>[Math.abs(new Date(p.f)-new Date(y+"-07-01")),p]).sort((a,b)=>a[0]-b[0])[0];
+  return fila(COLOR.r,"—",`REINFO en ${y}`,`El MINEM no publicó una cifra de ese año.${q?` La más cercana: ${miles(q[1].t||q[1].v)} ${q[1].t?"inscripciones en total":"vigentes"} al ${fCorta(q[1].f)} (${esc(DT.RH.fu[q[1].fu].n)}).`:""}`)}
  const d=dep!=null&&x.dep?x.dep[dep]:null,v=d?d[0]:x.v,s=d?d[1]:x.s;
  return fila(COLOR.r,miles(v),`inscripciones vigentes en el REINFO ${d?"en "+esc(depNom(dep)):dep!=null?"en todo el país (no hay cifra del departamento ese año)":"en todo el país"}`,`al ${fCorta(x.f)}${s!=null?` · ${miles(s)} suspendidas`:""} · ${esc(fuenteR(x).n)}`)}
 function textoTiempo(){if(tiempoTodo())return"";return MB_T.anio<=A0?"Antes de 1992":MB_T.modo==="solo"?`Solo ${MB_T.anio}`:`Hasta ${MB_T.anio}`}
@@ -1504,7 +1507,7 @@ function pintarMapaReal(ps){
  $("#mapaVista").innerHTML=`<div class="tarj"><div id="mapaCaja" class="mapa-caja">${barraMapa()}<div id="mapaReal" class="mapa-real" role="region" aria-label="Mapa con los petitorios y las concesiones otorgadas"></div>${barraTiempo(ps,depT)}</div>
   <p class="nota" id="mbNota" style="color:#333;margin-top:10px"></p>
   <p class="nota">Las concesiones con título vienen de dos fuentes: con borde verde grueso, las de una lista de títulos de la página; con borde delgado, las que solo están en el catastro del INGEMMET. Pulse un área o un punto para ver sus datos.</p></div><aside class="tarj panel-stats" id="mbStats" aria-live="polite"></aside>`;$("#mapaVista").classList.add("una");
- MB=L.map("mapaReal",{preferCanvas:true});const capaR=L.layerGroup().addTo(MB),capaT=L.layerGroup().addTo(MB),capaX=L.layerGroup();
+ MB=L.map("mapaReal",{preferCanvas:true,minZoom:4,maxBounds:[[-30,-98],[12,-50]],maxBoundsViscosity:.9});const capaR=L.layerGroup().addTo(MB),capaT=L.layerGroup().addTo(MB),capaX=L.layerGroup();
  const fondos=capasBase(MB,null,null);activarBarra(fondos,()=>dibujar());activarTiempo(ps,depT,()=>dibujar());if(MB_LLENO)pantallaMapa(true);
  const dep=BUS.dep!==""?+BUS.dep:null,lim=dep!=null?limitesDep(dep):null;MB_DATOS={con,dep};
  MB.createPane("reinfo").style.zIndex=450;const renR=L.canvas({padding:.3,pane:"reinfo"});
@@ -1606,6 +1609,28 @@ function pintarMapaReal(ps){
   if(!CAPAS.some(k=>V[k]))tx.push("Marque al menos una capa en la barra de encima del mapa.");
   $("#mbNota").textContent=tx.filter(Boolean).join(" ")}
  MB.on("moveend",dibujar);dibujar();setTimeout(()=>MB&&MB.invalidateSize(),200);
+ if(matchMedia("(hover:hover)").matches){const pH=MB.createPane("hoverDep");pH.style.zIndex=396;pH.style.pointerEvents="none";const svH=L.svg({pane:"hoverDep",padding:.5});
+  const cajas=Object.keys(DT.LD||{}).map(k=>{const r=limitesDep(+k);if(!r)return null;let s=90,n=-90,w=180,e=-180;r.forEach(an=>an.forEach(([y,x])=>{if(y<s)s=y;if(y>n)n=y;if(x<w)w=x;if(x>e)e=x}));return{i:+k,r,s,n,w,e}}).filter(Boolean);
+  const dentro=(r,la,lo)=>r.some(an=>{let d=false;for(let i=0,j=an.length-1;i<an.length;j=i++){const[yi,xi]=an[i],[yj,xj]=an[j];if((yi>la)!==(yj>la)&&lo<(xj-xi)*(la-yi)/(yj-yi)+xi)d=!d}return d});
+  const tip=L.DomUtil.create("div","dep-hover",MB.getContainer());tip.setAttribute("aria-hidden","true");
+  let hov=null,capaH=null,raf=0,ev=null,cuenta=null;
+  const quitar=()=>{if(capaH){MB.removeLayer(capaH);capaH=null}hov=null;tip.classList.remove("ver")};
+  MB.on("movestart zoomstart",()=>{cuenta=null;quitar()});
+  MB.on("mousemove",e=>{ev=e;if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(!MB||!ev)return;const la=ev.latlng.lat,lo=ev.latlng.lng;
+   const c=cajas.find(o=>la>=o.s&&la<=o.n&&lo>=o.w&&lo<=o.e&&dentro(o.r,la,lo));if(!c){quitar();return}
+   if(!hov||hov.i!==c.i){if(capaH)MB.removeLayer(capaH);hov=c;
+    capaH=L.layerGroup([L.polygon(c.r,{renderer:svH,interactive:false,stroke:false,fillColor:"#c8102e",fillOpacity:.14}),
+     L.polygon(c.r,{renderer:svH,interactive:false,fill:false,color:"#fff",weight:6,opacity:.9}),
+     L.polygon(c.r,{renderer:svH,interactive:false,fill:false,color:"#8b1030",weight:2.8})]).addTo(MB);
+    if(!cuenta)cuenta=cuentaDep(MB_VER);const v=cuenta.get(c.i)||0;
+    const elegido=String(c.i)===BUS.dep;MB.getContainer().classList.toggle("dep-clic",!elegido);
+    tip.innerHTML=`<b>${esc(depNom(c.i))}</b><span>${CAPAS.some(k=>MB_VER[k])?plural(v,"derecho","derechos")+" con las capas marcadas":"Marque una capa para ver sus derechos"}${textoTiempo()?" · "+esc(textoTiempo()):""}</span>${elegido?"":`<em>Haga clic para ver solo ${esc(depNom(c.i))}</em>`}`}
+   const W=MB.getSize().x,pw=tip.offsetWidth/2+6,px=Math.max(pw,Math.min(W-pw,ev.containerPoint.x));
+   tip.classList.toggle("abajo",ev.containerPoint.y<tip.offsetHeight+24);tip.style.left=px+"px";tip.style.top=ev.containerPoint.y+"px";tip.classList.add("ver")})});
+  MB.on("mouseout",()=>{quitar();MB.getContainer().classList.remove("dep-clic")});
+  /* Clic en el departamento resaltado: se elige, como en el filtro. Si el clic abrió la ficha de un punto o un área, se respeta ese clic. */
+  MB.on("click",()=>{if(!hov||String(hov.i)===BUS.dep)return;if(MB._popup&&MB.hasLayer(MB._popup))return;
+   BUS.dep=String(hov.i);BUS.zona="";if($("#fDep"))$("#fDep").value=BUS.dep;quitar();pintarBuscar()})}
 }
 function pintarMapaBusqueda(todos){
  if(hayMapaReal()){pintarMapaReal(todos);return}
@@ -1708,7 +1733,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#v3d").hidden&&
 /* Mapa de la ficha: el área (amarilla si es petitorio, verde si es concesión otorgada) y las partes que también están en otra área.
    Abre en satélite. Sobre la imagen los trazos oscuros se pierden, así que cada contorno lleva debajo un halo negro más grueso y los
    contornos se vuelven a pintar al cambiar el fondo (sobre el mapa de calles van sin halo, con sus colores oscuros). */
-function mapaFicha(x,viaje){const fm=$("#fichaMapa");if(!fm||!x.g)return;const m=FM=L.map(fm,{scrollWheelZoom:false});capasBase(m,false,null,"Satélite");
+function mapaFicha(x,viaje){const fm=$("#fichaMapa");if(!fm||!x.g)return;const m=FM=L.map(fm,{scrollWheelZoom:false,minZoom:4,maxBounds:[[-30,-98],[12,-50]],maxBoundsViscosity:.9});capasBase(m,false,null,"Satélite");
  let sat=true;const pintar=[];
  /* est(sat) da el estilo del contorno; su campo halo es el color del halo, o nada */
  const contorno=(ll,est)=>{const h=L.polygon(ll,{fill:false,interactive:false}).addTo(m),p=L.polygon(ll,{}).addTo(m);

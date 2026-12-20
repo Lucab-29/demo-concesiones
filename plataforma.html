@@ -656,6 +656,25 @@ table.tbl-res{width:100%;border-collapse:collapse;font-size:14px}
  .nav{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-right:28px}
  .nav.al-final{-webkit-mask-image:none;mask-image:none}
 }
+
+.mas-btn[aria-expanded="true"]{background:#f7eaea;border-color:#e8a9a9}
+.mas-btn b{background:#8a1130;color:#fff;border-radius:99px;padding:0 7px;font-size:12px;margin-left:6px}
+.mas-filtros{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px 12px;margin-top:10px;padding:12px;border:1px solid var(--borde);border-radius:12px;background:#fff}
+.mas-filtros[hidden]{display:none}
+.filtros.sin-fijar{position:static!important}
+.mas-filtros label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--tinta2);font-weight:600}
+.mas-filtros select,.mas-filtros input{border:1px solid var(--borde);background:#fff;border-radius:8px;padding:7px 10px;font-size:14px;color:var(--tinta);font-weight:400;min-width:0;width:100%;box-sizing:border-box}
+.mas-filtros select:disabled{background:#f6f6f6;color:var(--tenue)}
+.mas-filtros .nota{grid-column:1/-1;margin:0}
+.th-ord{all:unset;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.th-ord span{opacity:.75;font-size:11px}.th-ord:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.tbl-res th[aria-sort]{background:#8a1130}
+.pag .tam{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--tinta2)}
+.pag .tam select{border:1px solid var(--borde);border-radius:8px;padding:5px 8px;font-size:13px;background:#fff}
+.fechas-info dd{font-weight:500}
+.copia-ficha{margin:10px 0 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.copia-ficha input{flex:1 1 260px;border:1px solid var(--borde);border-radius:8px;padding:6px 8px;font-size:13px}
+@media(max-width:560px){.mas-filtros{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -746,9 +765,19 @@ table.tbl-res{width:100%;border-collapse:collapse;font-size:14px}
    <select id="fPer" aria-label="Periodo"></select>
    <select id="fDep" aria-label="Departamento"></select>
    <select id="fTit" aria-label="Quién solicita"><option value="">Cualquier titular</option><option value="1">Solo empresas</option><option value="0">Solo personas naturales</option></select>
-   <select id="fHa" aria-label="Área"><option value="0">Cualquier área</option><option value="500">500 ha o más</option><option value="1000">1 000 ha o más</option><option value="5000">5 000 ha o más</option></select>
-   <select id="fOrden" aria-label="Orden"><option value="d">Más recientes primero</option><option value="a">Más antiguos primero</option><option value="h">Mayor área primero</option></select>
+   <select id="fOrden" aria-label="Orden"><option value="d">Más recientes primero</option><option value="a">Más antiguos primero</option><option value="h">Mayor área primero</option><option value="hm">Menor área primero</option><option value="n">Nombre de la A a la Z</option><option value="nz">Nombre de la Z a la A</option></select>
+   <button type="button" class="btn sec chico mas-btn" id="masBtn" aria-expanded="false" aria-controls="masFiltros">Más filtros<span id="masN"></span></button>
    <span class="i" tabindex="0" role="button" data-g="filtros" aria-label="Ayuda">i</span>
+  </div>
+  <div class="mas-filtros" id="masFiltros" hidden>
+   <label>Provincia<select id="fPr"></select></label>
+   <label>Distrito<select id="fDi"></select></label>
+   <label>Fecha de<select id="fFde"><option value="f">Publicación</option><option value="fp">Presentación</option></select></label>
+   <label>Desde<input id="fDesde" type="date"></label>
+   <label>Hasta<input id="fHasta" type="date"></label>
+   <label>Área mínima (ha)<input id="fHa" type="number" min="0" step="1" inputmode="numeric" placeholder="Sin mínimo"></label>
+   <label>Área máxima (ha)<input id="fHaX" type="number" min="0" step="1" inputmode="numeric" placeholder="Sin máximo"></label>
+   <p class="nota">Provincia y distrito solo vienen en los avisos de petitorio: al elegirlos, la lista muestra solo petitorios. La fecha de publicación es la del Boletín Oficial; las concesiones del catastro no se publicaron en la página y se filtran por su fecha de presentación.</p>
   </div>
   <div class="pruebas pruebas-claro" id="pruebasHero">Pruebe:</div>
   <div class="chips" id="chips"></div>
@@ -1092,10 +1121,10 @@ function ir(v,ancla){
 }
 function desdeHash(){if(typeof MB_LLENO!=="undefined"&&MB_LLENO)pantallaMapa(false);let h=location.hash.slice(1);
  /* «#buscar?q=Puno&dep=Cusco»: una búsqueda que alguien compartió */
- const i=h.indexOf("?");if(i>=0){const qs=h.slice(i+1);h=h.slice(0,i)||"buscar";if(leerEnlace(qs)&&BUS.listo)pintarBuscar()}
+ const i=h.indexOf("?");if(i>=0){const qs=h.slice(i+1);h=h.slice(0,i)||"buscar";FICHA_PEDIDA=new URLSearchParams(qs).get("ficha");if(leerEnlace(qs)&&BUS.listo)pintarBuscar()}
  try{h=decodeURIComponent(h)}catch(e){}
  h={"inicio-buscar":"mapa","inicio-estadisticas":"estadisticas"}[h]||h;
- const v=h.split("-")[0];ir(NAVEGA(v)?v:"inicio",h.includes("-")?h:null)}
+ const v=h.split("-")[0];ir(NAVEGA(v)?v:"inicio",h.includes("-")?h:null);if(FICHA_PEDIDA){const f=FICHA_PEDIDA;FICHA_PEDIDA=null;abrirPorCodigo(f)}}
 addEventListener("hashchange",desdeHash);addEventListener("popstate",desdeHash);
 document.addEventListener("click",e=>{const el=e.target.closest('[data-ir],a[href^="#"]');if(!el||el.hasAttribute("data-ficha")||el.hasAttribute("data-plan"))return;const t=el.dataset.ir||el.getAttribute("href").slice(1);const v=t.split("-")[0];if(!NAVEGA(v))return;e.preventDefault();
  marcar(t);ir(v,t.includes("-")?t:null)});
@@ -1256,7 +1285,7 @@ function formaSVG(v){if(!v||v.length<3)return `<svg viewBox="0 0 10 10"><rect x=
  const xs=v.map(q=>q[0]),ys=v.map(q=>q[1]),w=Math.max(...xs)||1,h=Math.max(...ys)||1,s=Math.max(w,h);
  return `<svg viewBox="${-s*.08} ${-s*.08} ${s*1.16} ${s*1.16}"><polygon points="${v.map(q=>`${q[0]+(s-w)/2},${s-q[1]-(s-h)/2}`).join(" ")}" fill="#ffd84d" stroke="#7a5200" stroke-width="${s/34}" stroke-linejoin="round"/></svg>`}
 /* ====================================================================== BUSCAR */
-const BUS={listo:false,q:"",k:"todo",per:"todo",dep:"",tit:"",ha:0,orden:"d",zona:"",emp:"",dia:"",n:20,modo:"mapa"};
+const BUS={listo:false,q:"",k:"todo",per:"todo",dep:"",tit:"",ha:0,hax:0,pr:"",di:"",fde:"f",fd:"",fh:"",orden:"d",zona:"",emp:"",dia:"",n:20,modo:"mapa"};
 /* Meses en que la página no tiene ningún aviso (DT.vacios), dichos con palabras para el periodo elegido */
 function mesesVacios(a,b){const v=DT.vacios.filter(k=>k>=a.slice(0,7)&&k<=b.slice(0,7));if(!v.length)return"";const x=v[0],z=v[v.length-1],m=k=>MESES[+k.slice(5)-1],y=k=>k.slice(0,4);
  return x===z?`En ${m(x)} de ${y(x)}`:y(x)===y(z)?`De ${m(x)} a ${m(z)} de ${y(x)}`:`De ${m(x)} de ${y(x)} a ${m(z)} de ${y(z)}`}
@@ -1270,29 +1299,31 @@ function iniBuscar(){if(BUS.listo)return;BUS.listo=true;
  periodos($("#fPer"),true);
  $("#fBusca").addEventListener("submit",e=>{e.preventDefault();BUS.q=$("#q").value.trim();BUS.n=20;pintarBuscar()});
  $("#q").addEventListener("input",()=>{clearTimeout(BUS.t);BUS.t=setTimeout(()=>{BUS.q=$("#q").value.trim();BUS.n=20;pintarBuscar()},250)});
- [["fPer","per"],["fDep","dep"],["fTit","tit"],["fHa","ha"],["fOrden","orden"]].forEach(([id,k])=>$("#"+id).addEventListener("change",e=>{BUS[k]=k==="ha"?+e.target.value:e.target.value;BUS.n=20;pintarBuscar()}));
+ [["fPer","per"],["fDep","dep"],["fTit","tit"],["fOrden","orden"]].forEach(([id,k])=>$("#"+id).addEventListener("change",e=>{if(e.target.value==="rango")return;BUS[k]=e.target.value;if(k==="per")BUS.fd=BUS.fh="";if(k==="dep")BUS.pr=BUS.di="";BUS.n=20;pintarBuscar()}));
  $("#tipoSeg").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;BUS.k=b.dataset.k;BUS.n=20;pintarBuscar()});
  $("#chips").addEventListener("click",e=>{const b=e.target.closest("[data-quita]");if(!b)return;const k=b.dataset.quita;
-  if(k==="todo")Object.assign(BUS,{q:"",k:"todo",per:"todo",dep:"",tit:"",ha:0,zona:"",emp:"",dia:""});else BUS[k]=k==="ha"?0:k==="per"?"todo":k==="k"?"todo":"";
+  if(k==="todo")Object.assign(BUS,{q:"",k:"todo",per:"todo",dep:"",tit:"",ha:0,hax:0,pr:"",di:"",fde:"f",fd:"",fh:"",zona:"",emp:"",dia:""});else if(k==="ha"){BUS.ha=0;BUS.hax=0}else if(k==="fd"){BUS.fd="";BUS.fh=""}else{BUS[k]=k==="per"?"todo":k==="k"?"todo":"";if(k==="dep")BUS.pr=BUS.di="";if(k==="pr")BUS.di=""}
   if(k==="q"||k==="todo")$("#q").value="";BUS.n=20;pintarBuscar()});
- $("#copiarEnlace").addEventListener("click",copiarEnlace);
+ $("#copiarEnlace").addEventListener("click",copiarEnlace);iniMas();
  $("#alertaBusq").addEventListener("click",()=>{const dep=BUS.dep!==""?+BUS.dep:null;marcar("alertas-prueba");ir("alertas","alertas-prueba");if(dep!=null){$("#simDep").value=dep;simProvincias();pintarSim()}});
  pintarBuscar();
 }
 /* Enlaces que guardan la búsqueda. Fuera de internet (dentro de otra página o con doble clic) el enlace apunta al demo publicado */
 const WEB_DEMO="https://lucab-29.github.io/demo-concesiones/plataforma.html";
-const BUS_INI={q:"",k:"todo",per:"todo",dep:"",tit:"",ha:0,orden:"d",emp:"",modo:"mapa"};
+const BUS_INI={q:"",k:"todo",per:"todo",dep:"",tit:"",ha:0,hax:0,pr:"",di:"",fde:"f",fd:"",fh:"",orden:"d",emp:"",modo:"mapa"};
 function enlaceBusqueda(){const u=new URLSearchParams();
  Object.keys(BUS_INI).forEach(k=>{if(String(BUS[k])===String(BUS_INI[k]))return;u.set(k,k==="dep"?depNom(+BUS.dep):BUS[k])});
- const base=/^https?:$/.test(location.protocol)?location.href.split("#")[0]:WEB_DEMO;const q=u.toString();return base+"#buscar"+(q?"?"+q:"")}
+ const base=/^https?:$/.test(location.protocol)?location.href.split("#")[0]:WEB_DEMO;const q=u.toString();return base+"#"+(typeof VISTA==="string"&&VISTA==="explorador"?"explorador":"buscar")+(q?"?"+q:"")}
 function leerEnlace(qs){const u=new URLSearchParams(qs);let algo=false;const ok=(k,v)=>{BUS[k]=v;algo=true};
  if(u.has("q"))ok("q",u.get("q").slice(0,120));
  if(["todo","p","c"].includes(u.get("k")))ok("k",u.get("k"));
  const per=u.get("per");if(per&&(["todo","12m","30d"].includes(per)||(/^\d{4}$/.test(per)&&per>="2013"&&per<=ULT.slice(0,4))))ok("per",per);
  if(u.has("dep")){const d=DT.deps.findIndex(n=>sinT(n)===sinT(u.get("dep")));if(d>=0)ok("dep",String(d))}
  if(["","1","0"].includes(u.get("tit"))&&u.has("tit"))ok("tit",u.get("tit"));
- if(["500","1000","5000"].includes(u.get("ha")))ok("ha",+u.get("ha"));
- if(["d","a","h"].includes(u.get("orden")))ok("orden",u.get("orden"));
+ if(/^\d{1,7}$/.test(u.get("ha")||""))ok("ha",+u.get("ha"));if(/^\d{1,7}$/.test(u.get("hax")||""))ok("hax",+u.get("hax"));
+ if(u.has("pr")&&PROV_DEP.has(u.get("pr")))ok("pr",u.get("pr"));if(u.has("di")&&u.get("di").length<=60)ok("di",u.get("di"));
+ if(["f","fp"].includes(u.get("fde")))ok("fde",u.get("fde"));["fd","fh"].forEach(k=>{if(/^\d{4}-\d{2}-\d{2}$/.test(u.get(k)||""))ok(k,u.get(k))});
+ if(["d","a","h","hm","n","nz"].includes(u.get("orden")))ok("orden",u.get("orden"));
  if(u.has("emp")&&EMP.has(u.get("emp")))ok("emp",u.get("emp"));
  if(algo){BUS.zona="";BUS.n=20;const q=$("#q");if(q)q.value=BUS.q}return algo}
 async function copiarEnlace(){const url=enlaceBusqueda(),b=$("#copiarEnlace"),s=b.querySelector("span");
@@ -1302,26 +1333,26 @@ function buscarDesde(q){BUS.q=(q||"").trim();marcar("buscar");ir("buscar");$("#q
 document.addEventListener("click",e=>{const r=e.target.closest("#ultimos [data-ficha],#mapaVista [data-ficha],.mail [data-ficha],#v3d [data-ficha]");if(r){e.preventDefault();abrirFicha(r.dataset.ficha)}});
 document.addEventListener("keydown",e=>{if(e.key!=="Enter")return;const r=e.target.closest&&e.target.closest("#ultimos [data-ficha]");if(r){e.preventDefault();abrirFicha(r.dataset.ficha)}});
 function coincide(x,palabras,codigo){if(codigo&&x.k!=="o"&&dig(x.c).includes(codigo))return true;return palabras.every(w=>x.s.includes(w))}
-function filtrar(salvo){const[a,b]=rango(BUS.per);const palabras=sinT(BUS.q).split(/\s+/).filter(Boolean);const codigo=/^[\d\s-]{6,}$/.test(BUS.q)?dig(BUS.q):"";
- return R.filter(x=>{if(x.k==="o")return false;if(BUS.dia&&x.f!==BUS.dia)return false;if(x.f<a||x.f>b)return false;if(salvo!=="k"&&BUS.k!=="todo"&&(BUS.k==="c"?x.k!=="c"&&x.k!=="t":x.k!==BUS.k))return false;
+function filtrar(salvo){guardaFiltros();const[a,b]=rango(BUS.per),rp=BUS.fd||BUS.fh,fk=BUS.fde==="fp"?"fp":"f",sinLug=salvo==="dep"||salvo==="pr"||salvo==="di";const palabras=sinT(BUS.q).split(/\s+/).filter(Boolean);const codigo=/^[\d\s-]{6,}$/.test(BUS.q)?dig(BUS.q):"";
+ return R.filter(x=>{if(x.k==="o")return false;if(BUS.dia&&x.f!==BUS.dia)return false;if(rp){const v=fk==="f"&&x.k==="t"?null:x[fk];if(!v||(BUS.fd&&v<BUS.fd)||(BUS.fh&&v>BUS.fh))return false}else if(x.f<a||x.f>b)return false;if(salvo!=="k"&&BUS.k!=="todo"&&(BUS.k==="c"?x.k!=="c"&&x.k!=="t":x.k!==BUS.k))return false;
   if(salvo!=="dep"&&BUS.dep!==""&&!x.dk.includes(+BUS.dep))return false;
-  if(BUS.tit!==""&&!(x.k==="p"&&String(x.em)===BUS.tit))return false;if(BUS.ha&&!(x.k==="p"&&x.hn>=BUS.ha))return false;
+  if(BUS.tit!==""&&!(x.k==="p"&&String(x.em)===BUS.tit))return false;if(BUS.ha||BUS.hax){const h=haDe(x);if(h==null||(BUS.ha&&h<BUS.ha)||(BUS.hax&&h>BUS.hax))return false}if(!sinLug&&BUS.pr&&!(x.k==="p"&&x.prs.includes(BUS.pr)))return false;if(!sinLug&&BUS.di&&!(x.k==="p"&&x.dis.includes(BUS.di)))return false;
   if(BUS.zona&&!(x.k==="p"&&x.hx===BUS.zona))return false;if(BUS.emp&&!(x.k==="p"&&x.ek.includes(BUS.emp)))return false;
   if(palabras.length&&!coincide(x,palabras,codigo))return false;return true})}
 function pintarBuscar(recalc=true){
- const L=filtrar();if(BUS.orden==="a")L.reverse();else if(BUS.orden==="h")L.sort((x,y)=>(y.hn||0)-(x.hn||0));
+ const L=ordenar(filtrar());TAB.L=L;
  const porK=filtrar("k").reduce((c,x)=>{const k=x.k==="t"?"c":x.k;c[k]=(c[k]||0)+1;return c},{});const tot=Object.values(porK).reduce((a,b)=>a+b,0);
  $("#tipoSeg").innerHTML=[["todo","Todo",tot],["p","Petitorios",porK.p||0],["c","Concesiones con título",porK.c||0]].map(([k,n,c])=>`<button type="button" data-k="${k}" aria-pressed="${BUS.k===k}">${n}<small>${miles(c)}</small></button>`).join("");
  const porD=new Map();filtrar("dep").forEach(x=>x.dk&&x.dk.forEach(k=>porD.set(k,(porD.get(k)||0)+1)));
  $("#fDep").innerHTML=`<option value="">Todo el Perú</option>`+DT.deps.map((n,i)=>[n,i]).sort((x,y)=>x[0].localeCompare(y[0],"es")).map(([n,i])=>`<option value="${i}"${String(i)===BUS.dep?" selected":""}>${esc(n)} (${miles(porD.get(i)||0)})</option>`).join("");
- $("#fPer").value=BUS.per;$("#fTit").value=BUS.tit;$("#fHa").value=BUS.ha;$("#fOrden").value=BUS.orden;
+ $("#fPer").value=BUS.per;$("#fTit").value=BUS.tit;$("#fOrden").value=BUS.orden;pintarMas();
  const ch=[];if(BUS.q)ch.push(["q",`«${BUS.q}»`]);if(BUS.per!=="todo")ch.push(["per",$("#fPer").selectedOptions[0].text]);if(BUS.dep!=="")ch.push(["dep",depNom(+BUS.dep)]);if(BUS.dia)ch.push(["dia","Publicados el "+fCorta(BUS.dia)]);
- if(BUS.tit!=="")ch.push(["tit",BUS.tit==="1"?"Empresas":"Personas naturales"]);if(BUS.ha)ch.push(["ha",`${miles(BUS.ha)} ha o más`]);if(BUS.zona)ch.push(["zona","Zona del mapa"]);if(BUS.emp)ch.push(["emp",EMP.get(BUS.emp).n]);
+ if(BUS.tit!=="")ch.push(["tit",BUS.tit==="1"?"Empresas":"Personas naturales"]);if(BUS.pr)ch.push(["pr","Provincia "+BUS.pr]);if(BUS.di)ch.push(["di","Distrito "+BUS.di]);if(BUS.fd||BUS.fh)ch.push(["fd",textoRango()]);if(BUS.ha||BUS.hax)ch.push(["ha",BUS.ha&&BUS.hax?`De ${miles(BUS.ha)} a ${miles(BUS.hax)} ha`:BUS.ha?`${miles(BUS.ha)} ha o más`:`Hasta ${miles(BUS.hax)} ha`]);if(BUS.zona)ch.push(["zona","Zona del mapa"]);if(BUS.emp)ch.push(["emp",EMP.get(BUS.emp).n]);
  $("#chips").innerHTML=ch.map(([k,t])=>`<button class="chip" type="button" data-quita="${k}" aria-label="Quitar filtro ${esc(t)}">${esc(t)}<span>×</span></button>`).join("")+(ch.length>1?`<button class="enlace" type="button" data-quita="todo" style="font-size:13px">Quitar todos</button>`:"");
  const ps=L.filter(x=>x.k==="p"),ha=ps.reduce((a,p)=>a+(p.hn||0),0),em=ps.filter(p=>p.em===1).length;
  $("#tot").innerHTML=`<b>${miles(L.length)}</b> ${L.length===1?"resultado":"resultados"}`+(ps.length?` · ${plural(ps.length,"petitorio","petitorios")} · ${miles(ha)}${NB}ha · ${pct(em,ps.length)}${NB}% de empresas ${ayuda("empresas")}`:"");
- $("#csvBtn").innerHTML=puede("csv")?`<span class="con-plan"><button class="btn sec chico" type="button" id="csv">${ICO.dl}Descargar en Excel</button>${insignia("csv")}</span>`:`<button class="btn bloq chico" type="button" data-plan="${planDe("csv")}">${ICO.lock}Descargar en Excel <small>Plan Profesional</small></button>`;
- const csv=$("#csv");if(csv)csv.onclick=()=>descargarCSV(L);
+ $("#csvBtn").innerHTML=puede("csv")?`<span class="con-plan"><button class="btn sec chico" type="button" id="xlsx">${ICO.dl}Descargar en Excel</button><button class="btn sec chico" type="button" id="csv" title="Texto separado por punto y coma">CSV</button>${insignia("csv")}</span>`:`<button class="btn bloq chico" type="button" data-plan="${planDe("csv")}">${ICO.lock}Descargar en Excel <small>Plan Profesional</small></button>`;
+ const csv=$("#csv");if(csv)csv.onclick=()=>descargarCSV(L);const xl=$("#xlsx");if(xl)xl.onclick=()=>descargarXLSX(L,xl);
  pintarMapaBusqueda(L.filter(x=>x.k==="p"||x.k==="c"));
 }
 function filaRes(x){
@@ -1424,7 +1455,7 @@ const A0=1991,A_EP=2013,A1=()=>+ULT.slice(0,4);
 const nomAnio=y=>y<=A0?"Antes de 1992":String(y);
 const MB_T={anio:null,modo:"hasta",reloj:null};
 const anioDe=x=>{const y=+(((x.k==="t"?x.fp:x.f)||"").slice(0,4))||0;return y&&y<A0?A0:y};
-const tiempoTodo=()=>BUS.per!=="todo"||MB_T.anio==null||(MB_T.modo==="hasta"&&MB_T.anio>=A1());
+const tiempoTodo=()=>BUS.per!=="todo"||!!(BUS.fd||BUS.fh)||MB_T.anio==null||(MB_T.modo==="hasta"&&MB_T.anio>=A1());
 const anioR=r=>r._y??=(m=>m?(+m[1]>=50?1900:2000)+ +m[1]:A0)(/^\d\d-\d{5}-(\d\d)/.exec(r.c||""));
 const anioRc=r=>Math.max(A0,anioR(r));
 /* El padrón del REINFO no dice cuándo se inscribió cada minero ni en qué derecho trabajaba en años pasados: los derechos con
@@ -1477,7 +1508,7 @@ function barrasTiempo(C){const n=C.p.length,W=430,H=46,bw=W/n,mx=Math.max(1,...C
 function datoTiempo(C){const y=MB_T.anio??A1(),k=y-A0,sum=a=>a===C.r?C.r[k]:MB_T.modo==="solo"?a[k]:a.slice(0,k+1).reduce((s,v)=>s+v,0);
  return `<b id="mtAnio">${y<=A0?"Antes de 1992":MB_T.modo==="solo"?`Solo ${y}`:y>=A1()?"Todos los años":`Hasta ${y}`}</b><small>${plural(sum(C.p),"petitorio","petitorios")} · ${plural(sum(C.c),"concesión con título","concesiones con título")}${datoR(y)}</small>`}
 function barraTiempo(ps,dep){
- if(BUS.per!=="todo")return `<div class="mapa-tiempo apagado" id="mapaTiempo"><span>La línea de tiempo recorre todos los años, desde antes de 1992 hasta hoy.</span><button type="button" class="enlace" id="mtUsar">Usar la línea de tiempo</button></div>`;
+ if(BUS.per!=="todo"||BUS.fd||BUS.fh)return `<div class="mapa-tiempo apagado" id="mapaTiempo"><span>La línea de tiempo recorre todos los años, desde antes de 1992 hasta hoy.</span><button type="button" class="enlace" id="mtUsar">Usar la línea de tiempo</button></div>`;
  const C=cuentaAnios(ps,dep),y=MB_T.anio??A1();
  return `<div class="mapa-tiempo" id="mapaTiempo"><button type="button" class="mt-play" id="mtPlay" aria-label="Recorrer los años en el mapa">${MB_T.reloj?ICO_PAUSA+"Pausa":ICO_PLAY+"Reproducir"}</button>
   <div class="mt-cuerpo"><div id="mtBarras">${barrasTiempo(C)}</div><input type="range" id="mtRango" min="${A0}" max="${A1()}" step="1" value="${y}" aria-label="Año del mapa" style="width:calc(100% - ${(100/(A1()-A0+1)).toFixed(3)}% + 16px);margin-left:calc(${(50/(A1()-A0+1)).toFixed(3)}% - 8px)"></div>
@@ -1485,7 +1516,7 @@ function barraTiempo(ps,dep){
 const ICO_PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>',ICO_PAUSA='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
 function pararTiempo(){if(MB_T.reloj){clearInterval(MB_T.reloj);MB_T.reloj=null}const b=$("#mtPlay");if(b)b.innerHTML=ICO_PLAY+"Reproducir"}
 function activarTiempo(ps,dep,redib){
- const u=$("#mtUsar");if(u){u.addEventListener("click",()=>{BUS.per="todo";MB_T.anio=A1();pintarBuscar()});return}
+ const u=$("#mtUsar");if(u){u.addEventListener("click",()=>{BUS.per="todo";BUS.fd=BUS.fh="";MB_T.anio=A1();pintarBuscar()});return}
  const C=cuentaAnios(ps,dep),r=$("#mtRango");
  const poner=y=>{MB_T.anio=Math.max(A0,Math.min(A1(),y));r.value=MB_T.anio;$("#mtBarras").innerHTML=barrasTiempo(C);$("#mtDato").innerHTML=datoTiempo(C);redib()};
  r.addEventListener("input",()=>{pararTiempo();poner(+r.value)});
@@ -1717,9 +1748,6 @@ function pintarMapaBusqueda(todos){
   <div class="tarj"><h3 style="font-size:16px;margin-bottom:8px">${BUS.zona?`${plural(sel.length,"petitorio","petitorios")} en la zona elegida`:"Elija una zona en el mapa"}</h3>${BUS.zona?`<ul class="cerca">${sel.slice(0,40).map(p=>`<li><a href="#" data-ficha="p:${p.i}">${esc(p.n)}</a><span>${fCorta(p.f)}</span></li>`).join("")}</ul>${sel.length>40?`<p class="nota">Se muestran 40. Use la lista para ver todos.</p>`:""}`:`<p class="nota" style="font-size:14px">Los hexágonos más oscuros reúnen más petitorios. La lista de la izquierda respeta los filtros de arriba.</p>`}</div>`;
  $("#mapaVista svg").addEventListener("click",e=>{const h=e.target.closest(".hx"),d=e.target.closest(".dep");if(h){BUS.zona=BUS.zona===h.dataset.z?"":h.dataset.z;pintarBuscar()}else if(d&&d.dataset.i>=0){BUS.dep=BUS.dep===d.dataset.i?"":d.dataset.i;BUS.zona="";pintarBuscar()}});
 }
-function descargarCSV(L){const f=x=>x.k==="p"?["Petitorio",x.n,x.c,x.t,lugar(x),x.hn??"",x.fp,x.f,pdf(x.a)]:x.k==="c"?["Concesión otorgada",x.n,x.c,x.t,x.dk.map(depNom).join(" / "),"","",x.f,pdf(x.a)]:x.k==="t"?["Concesión con título (catastro)",x.n,x.c,"",x.dk.map(depNom).join(" / "),Math.round(x.gha),x.fp,"",""]:["Otro aviso",tituloO(x),"","",DT.entidades[A[x.a].e],"","",x.f,pdf(x.a)];
- const filas=[["Tipo","Nombre","Código","Titular","Lugar","Hectáreas","Presentación","Publicación","PDF oficial"],...L.map(f)];
- const t="﻿"+filas.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(";")).join("\r\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));a.download="avisos_concesiones.csv";a.click()}
 /* ====================================================================== VISTA 3D
    El mapa sobre el relieve real: imagen de satélite de Esri sobre el modelo de elevación de los Terrain Tiles de Mapzen
    (datos abiertos en AWS), dibujado con MapLibre GL, gratuito y de código abierto. Se carga solo cuando alguien pide el 3D,
@@ -1807,21 +1835,185 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#v3d").hidden&&
 
 /* ====================================================================== tabla del Explorador (fase C) */
 const TAB={pag:0,tam:25};
-function listaOrdenada(){const L=filtrar();if(BUS.orden==="a")L.reverse();else if(BUS.orden==="h")L.sort((x,y)=>(y.hn||0)-(x.hn||0));return L}
+function listaOrdenada(){if(TAB.L)return TAB.L;const L=ordenar(filtrar());TAB.L=L;return L}
 function pintarTabla(){const el=$("#tablaRes");if(!el||!BUS.listo)return;const L=listaOrdenada();
  const np=Math.max(1,Math.ceil(L.length/TAB.tam));if(TAB.pag>=np)TAB.pag=np-1;if(TAB.pag<0)TAB.pag=0;const ini=TAB.pag*TAB.tam,V=L.slice(ini,ini+TAB.tam);
  const tipo=x=>x.k==="p"?["Petitorio","p"]:x.k==="c"?["Concesión otorgada","c"]:["Concesión del catastro","t"];
  const fila=x=>{const[tn,tk]=tipo(x),lug=x.k==="p"?lugar(x):(x.dk.map(depNom).join(" / ")||"—"),
    ha=x.k==="p"?(x.hn!=null?miles(x.hn)+NB+"ha":"—"):(x.gha?miles(Math.round(x.gha))+NB+"ha":"—"),u=x.k!=="t"&&x.a!=null?pdf(x.a):"";
   return `<tr data-ref="${refX(x)}" tabindex="0"><td data-l="Tipo"><span class="t-tipo t-${tk}">${tn}</span></td><td data-l="Nombre"><b>${esc(x.n||"Sin nombre")}</b><br><small>${esc(x.c||"")}</small></td><td data-l="Titular">${esc(x.k==="t"?"Ver en el catastro":titular(x))}</td><td data-l="Lugar">${esc(lug)}</td><td data-l="Área" class="num">${ha}</td><td data-l="Publicado">${x.k==="t"?"—":fCorta(x.f)}</td><td data-l="Documento">${u?`<a href="${esc(u)}" target="_blank" rel="noopener">PDF oficial</a>`:"—"}</td></tr>`};
- el.innerHTML=L.length?`<div class="tabla-env"><table class="tbl-res"><thead><tr><th>Tipo</th><th>Nombre y código</th><th>Titular</th><th>Lugar</th><th>Área</th><th>Publicado</th><th>Documento</th></tr></thead><tbody>${V.map(fila).join("")}</tbody></table></div>
-  <div class="pag"><span class="nota" style="margin:0">${DT.partes&&!RESTO.listo?`Faltan los petitorios anteriores al ${fCorta(DT.desdeP)}: se suman en unos segundos. `:""}Resultados ${miles(ini+1)} a ${miles(ini+V.length)} de ${miles(L.length)} · página ${miles(TAB.pag+1)} de ${miles(np)}</span><div class="der"><button class="btn sec chico" type="button" data-pag="-1"${TAB.pag?"":" disabled"}>‹ Anteriores</button><button class="btn sec chico" type="button" data-pag="1"${TAB.pag<np-1?"":" disabled"}>Siguientes ›</button><a class="btn chico" href="#mapa" data-ir="mapa">Ver en el mapa</a></div></div>`
+ el.innerHTML=L.length?`<div class="tabla-env"><table class="tbl-res"><thead><tr><th>Tipo</th>${thOrden("Nombre y código","n","nz")}<th>Titular</th><th>Lugar</th>${thOrden("Área","h","hm")}${thOrden("Publicado","d","a")}<th>Documento</th></tr></thead><tbody>${V.map(fila).join("")}</tbody></table></div>
+  <div class="pag"><span class="nota" style="margin:0">${DT.partes&&!RESTO.listo?`Faltan los petitorios anteriores al ${fCorta(DT.desdeP)}: se suman en unos segundos. `:""}Resultados ${miles(ini+1)} a ${miles(ini+V.length)} de ${miles(L.length)} · página ${miles(TAB.pag+1)} de ${miles(np)}</span><div class="der"><label class="tam">Por página <select data-tam aria-label="Resultados por página">${[25,50,100].map(n=>`<option${n===TAB.tam?" selected":""}>${n}</option>`).join("")}</select></label><button class="btn sec chico" type="button" data-pag="-1"${TAB.pag?"":" disabled"}>‹ Anteriores</button><button class="btn sec chico" type="button" data-pag="1"${TAB.pag<np-1?"":" disabled"}>Siguientes ›</button><a class="btn chico" href="#mapa" data-ir="mapa">Ver en el mapa</a></div></div>`
   :`<p class="nota">No hay resultados con estos filtros. Quite alguno para ver más.</p>`}
 {const n=$(".nav");if(n){const f=()=>n.classList.toggle("al-final",n.scrollLeft+n.clientWidth>=n.scrollWidth-4);n.addEventListener("scroll",f,{passive:true});addEventListener("resize",f);f()}}
 document.addEventListener("click",e=>{const t=$("#tablaRes");if(!t||!t.contains(e.target))return;const b=e.target.closest("[data-pag]");
  if(b){TAB.pag+=+b.dataset.pag;pintarTabla();bajar(t);return}if(e.target.closest("a"))return;const tr=e.target.closest("tr[data-ref]");if(tr)abrirFicha(tr.dataset.ref)});
 document.addEventListener("keydown",e=>{if(e.key!=="Enter")return;const tr=e.target.closest&&e.target.closest("#tablaRes tr[data-ref]");if(tr){e.preventDefault();abrirFicha(tr.dataset.ref)}});
 {const _pb=pintarBuscar;pintarBuscar=function(...a){TAB.pag=0;const r=_pb(...a);pintarTabla();return r}}
+/* ====================================================================== Explorador, fase D
+   Provincia y distrito vienen escritos en cada aviso de petitorio («Acomayo / Canas» cuando el área toca dos). La provincia se
+   asigna al departamento donde más aparece en avisos de un solo departamento; el distrito, a la provincia en avisos de una sola
+   provincia. Así las listas dependientes no mezclan nombres de otro departamento. */
+let PROV_DEP=new Map(),DIPR=new Set(),CODN=new Map(),FICHA_PEDIDA=null,DIR_ANTES=null,FICHA_X=null;
+function prepLugares(){const uno=new Map(),varios=new Map();DIPR=new Set();CODN=new Map();
+ [...P,...C].forEach(x=>{const k=x.k+"|"+x.c;CODN.set(k,(CODN.get(k)||0)+1)});
+ const partir=s=>(s||"").split(" / ").map(t=>t.trim()).filter(Boolean);
+ P.forEach(p=>{p.prs=partir(p.pr);p.dis=partir(p.di);if(p.prs.length===1)p.dis.forEach(d=>DIPR.add(p.prs[0]+"|"+d));
+  const m=p.dk.length===1?uno:varios;p.prs.forEach(n=>{if(!m.has(n))m.set(n,new Map());const c=m.get(n);p.dk.forEach(k=>c.set(k,(c.get(k)||0)+1))})});
+ const mayor=c=>[...c].sort((a,b)=>b[1]-a[1])[0][0];PROV_DEP=new Map();uno.forEach((c,n)=>PROV_DEP.set(n,mayor(c)));varios.forEach((c,n)=>{if(!PROV_DEP.has(n))PROV_DEP.set(n,mayor(c))})}
+{const _pp=preparar;preparar=function(){_pp();prepLugares()}}
+const haDe=x=>x.k==="p"?(x.hn??null):(x.gha>0?x.gha:null);
+function guardaFiltros(){if(BUS.per!=="todo"&&(BUS.fd||BUS.fh))BUS.fd=BUS.fh="";
+ if(BUS.pr&&(BUS.dep===""||PROV_DEP.get(BUS.pr)!==+BUS.dep))BUS.pr=BUS.di="";if(!BUS.pr&&BUS.di)BUS.di=""}
+function textoRango(){const q=BUS.fde==="fp"?"Presentados":"Publicados";return q+(BUS.fd&&BUS.fh?` del ${fCorta(BUS.fd)} al ${fCorta(BUS.fh)}`:BUS.fd?` desde el ${fCorta(BUS.fd)}`:` hasta el ${fCorta(BUS.fh)}`)}
+const COLA=new Intl.Collator("es",{sensitivity:"base",numeric:true,ignorePunctuation:true}),porNombre=(x,y)=>COLA.compare(x.n||"",y.n||"");
+function ordenar(L){const o=BUS.orden;if(o==="a")L.reverse();
+ else if(o==="h"||o==="hm"){const s=o==="h"?-1:1;L.sort((x,y)=>{const a=haDe(x),b=haDe(y);if(a==null)return b==null?0:1;if(b==null)return -1;return (a-b)*s})}
+ else if(o==="n")L.sort(porNombre);else if(o==="nz")L.sort((x,y)=>porNombre(y,x));return L}
+const ORD_ARIA={d:"descending",a:"ascending",h:"descending",hm:"ascending",n:"ascending",nz:"descending"};
+function thOrden(t,a,b){const on=BUS.orden===a||BUS.orden===b,sig=BUS.orden===a?b:a,asc=ORD_ARIA[BUS.orden]==="ascending";
+ return `<th${on?` aria-sort="${ORD_ARIA[BUS.orden]}"`:""}><button type="button" class="th-ord" data-orden="${sig}" title="Ordenar por ${t.toLowerCase()}">${t}<span aria-hidden="true">${on?(asc?"▲":"▼"):"↕"}</span></button></th>`}
+document.addEventListener("click",e=>{const b=e.target.closest("#tablaRes [data-orden]");if(!b)return;BUS.orden=b.dataset.orden;pintarBuscar();const t=$("#tablaRes");if(t)bajar(t)});
+document.addEventListener("change",e=>{const s=e.target.closest&&e.target.closest("#tablaRes [data-tam]");if(!s)return;TAB.tam=+s.value;TAB.pag=0;pintarTabla()});
+/* Con «Más filtros» abierto la barra de filtros deja de quedar fija arriba: si no, tapa la tabla al bajar */
+function verMas(abrir){const mb=$("#masBtn"),mf=$("#masFiltros");if(!mb||!mf)return;mf.hidden=!abrir;mb.setAttribute("aria-expanded",String(abrir));
+ const f=mf.closest(".filtros");if(f)f.classList.toggle("sin-fijar",abrir)}
+function iniMas(){const mb=$("#masBtn"),mf=$("#masFiltros");if(!mb||!mf)return;
+ mb.addEventListener("click",()=>verMas(mf.hidden));
+ $("#fPr").addEventListener("change",e=>{BUS.pr=e.target.value;BUS.di="";BUS.n=20;pintarBuscar()});
+ $("#fDi").addEventListener("change",e=>{BUS.di=e.target.value;BUS.n=20;pintarBuscar()});
+ $("#fFde").addEventListener("change",e=>{BUS.fde=e.target.value;BUS.n=20;pintarBuscar()});
+ const fecha=(id,k)=>$("#"+id).addEventListener("change",e=>{const v=e.target.value;BUS[k]=/^\d{4}-\d{2}-\d{2}$/.test(v)?v:"";
+  if(BUS.fd&&BUS.fh&&BUS.fd>BUS.fh){if(k==="fd")BUS.fh=BUS.fd;else BUS.fd=BUS.fh}if(BUS.fd||BUS.fh)BUS.per="todo";BUS.n=20;pintarBuscar()});
+ fecha("fDesde","fd");fecha("fHasta","fh");
+ const area=(id,k)=>$("#"+id).addEventListener("change",e=>{BUS[k]=Math.max(0,Math.round(+e.target.value||0));
+  if(BUS.ha&&BUS.hax&&BUS.ha>BUS.hax){if(k==="ha")BUS.hax=BUS.ha;else BUS.ha=BUS.hax}BUS.n=20;pintarBuscar()});
+ area("fHa","ha");area("fHaX","hax")}
+function pintarMas(){const pr=$("#fPr"),di=$("#fDi");if(!pr)return;
+ const opc=(c,sel,todos)=>{if(sel&&!c.has(sel))c.set(sel,0);return `<option value="">${todos}</option>`+[...c].sort((a,b)=>a[0].localeCompare(b[0],"es")).map(([n,k])=>`<option value="${esc(n)}"${n===sel?" selected":""}>${esc(n)} (${miles(k)})</option>`).join("")};
+ if(BUS.dep===""){pr.innerHTML=`<option value="">Elija antes un departamento</option>`;pr.disabled=true}
+ else{const c=new Map(),d=+BUS.dep;filtrar("pr").forEach(x=>{if(x.k==="p")x.prs.forEach(n=>{if(PROV_DEP.get(n)===d)c.set(n,(c.get(n)||0)+1)})});pr.disabled=false;pr.innerHTML=opc(c,BUS.pr,"Todas las provincias")}
+ if(!BUS.pr){di.innerHTML=`<option value="">Elija antes una provincia</option>`;di.disabled=true}
+ else{const c=new Map();filtrar("di").forEach(x=>{if(x.k==="p"&&x.prs.includes(BUS.pr))x.dis.forEach(n=>{if(DIPR.has(BUS.pr+"|"+n))c.set(n,(c.get(n)||0)+1)})});di.disabled=false;di.innerHTML=opc(c,BUS.di,"Todos los distritos")}
+ $("#fFde").value=BUS.fde;const fd=$("#fDesde"),fh=$("#fHasta");fd.value=BUS.fd;fh.value=BUS.fh;fd.max=fh.max=ULT;fd.min=fh.min=BUS.fde==="f"?"2013-01-01":"";
+ $("#fHa").value=BUS.ha||"";$("#fHaX").value=BUS.hax||"";
+ const fp=$("#fPer");let o=fp.querySelector('option[value="rango"]');
+ if(BUS.fd||BUS.fh){if(!o){o=document.createElement("option");o.value="rango";fp.prepend(o)}o.textContent="Fechas elegidas en «Más filtros»";fp.value="rango"}else if(o)o.remove();
+ const n=[BUS.pr,BUS.di,BUS.fd||BUS.fh,BUS.ha||BUS.hax].filter(Boolean).length;$("#masN").innerHTML=n?`<b>${n}</b>`:"";
+ if(n&&$("#masFiltros").hidden)verMas(true)}
+
+/* ---------------------------------------------------------------------- dirección propia y fechas de cada ficha */
+/* La dirección usa el código tal como se publicó («01-00007-25-L» no es «01-00007-25»). Si el mismo código salió en más de un
+   aviso (fe de erratas, nueva publicación, a veces el mismo día), se añade el número del aviso en El Peruano («2577874-2»). */
+const refCod=x=>x.k+":"+x.c+((x.k==="p"||x.k==="c")&&(CODN.get(x.k+"|"+x.c)||0)>1?":"+A[x.a].id:"");
+const hoyISO=()=>new Date(Date.now()-5*36e5).toISOString().slice(0,10);
+const vistaFicha=()=>typeof VISTA==="string"&&NAVEGA(VISTA)?VISTA:"explorador";
+function baseWeb(){return /^https?:$/.test(location.protocol)?location.href.split("#")[0]:WEB_DEMO}
+function enlaceFicha(x){return baseWeb()+"#"+vistaFicha()+"?ficha="+encodeURIComponent(refCod(x))}
+function fijarDireccion(x){if(!x||!x.c)return;try{const h="#"+vistaFicha()+"?ficha="+encodeURIComponent(refCod(x));if(location.hash===h)return;
+ if(DIR_ANTES==null)DIR_ANTES=location.hash&&!location.hash.includes("ficha=")?location.hash:"#"+vistaFicha();history.replaceState(null,"",h)}catch(e){}}
+function quitarDireccion(){const h=DIR_ANTES||"#"+vistaFicha();DIR_ANTES=null;try{if(location.hash.includes("ficha="))history.replaceState(null,"",h)}catch(e){}}
+function abrirPorCodigo(v,otra){const[k,cod0,f]=v.split(":"),cod=(cod0||"").trim().toUpperCase(),c=dig(cod);if(!c)return;
+ const L=k==="p"?P:k==="c"?C:k==="t"?KT:null;if(!L)return;let cand=L.filter(y=>(y.c||"").toUpperCase()===cod);if(!cand.length)cand=L.filter(y=>dig(y.c)===c);
+ const x=(f&&cand.find(y=>y.a!=null&&A[y.a].id===f))||cand[0];
+ if(x){abrirFicha(refX(x));return}
+ if(!otra&&k==="p"&&!RESTO.listo&&RESTO.p){const f=()=>abrirPorCodigo(v,true);RESTO.p.then(f,f);return}
+ if(!otra&&k==="t"&&!GEO.listo&&GEO.p){const f=()=>abrirPorCodigo(v,true);GEO.p.then(f,f);return}
+ abrirModal(`<h2>No se encontró ese derecho</h2><p>El código ${esc(cod)} no está entre los datos de la plataforma (avisos publicados hasta el ${fLarga(ULT)}). Puede estar mal escrito o no haberse publicado en la página de Concesiones Mineras.</p>`)}
+function fechasFicha(x){const cat=(DT.fuentes_fecha&&DT.fuentes_fecha.catastro)||"";
+ const usaCat=x.k==="t"||(x.k==="c"&&x.gf==="catastro")||(x.k==="p"&&x.tit&&x.tit.gf==="catastro");
+ const notaCat=`el catastro del INGEMMET se consultó el ${cat} (el demo no guarda la fecha en que el INGEMMET actualizó ese dato)`;
+ const filas=[["Publicación en El Peruano",x.k==="t"?"No tiene: su lista de títulos no está en la página de Concesiones Mineras":fDia(x.f)],
+  ["Extracción de los datos",x.k==="t"?`Descargado del catastro del INGEMMET el ${cat}`:`Leído de la página de Concesiones Mineras, con corte al ${DT.corte}`],
+  ["Actualización de la fuente",x.k==="t"?notaCat.charAt(0).toUpperCase()+notaCat.slice(1)+".":`La página publicó su último aviso el ${fLarga(ULT)}.`+(usaCat?` Para el área y la situación de la concesión, ${notaCat}.`:"")],
+  ["Consulta",`Hoy, ${fLarga(hoyISO())} (día en que se abre esta ficha)`]];
+ return `<div class="ficha-sec fechas-info"><h3>Fechas de esta información</h3><dl class="datos">${filas.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join("")}</dl>
+  <div class="copia-ficha"><button class="btn sec chico" type="button" data-copia-ficha><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1"/><path d="M14 10a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg><span>Copiar enlace de esta ficha</span></button></div></div>`}
+{const _af=abrirFicha;abrirFicha=function(ref,quieto){
+ if(ref.startsWith("t:")&&!KT.length&&GEO.p){GEO.p.then(()=>abrirFicha(ref,quieto));return}
+ _af(ref,quieto);const k=ref.split(":")[0];const x=k==="o"?null:deRef(ref);FICHA_X=x;if(!x)return;
+ const dest=k==="t"?$("#modalCaja"):$("#fichaCuerpo");if(!dest)return;const h=fechasFicha(x),ac=dest.querySelector(":scope > .acciones");
+ if(ac)ac.insertAdjacentHTML("beforebegin",h);else dest.insertAdjacentHTML("beforeend",h);fijarDireccion(x)}}
+{const _ct=cerrarTodo;cerrarTodo=function(){_ct();FICHA_X=null;quitarDireccion()}}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-copia-ficha]");if(!b||!FICHA_X)return;const url=enlaceFicha(FICHA_X),sp=b.querySelector("span");
+ try{await navigator.clipboard.writeText(url);sp.textContent="Enlace copiado";setTimeout(()=>{sp.textContent="Copiar enlace de esta ficha"},2200)}
+ catch(err){const c=b.parentNode;if(!c.querySelector("input"))c.insertAdjacentHTML("beforeend",`<input readonly aria-label="Enlace de esta ficha" value="${esc(url)}">`);const i=c.querySelector("input");i.value=url;i.focus();i.select()}});
+
+/* ---------------------------------------------------------------------- exportación: .xlsx de verdad y CSV
+   El .xlsx se arma aquí mismo, sin bibliotecas externas: un ZIP con las partes XML de una hoja de cálculo (Office Open XML).
+   Si el navegador sabe comprimir (CompressionStream) los archivos van comprimidos; si no, van sin comprimir y el archivo pesa más. */
+function filasExport(L){const cab=["Tipo","Nombre","Código","Titular","Departamento","Provincia","Distrito","Hectáreas","Fecha de presentación","Fecha de publicación","Documento oficial (PDF)","Ficha en la plataforma"];
+ const tipo=x=>x.k==="p"?"Petitorio":x.k==="c"?"Concesión otorgada":x.k==="t"?"Concesión con título (catastro)":"Otro aviso";
+ return [cab,L.map(x=>{const h=haDe(x);return [tipo(x),x.k==="o"?tituloO(x):(x.n||""),x.c||"",x.k==="t"?"":x.k==="o"?DT.entidades[A[x.a].e]:titular(x),(x.dk||[]).map(depNom).join(" / "),
+  x.k==="p"?x.pr||"":"",x.k==="p"?x.di||"":"",h==null?null:Math.round(h*100)/100,x.fp||null,x.k==="t"?null:x.f,x.k!=="t"&&x.a!=null&&pdf(x.a)?pdf(x.a):"",x.k==="o"?"":enlaceFicha(x)]})]}
+function bajarBlob(b,nombre){const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=nombre;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+function descargarCSV(L){const[cab,F]=filasExport(L);const v=x=>x==null?"":typeof x==="number"?String(x).replace(".",","):String(x);
+ const t="\ufeff"+[cab,...F].map(r=>r.map(x=>`"${v(x).replace(/"/g,'""')}"`).join(";")).join("\r\n");bajarBlob(new Blob([t],{type:"text/csv"}),`concesiones_explorador_${ULT}.csv`)}
+let CRC_T=null;
+function crc32(u){if(!CRC_T){CRC_T=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;CRC_T[n]=c>>>0}}
+ let c=~0;for(let i=0;i<u.length;i++)c=CRC_T[(c^u[i])&255]^(c>>>8);return(~c)>>>0}
+async function desinflar(u){if(typeof CompressionStream==="undefined")return null;try{return new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer())}catch(e){return null}}
+async function armarZip(archivos,tipo){const enc=new TextEncoder(),partes=[],central=[];let off=0;
+ for(const[nombre,texto]of archivos){const nb=enc.encode(nombre),dat=enc.encode(texto),crc=crc32(dat),cz=await desinflar(dat),met=cz&&cz.length<dat.length?8:0,d=met?cz:dat;
+  const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,met,true);h.setUint16(12,0x21,true);
+  h.setUint32(14,crc,true);h.setUint32(18,d.length,true);h.setUint32(22,dat.length,true);h.setUint16(26,nb.length,true);partes.push(new Uint8Array(h.buffer),nb,d);
+  const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(10,met,true);c.setUint16(14,0x21,true);
+  c.setUint32(16,crc,true);c.setUint32(20,d.length,true);c.setUint32(24,dat.length,true);c.setUint16(28,nb.length,true);c.setUint32(42,off,true);central.push(new Uint8Array(c.buffer),nb);off+=30+nb.length+d.length}
+ const tam=central.reduce((s,u)=>s+u.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,archivos.length,true);e.setUint16(10,archivos.length,true);e.setUint32(12,tam,true);e.setUint32(16,off,true);
+ return new Blob([...partes,...central,new Uint8Array(e.buffer)],{type:tipo})}
+const xEsc=s=>String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,"").replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]));
+const colL=i=>{let s="";i++;while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=(i-m-1)/26}return s};
+/* Celdas: texto, número, {n,s} número con estilo, {d:"aaaa-mm-dd"} fecha, {url,txt} enlace, {t,s} texto con estilo */
+function hojaXML(filas,anchos,op={}){const filasX=filas.map((r,ri)=>`<row r="${ri+1}">`+r.map((v,ci)=>{if(v==null||v==="")return"";const ref=colL(ci)+(ri+1);
+  if(typeof v==="number")return `<c r="${ref}"><v>${v}</v></c>`;
+  if(v.n!=null)return `<c r="${ref}"${v.s?` s="${v.s}"`:""}><v>${v.n}</v></c>`;
+  if(v.d){const[y,m,d]=v.d.split("-").map(Number);return `<c r="${ref}" s="2"><v>${(Date.UTC(y,m-1,d)-Date.UTC(1899,11,30))/864e5}</v></c>`}
+  if(v.url){if(v.url.length>240||v.txt.length>240)return `<c r="${ref}" t="inlineStr"><is><t>${xEsc(v.url)}</t></is></c>`;
+   const q=s=>xEsc(s.replace(/"/g,'""'));return `<c r="${ref}" s="3" t="str"><f>HYPERLINK("${q(v.url)}","${q(v.txt)}")</f><v>${xEsc(v.txt)}</v></c>`}
+  const t=typeof v==="object"?v.t:v,s=typeof v==="object"&&v.s?` s="${v.s}"`:"";return `<c r="${ref}" t="inlineStr"${s}><is><t xml:space="preserve">${xEsc(t)}</t></is></c>`}).join("")+`</row>`).join("");
+ const ult=colL(Math.max(...filas.map(r=>r.length))-1)+filas.length;
+ return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><dimension ref="A1:${ult}"/>`
+  +(op.congelar?`<sheetViews><sheetView workbookViewId="0"${op.activa?' tabSelected="1"':""}><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>`:`<sheetViews><sheetView workbookViewId="0"/></sheetViews>`)
+  +`<cols>${anchos.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>${filasX}</sheetData>`+(op.filtro?`<autoFilter ref="A1:${ult}"/>`:"")+`</worksheet>`}
+function filtrosTexto(){const t=[...document.querySelectorAll("#chips .chip")].map(b=>b.firstChild.textContent.trim());if(BUS.k!=="todo")t.unshift(BUS.k==="p"?"Solo petitorios":"Solo concesiones con título");
+ return t.length?t.join(" · "):"Ninguno: todos los avisos y concesiones"}
+async function construirXLSX(L){const[cab,F]=filasExport(L),cat=(DT.fuentes_fecha&&DT.fuentes_fecha.catastro)||"";
+ const h1=[cab.map(t=>({t,s:1})),...F.map(r=>r.map((v,i)=>i===7?(v==null?null:{n:v,s:6}):i===8||i===9?(v?{d:v}:null):i===10?(v?{url:v,txt:"PDF oficial"}:null):i===11?(v?{url:v,txt:"Ver ficha"}:null):v))];
+ const eb=enlaceBusqueda(),N=s=>({t:s,s:5}),W=s=>({t:s,s:4});
+ const h2=[[{t:"Concesiones Mineras · El Peruano (demo)",s:5}],["Resultados exportados desde el Explorador. Demo para presentación: no es un servicio oficial de El Peruano."],[],
+  [N("Generado el"),new Date().toLocaleString("es-PE",{timeZone:"America/Lima",dateStyle:"long",timeStyle:"short"})],[N("Filas exportadas"),{n:F.length}],[N("Filtros usados"),W(filtrosTexto())],[N("Enlace de esta búsqueda"),{url:eb,txt:eb}],[],
+  [{t:"Fuente",s:1},{t:"Qué aporta",s:1},{t:"Fecha",s:1}],
+  [W("Página de Concesiones Mineras del Diario Oficial El Peruano (Boletín Oficial)"),W("Avisos de petitorios mineros y listas de concesiones otorgadas, cada uno con su PDF oficial"),W(`Avisos publicados hasta el ${fLarga(ULT)}; leídos con corte al ${DT.corte}`)],
+  [W("Catastro minero del INGEMMET (GEOCATMIN)"),W("Concesiones con título, su área en hectáreas y su situación"),W(`Consultado el ${cat}`)],[],
+  [N("Cómo se leyeron los avisos"),W("Los datos de cada aviso se leyeron de sus PDF con reconocimiento automático de texto por inteligencia artificial y pueden tener alguna diferencia con el aviso impreso. Ante cualquier duda vale el PDF oficial de cada fila.")],
+  [N("Titulares"),W("Los titulares que son personas naturales figuran como «Persona natural», sin nombre ni documento.")],
+  [N("Hectáreas"),W("Las de los petitorios salen del aviso; las de las concesiones, del catastro del INGEMMET. Una celda vacía indica que el dato no se pudo leer o no existe.")],
+  [N("Provincia y distrito"),W("Solo los traen los avisos de petitorio. Si el área está en más de una provincia o distrito, se separan con «/».")],
+  [N("Fechas"),W("La fecha de publicación es la del Boletín Oficial. La de presentación es la que figura en el aviso o, para las concesiones del catastro, en el catastro del INGEMMET.")]];
+ const T="http://schemas.openxmlformats.org/",X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',n=F.length+1;
+ const estilos=X+`<styleSheet xmlns="${T}spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="dd/mm/yyyy"/></numFmts>`
+  +`<fonts count="4"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><u/><sz val="11"/><color rgb="FF8A1130"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FF262626"/><name val="Calibri"/></font></fonts>`
+  +`<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFC00000"/><bgColor indexed="64"/></patternFill></fill></fills>`
+  +`<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>`
+  +`<cellXfs count="7"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/>`
+  +`<xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>`
+  +`<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf><xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment vertical="top"/></xf>`
+  +`<xf numFmtId="4" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+ const R=`${T}officeDocument/2006/relationships`;
+ return armarZip([
+  ["[Content_Types].xml",X+`<Types xmlns="${T}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>`
+   +`<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`
+   +`<Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`],
+  ["_rels/.rels",X+`<Relationships xmlns="${T}package/2006/relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+  ["xl/workbook.xml",X+`<workbook xmlns="${T}spreadsheetml/2006/main" xmlns:r="${R}"><bookViews><workbookView activeTab="0"/></bookViews><sheets><sheet name="Resultados" sheetId="1" r:id="rId1"/><sheet name="Fuentes y método" sheetId="2" r:id="rId2"/></sheets>`
+   +`<definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">Resultados!$A$1:$L$${n}</definedName></definedNames></workbook>`],
+  ["xl/_rels/workbook.xml.rels",X+`<Relationships xmlns="${T}package/2006/relationships"><Relationship Id="rId1" Type="${R}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${R}/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="${R}/styles" Target="styles.xml"/></Relationships>`],
+  ["xl/styles.xml",estilos],
+  ["xl/worksheets/sheet1.xml",hojaXML(h1,[30,34,15,34,22,22,24,12,14,14,16,14],{congelar:true,filtro:true,activa:true})],
+  ["xl/worksheets/sheet2.xml",hojaXML(h2,[28,70,46])]],"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")}
+async function descargarXLSX(L,b){const sp=b.innerHTML;b.disabled=true;b.textContent="Preparando el Excel…";
+ try{bajarBlob(await construirXLSX(L),`concesiones_explorador_${ULT}.xlsx`)}catch(e){console.warn("No se pudo armar el Excel",e);abrirModal(`<h2>No se pudo armar el Excel</h2><p>Pruebe con el botón CSV, que abre también en Excel.</p>`)}
+ finally{b.disabled=false;b.innerHTML=sp}}
 /* ====================================================================== FICHA */
 /* Mapa de la ficha: el área (amarilla si es petitorio, verde si es concesión otorgada) y las partes que también están en otra área.
    Abre en satélite. Sobre la imagen los trazos oscuros se pierden, así que cada contorno lleva debajo un halo negro más grueso y los
@@ -2300,7 +2492,7 @@ function pintarRegistro(){if(!PLA)return;const al=REG.alerta;
   $("#regLado").innerHTML=`<div class="tarj ok-reg"><h3 style="font-size:17px">Listo, ${esc(n.split(" ")[0])}</h3><p style="margin:6px 0">Su ${REG.plan==="gratis"?"alerta gratuita":"reserva del Plan "+esc(p.nombre)} para <b>${esc(REG.alerta.txt)}</b> quedó registrada en esta simulación.</p><p class="nota">Con los avisos reales, su primer resumen habría llegado el ${fDia(s[2])}.</p><button class="btn sec chico" type="button" id="verPrimero">Ver ese correo</button></div>`;
   $("#verPrimero").onclick=()=>{$("#simMail").value=m;const{s:ss,L}=selSim();const c=correoSemanal(descSim(),ss,L);abrirModal(`<h2>Su primer correo</h2><div class="escritorio" style="margin-top:10px"><div class="barra-v"><i></i><i></i><i></i></div><div class="mail">${c.html}</div></div>`,true)}}}
 /* ====================================================================== arranque */
-cargar().then(d=>{DT=d;preparar();iniInicio();pintarValor();$("#carga").remove();desdeHash();document.body.dataset.listo="1";cargarPartes()}).catch(e=>{console.warn("No se pudieron cargar los datos",e);const c=$("#carga"),local=location.protocol==="file:";if(c)c.innerHTML=`<div><b>No se pudieron cargar los datos.</b><p class="nota">${local?"Esta versión pide sus datos al sitio publicado y no funciona abierta como archivo. Para usarla sin internet abra Demo_Plataforma_Concesiones.html.":"Revise su conexión a internet y vuelva a cargar la página."}</p></div>`})
+cargar().then(d=>{DT=d;preparar();iniInicio();pintarValor();$("#carga").remove();cargarPartes();desdeHash();document.body.dataset.listo="1"}).catch(e=>{console.warn("No se pudieron cargar los datos",e);const c=$("#carga"),local=location.protocol==="file:";if(c)c.innerHTML=`<div><b>No se pudieron cargar los datos.</b><p class="nota">${local?"Esta versión pide sus datos al sitio publicado y no funciona abierta como archivo. Para usarla sin internet abra Demo_Plataforma_Concesiones.html.":"Revise su conexión a internet y vuelva a cargar la página."}</p></div>`})
  .catch(e=>{$("#carga").innerHTML=`<div><b>No se pudieron cargar los datos.</b><p class="nota">Abra el archivo con Chrome, Edge o Firefox actualizados. Detalle: ${esc(e.message)}</p></div>`;console.error(e)});
 </script>
 </body>

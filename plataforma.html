@@ -520,6 +520,114 @@ details.plegable .dentro{padding:0 16px 16px}
 .mt-cuerpo .mt-tira svg{display:block;width:100%;height:27.2px;cursor:pointer}
 .ley-r{font-size:12px;color:#595959;margin:4px 0 0}
 .dep-n.r b{color:#5a1499}
+
+/* ===== Movimiento: solo si el navegador no pide menos movimiento (clase «animar» en <html>) ===== */
+.animar .revela{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.animar .revela.visto{opacity:1;transform:none}
+.animar .graf.visto svg.ch rect{animation:crecev .9s cubic-bezier(.2,.7,.2,1) both;transform-box:fill-box;transform-origin:50% 100%}
+.animar .graf.visto svg.ch.hb rect{animation-name:creceh;transform-origin:0 50%}
+@keyframes crecev{from{transform:scaleY(0)}to{transform:none}}
+@keyframes creceh{from{transform:scaleX(0)}to{transform:none}}
+.cifra,.kpi,.valor-grid .tarj,.tipo,.plan,.est-tabs button{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+@media (hover:hover){.cifra:hover,.kpi:hover,.valor-grid .tarj:hover,.tipo:hover,.plan:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(38,38,38,.06),0 16px 32px rgba(38,38,38,.13)}}
+.animar .hero-mapa svg{animation:flota 8s ease-in-out infinite}
+@keyframes flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.animar .carril .pista i{animation:avanza 1.4s cubic-bezier(.2,.7,.2,1) both;transform-origin:0 50%}
+@keyframes avanza{from{transform:scaleX(0)}to{transform:none}}
+/* En vivo: lo último publicado, en la cabecera */
+.envivo{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 14px 6px 11px;font-size:13.5px;color:#eee;margin-bottom:14px;max-width:100%}
+.envivo i{width:9px;height:9px;border-radius:50%;background:#3ddc84;flex:none}
+.animar .envivo i{animation:latido 2s infinite}
+@keyframes latido{0%{box-shadow:0 0 0 0 rgba(61,220,132,.55)}70%{box-shadow:0 0 0 10px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+.envivo span{transition:opacity .35s}.envivo span.sale{opacity:0}
+.envivo b{color:#fff}
+/* Subnavegación de Inicio: fija debajo de la cabecera y marca la parte que se está leyendo */
+.subnav{position:sticky;top:var(--cabH,63px);z-index:39;background:rgba(246,246,246,.93);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--borde);margin-top:18px}
+.subnav .cont{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+.subnav .cont::-webkit-scrollbar{display:none}
+.subnav a{flex:none;text-decoration:none;color:var(--tinta2);font-size:14px;font-weight:600;padding:6px 14px;border-radius:999px;transition:background .25s,color .25s}
+.subnav a:hover{background:#ececec;color:var(--tinta)}
+.subnav a.act{background:var(--tinta);color:#fff}
+.subnav a.cta{margin-left:auto;background:var(--cobre);color:#fff}
+#inicio-ultimo,#inicio-buscar,#inicio-estadisticas,#inicio-valor{scroll-margin-top:calc(var(--cabH,63px) + 56px)}
+/* Estadísticas en tres pestañas */
+.est-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:6px 0 16px}
+/* Vista previa del ranking de empresas (Plan Empresa) */
+.rank{padding:20px 22px;margin:0 0 16px;display:grid;grid-template-columns:.8fr 1.2fr;gap:22px;align-items:center}
+.rank h3{font-size:19px;margin:6px 0 8px}.rank p{margin:0 0 12px;color:var(--tinta2);font-size:14px}
+.rank ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rank li{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;padding:9px 12px;border-radius:10px;background:var(--papel);font-size:14px}
+.rank li>b{width:26px;height:26px;border-radius:50%;background:var(--tinta);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+.rank li button{all:unset;cursor:pointer;font-weight:600;color:var(--tinta)}.rank li button:hover{color:var(--cobre2);text-decoration:underline}
+.rank li span{font-size:13px;color:var(--tinta2);white-space:nowrap}
+.rank .velo-r{position:relative;border-radius:10px;overflow:hidden}
+.rank .velo-r ol{filter:blur(5px);user-select:none;pointer-events:none}
+.rank .candado{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.9));text-align:center;padding:10px}
+.rank .candado b{font-size:14.5px}.rank .candado svg{width:22px;height:22px}
+@media (max-width:760px){.rank{grid-template-columns:1fr;padding:18px}.rank li{grid-template-columns:30px 1fr;row-gap:2px}.rank li span{grid-column:2}}
+.est-tabs button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;border:1px solid var(--borde);background:#fff;border-radius:14px;padding:12px 16px 12px 18px;cursor:pointer;text-align:left;position:relative;overflow:hidden}
+.est-tabs button::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c);opacity:.35;transition:opacity .25s}
+.est-tabs button b{font-size:15.5px}.est-tabs button small{font-size:12.5px;color:var(--tinta2)}
+.est-tabs button[aria-selected=true]{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 10px 24px rgba(38,38,38,.08)}
+.est-tabs button[aria-selected=true]::before{opacity:1}
+.est-panel[hidden]{display:none}
+.est-filtros{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.para-que{font-size:13px;color:var(--tinta2);background:#fff;border:1px dashed #d9d9d9;border-radius:10px;padding:8px 12px;margin:0 0 14px}
+.para-que b{color:var(--tinta)}
+/* ¿Qué se pidió cerca de usted? */
+.gancho{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:center;background:radial-gradient(600px 260px at 100% 0%,#fde9ea 0%,transparent 70%),#fff;border:1px solid #efd3d6;border-radius:20px;padding:26px 28px;margin:0 0 20px;box-shadow:var(--sombra)}
+.gancho h2{font-size:25px;margin:4px 0 10px}
+.gancho .kicker{color:var(--cobre)}
+.gancho label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:600;font-size:14px}
+.gancho select{padding:8px 12px;border:1px solid #cfcfcf;border-radius:9px;background:#fff;font-weight:600;min-width:200px}
+.gancho p{margin:14px 0 16px;color:var(--tinta2);max-width:560px}
+.gancho .g-acc{display:flex;gap:10px;flex-wrap:wrap}
+.g-num{background:var(--pizarra);color:#fff;border-radius:16px;padding:20px 22px;position:relative;overflow:hidden}
+.g-num::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(#c0000055,transparent 70%)}
+.g-num b{display:block;font-size:54px;font-weight:800;line-height:1;letter-spacing:-.03em;color:#ffc400}
+.g-num span{display:block;font-size:14px;color:#ddd;margin-top:6px}
+.g-num svg{display:block;width:100%;height:70px;margin-top:14px}
+.g-num small{display:block;font-size:12px;color:#aaa;margin-top:4px}
+/* Llamado fijo en el celular */
+.cta-movil{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;align-items:center;justify-content:center;gap:8px;background:var(--cobre);color:#fff;text-decoration:none;font-weight:700;padding:13px 16px;border-radius:14px;box-shadow:0 10px 26px rgba(120,0,0,.35);transform:translateY(140%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.cta-movil svg{width:18px;height:18px}
+.cta-movil.ver{transform:none}
+@media (max-width:760px){.cta-movil{display:flex}body.con-mapa-lleno .cta-movil,body.con-3d .cta-movil{display:none}}
+/* Vista 3D: relieve real con la imagen de satélite (MapLibre) */
+.btn-3d{background:#1f1f1f!important;color:#fff!important;border-color:#1f1f1f!important}
+.btn-3d:hover{background:#c00000!important;border-color:#c00000!important}
+.v3d{position:fixed;inset:0;z-index:3000;background:#0d0f12;display:flex;flex-direction:column;color:#fff}
+.v3d[hidden]{display:none}
+.v3d-barra{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;padding:10px 14px;background:#15181d;border-bottom:1px solid #2a2f36}
+.v3d-barra h2{font-size:16.5px;margin-right:auto;min-width:0}
+.v3d-barra h2 small{display:block;color:#aab0ba;font-weight:400;font-size:12.5px;margin-top:2px}
+.v3d-barra button{background:#232830;color:#fff;border:1px solid #3a414b;border-radius:8px;padding:7px 12px;font:600 13.5px "Segoe UI",system-ui,sans-serif;cursor:pointer}
+.v3d-barra button:hover{border-color:#8a94a3}
+.v3d-barra button[aria-pressed=true]{background:#c00000;border-color:#c00000}
+.v3d-barra .cerrar3d{background:#fff;color:#1f1f1f;border-color:#fff}
+.v3d-cuerpo{flex:1;min-height:0;position:relative}
+#v3dMapa{position:absolute;inset:0}
+.v3d-ley{position:absolute;left:12px;bottom:34px;background:rgba(15,17,21,.84);color:#eee;border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.7;z-index:2;pointer-events:none;max-width:280px}
+.v3d-ley i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-2px;border:1.5px solid #fff}
+.v3d-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;font-size:16px;color:#ddd;z-index:3}
+.v3d-msg[hidden]{display:none}
+.v3d-carga{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;border:4px solid #ffffff33;border-top-color:#fff;animation:gira 1s linear infinite;z-index:2}
+.v3d-carga[hidden]{display:none}
+@keyframes gira{to{transform:translate(-50%,-50%) rotate(360deg)}}
+body.con-3d{overflow:hidden}body.con-3d #velo,body.con-3d #modal{z-index:3100}body.con-3d #ficha{z-index:3200}
+.v3d .maplibregl-popup-content{color:#262626;font:13.5px/1.45 "Segoe UI",system-ui,sans-serif;border-radius:10px;padding:12px 14px}
+.v3d .maplibregl-popup-content a{color:#8a1130}
+.btn-3d-ficha{margin-top:8px}
+@media (max-width:760px){
+ .est-tabs{display:flex;overflow-x:auto;scrollbar-width:none;gap:8px}
+ .est-tabs button{flex:none;padding:9px 14px 9px 16px}
+ .est-tabs button small{display:none}
+ .gancho{grid-template-columns:1fr;padding:20px}
+ .gancho h2{font-size:21px}
+ .g-num b{font-size:44px}
+ .v3d-barra h2{flex-basis:100%}
+ .v3d-ley{bottom:30px;font-size:11.5px;max-width:200px}
+}
 </style>
 </head>
 <body>
@@ -548,6 +656,7 @@ details.plegable .dentro{padding:0 16px 16px}
 <section class="vista" id="v-inicio" aria-label="Inicio">
  <div class="hero hero-corto"><svg class="topo" id="topo" aria-hidden="true"></svg><div class="cont">
   <div>
+   <div class="envivo" id="envivo" aria-live="polite"><i></i><span></span></div>
    <div class="kicker">Diario Oficial El Peruano · Boletín Oficial</div>
    <h1>Todos los derechos mineros del Perú, <span>en un solo mapa</span></h1>
    <p class="lead">Busque entre los avisos de la página de Concesiones Mineras, de enero de 2013 al 17 de diciembre de 2026, véalos en el mapa con las concesiones del catastro y los mineros del REINFO, y reciba un aviso cuando pidan un área en su zona.</p>
@@ -555,6 +664,7 @@ details.plegable .dentro{padding:0 16px 16px}
   <figure class="hero-mapa" style="margin:0"><div id="mapaHero"></div><figcaption>Petitorios mineros publicados en los últimos doce meses. Pulse un departamento para verlo en el mapa.</figcaption></figure>
  </div></div>
  <div class="cont"><div class="cifras" id="cifrasInicio"></div></div>
+ <nav class="subnav" id="subnav" aria-label="En esta página"><div class="cont"><a href="#inicio-ultimo" data-sn="inicio-ultimo">Lo último</a><a href="#inicio-buscar" data-sn="inicio-buscar">Mapa</a><a href="#inicio-estadisticas" data-sn="inicio-estadisticas">Estadísticas</a><a href="#inicio-valor" data-sn="inicio-valor">Su zona</a></div></nav>
  <div class="cont">
   <div class="bloque ult" id="inicio-ultimo">
    <h2>Lo último que se publicó</h2>
@@ -602,26 +712,41 @@ details.plegable .dentro{padding:0 16px 16px}
  </div>
 </div>
  <div class="cont">
-  <div class="bloque" id="inicio-valor">
-   <h2>Lo que suma un plan</h2>
-   <p class="sub">Buscar y leer es gratis. Esto es lo que se agrega al pagar; pulse «Pruébelo» para verlo funcionando con avisos reales.</p>
-   <div class="valor-grid" id="valorPlan"></div>
-  </div>
   <div class="bloque" id="inicio-estadisticas">
    <h2>Estadísticas principales</h2>
-   <p class="sub">Cuántos petitorios se publican, dónde y quién los pide. Cada gráfico se descarga como imagen, con su fuente.</p>
-   <div class="selects" style="margin:0 0 14px">
+   <p class="sub">Dos preguntas que responden los datos: cuánto se pide y dónde crece, y cuántos mineros se están formalizando. Elija el periodo y el departamento; cada gráfico se descarga como imagen, con su fuente.</p>
+   <div class="est-tabs" id="estTabs" role="tablist" aria-label="Qué estadística ver"></div>
+   <div class="est-filtros">
     <select id="mPer" aria-label="Periodo"></select><select id="mDep" aria-label="Departamento"></select>
     <span class="nota" id="mNota" style="margin:0"></span>
    </div>
-   <div class="kpis" id="kpis"></div>
-   <div class="graficos" id="graficos"></div>
-   <div class="est-reinfo" id="estReinfo">
+   <div class="est-panel" data-panel="m" role="tabpanel">
+    <p class="para-que"><b>Para qué sirve:</b> saber si la actividad minera sube o baja, en qué departamentos se concentra y cuántos la piden, antes de decidir dónde mirar.</p>
+    <div class="kpis" id="kpis"></div>
+    <div class="graficos" id="graficos"></div>
+   </div>
+   <div class="est-panel est-reinfo" data-panel="r" id="estReinfo" role="tabpanel" hidden>
     <h3>Mineros en formalización (REINFO) <span class="i" tabindex="0" role="button" data-g="reinfo" aria-label="Ayuda">i</span></h3>
     <p class="sub" id="rNota"></p>
     <div class="kpis" id="kpisR"></div>
     <div class="graficos" id="grafR"></div>
    </div>
+  </div>
+  <div class="bloque" id="inicio-valor">
+   <div class="gancho" id="gancho">
+    <div>
+     <div class="kicker">Su zona</div>
+     <h2>¿Qué se pidió cerca de usted?</h2>
+     <label>Elija su departamento <select id="gDep" aria-label="Su departamento"></select></label>
+     <p id="gTxt"></p>
+     <div class="g-acc"><button class="btn" type="button" id="gAlerta">Avíseme gratis</button><button class="btn sec" type="button" id="gMapa">Verlos en el mapa</button></div>
+    </div>
+    <div class="g-num"><b id="gN">0</b><span id="gNs"></span><svg id="gSpark" viewBox="0 0 240 70" preserveAspectRatio="none" role="img" aria-label="Petitorios por mes en el último año"></svg><small id="gSs"></small></div>
+   </div>
+   <h2>Lo que suma un plan</h2>
+   <p class="sub">Buscar y leer es gratis. Esto es lo que se agrega al pagar; pulse «Pruébelo» para verlo funcionando con avisos reales.</p>
+   <div class="tarj rank" id="rankEmp"></div>
+   <div class="valor-grid" id="valorPlan"></div>
   </div>
   <div class="bloque"><div class="franja" id="franjaPlanes"></div></div>
  </div>
@@ -714,6 +839,18 @@ details.plegable .dentro{padding:0 16px 16px}
 
 </main>
 
+<div class="v3d" id="v3d" hidden role="dialog" aria-modal="true" aria-labelledby="v3dTit">
+ <div class="v3d-barra">
+  <h2 id="v3dTit">Vista en 3D</h2>
+  <button type="button" id="v3dGiro" aria-pressed="false">Girar</button>
+  <button type="button" id="v3dExa" aria-pressed="false" title="Exagera el relieve para que se note más">Relieve ×2</button>
+  <button type="button" id="v3dFondo" aria-pressed="false">Ver mapa de calles</button>
+  <button type="button" class="cerrar3d" id="v3dCerrar">Volver</button>
+ </div>
+ <div class="v3d-cuerpo"><div id="v3dMapa"></div><div class="v3d-carga" id="v3dCarga"></div><div class="v3d-msg" id="v3dMsg" hidden></div><div class="v3d-ley" id="v3dLey"></div></div>
+</div>
+<a class="cta-movil" id="ctaMovil" href="#alertas-prueba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 1112 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 21a2 2 0 004 0"/></svg>Crear mi alerta gratis</a>
+
 <footer class="pie"><div class="cont">
  <p>Fuente: avisos publicados en la página de Concesiones Mineras del Diario Oficial El Peruano, de enero de 2013 al 17 de diciembre de 2026. Los nombres, códigos, lugares, fechas y hectáreas se tomaron del texto de cada aviso; en los avisos escaneados se leyeron con reconocimiento automático de texto por inteligencia artificial y pueden tener alguna diferencia con el aviso impreso. Concesiones con título, áreas de los derechos y capas del territorio: catastro minero del INGEMMET (GEOCATMIN). Mineros en formalización: padrón del REINFO del Ministerio de Energía y Minas. Límites departamentales: INEI (2007), del repositorio público peru-geojson (licencia MPL-2.0). Mapas de fondo: OpenStreetMap, Esri y OpenTopoMap, con su crédito en cada mapa.</p>
  <p>El registro, los correos, los pagos y la constancia son simulados.</p>
@@ -787,6 +924,23 @@ document.addEventListener("focusin",e=>{const el=e.target.closest("[data-g],[dat
 document.addEventListener("focusout",ocultarTip);
 document.addEventListener("click",e=>{const el=e.target.closest(".i[data-g]");if(el){e.preventDefault();tipEl===el?ocultarTip():mostrarTip(el)}},true);
 const ayuda=g=>`<span class="i" tabindex="0" role="button" aria-label="Qué significa" data-g="${g}">i</span>`;
+/* ====================================================================== movimiento
+   Los bloques aparecen al entrar en pantalla, las barras crecen y las cifras cuentan hasta su valor. No se anima si el navegador
+   pide menos movimiento ni cuando un programa de pruebas recorre la página (navigator.webdriver): ahí todo se ve quieto. */
+const ANIMAR=!navigator.webdriver&&!/HeadlessChrome/.test(navigator.userAgent)&&!/[?&]quieto=1/.test(location.search)&&!matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.documentElement.classList.toggle("animar",ANIMAR);
+const SEL_REVELA=".bloque>h2,.bloque>.sub,.cifra,.kpi,.graf,.plan,.valor-grid .tarj,.tipo,.gancho,.est-tabs,.compara,.encargo>*";
+let OBS_R=null,T_RV=null;
+/* Cuenta desde 0 hasta la cifra y al final deja el texto exacto que tenía */
+function contar(b){if(!ANIMAR||!b||b.dataset.cuenta)return;const t=b.textContent,m=/^([^\d]*)(\d[\d\s\u00a0\u202f.]*\d|\d)(.*)$/s.exec(t);if(!m)return;const n=+m[2].replace(/\D/g,"");if(!(n>=10))return;
+ b.dataset.cuenta="1";const t0=performance.now(),dur=1200;const paso=ahora=>{const k=Math.min(1,(ahora-t0)/dur),e=1-Math.pow(1-k,3);
+  if(!b.isConnected)return;if(k<1){b.textContent=m[1]+miles(Math.round(n*e))+m[3];requestAnimationFrame(paso)}else{b.textContent=t;delete b.dataset.cuenta}};requestAnimationFrame(paso)}
+function revelar(){if(!ANIMAR||!("IntersectionObserver" in window))return;
+ OBS_R??=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;OBS_R.unobserve(el);
+  el.querySelectorAll("svg.ch rect").forEach((r,i)=>r.style.animationDelay=Math.min(i*22,520)+"ms");
+  el.classList.add("visto");if(el.matches(".cifra,.kpi"))contar(el.querySelector("b"))}),{rootMargin:"0px 0px -6% 0px",threshold:.06});
+ document.querySelectorAll(SEL_REVELA).forEach(el=>{if(el.dataset.rv)return;el.dataset.rv="1";el.classList.add("revela");OBS_R.observe(el)})}
+if(ANIMAR)new MutationObserver(()=>{clearTimeout(T_RV);T_RV=setTimeout(revelar,60)}).observe(document.querySelector("main"),{childList:true,subtree:true});
 /* ====================================================================== datos */
 let DT,A,P,C,O,R,PL,EJ,ULT,ROL=0;
 const FUN={};const RANGO={gratis:1,titular:2,profesional:3,empresa:4};
@@ -919,11 +1073,45 @@ function iniInicio(){
   ...(RF.length?[[miles(RF.length),"derechos mineros con mineros del REINFO","con personas inscritas en el padrón del Ministerio de Energía y Minas","reinfo",COLOR.r]]:[[miles(P12.length),"petitorios mineros","en los últimos doce meses","ultimos12",COLOR.p]]),
   [miles(C.length+KT.length),KT.length?"concesiones con título":"concesiones otorgadas",KT.length?`${miles(C.length)} en las listas de El Peruano y ${miles(KT.length)} que solo están en el catastro del INGEMMET (de todos los años)`:"en las listas publicadas",KT.length?"tituladas":"otorgada",COLOR.c]
  ].map(([b,s,d,g,c])=>`<div class="cifra" style="--c:${c}"><b>${b}</b><div><span>${s} ${ayuda(g)}</span><small>${d}</small></div></div>`).join("");
- iniUltimo();
+ iniUltimo();enVivo();iniSubnav();iniGancho();iniCtaMovil();
  const t=PL.planes.find(x=>x.clave==="titular");
  $("#franjaPlanes").innerHTML=`<div><h3>Gratis para empezar. Y un plan para cuidar sus derechos.</h3><p>El Plan Titular avisa el mismo día si alguien pide un área cerca de sus derechos.</p></div><a class="btn" href="#planes" data-ir="planes">Ver los planes</a>`;
  topo();iniMercado();
 }
+/* En vivo: cuántos petitorios salieron el último día y, uno tras otro, cuáles (nombre del petitorio y lugar) */
+function enVivo(){const e=$("#envivo span");if(!e)return;const hoy=P.filter(p=>p.f===ULT);
+ const T=[`Al ${fLarga(ULT)}: <b>${plural(hoy.length,"petitorio nuevo","petitorios nuevos")}</b> en El Peruano`,...hoy.slice(0,10).map(p=>`Nuevo: <b>${esc(p.n)}</b> · ${esc(lugarCorto(p))}`)];
+ let i=0;e.innerHTML=T[0];if(!ANIMAR||T.length<2)return;
+ setInterval(()=>{if(document.hidden)return;e.classList.add("sale");setTimeout(()=>{i=(i+1)%T.length;e.innerHTML=T[i];e.classList.remove("sale")},350)},3800)}
+/* Subnavegación: marca la parte de Inicio que está a la vista */
+function iniSubnav(){const alto=()=>document.documentElement.style.setProperty("--cabH",$(".cab").offsetHeight+"px");alto();addEventListener("resize",alto);
+ const L=$$("#subnav [data-sn]");if(!L.length||!("IntersectionObserver" in window))return;const vis=new Map();
+ const io=new IntersectionObserver(es=>{es.forEach(e=>vis.set(e.target.id,e.intersectionRatio));let mejor=null,r=0;vis.forEach((v,k)=>{if(v>r){r=v;mejor=k}});
+  L.forEach(a=>a.classList.toggle("act",a.dataset.sn===mejor))},{threshold:[0,.1,.25,.5,.75],rootMargin:"-110px 0px -35% 0px"});
+ L.forEach(a=>{const s=document.getElementById(a.dataset.sn);if(s)io.observe(s)})}
+/* ¿Qué se pidió cerca de usted?: los petitorios de los últimos 30 días en un departamento, con su tendencia del año */
+const GAN={dep:null};
+function iniGancho(){const sel=$("#gDep");if(!sel)return;const d30=masDias(ULT,-29),c=new Map();P.forEach(p=>{if(p.f>=d30)p.dk.forEach(k=>c.set(k,(c.get(k)||0)+1))});
+ GAN.dep=[...c.entries()].sort((a,b)=>b[1]-a[1])[0]?.[0]??0;
+ sel.innerHTML=DT.deps.map((n,i)=>[n,i]).sort((x,y)=>x[0].localeCompare(y[0],"es")).map(([n,i])=>`<option value="${i}"${i===GAN.dep?" selected":""}>${esc(n)}</option>`).join("");
+ sel.addEventListener("change",()=>{GAN.dep=+sel.value;pintarGancho(true)});
+ $("#gAlerta").addEventListener("click",()=>{marcar("alertas-prueba");ir("alertas","alertas-prueba");$("#simDep").value=String(GAN.dep);SIM.tipo="zona";simProvincias();pintarSim()});
+ $("#gMapa").addEventListener("click",()=>{BUS.dep=String(GAN.dep);BUS.per="30d";BUS.zona="";BUS.q="";$("#q").value="";if($("#fPer"))$("#fPer").value="30d";if($("#fDep"))$("#fDep").value=BUS.dep;marcar("buscar");if(BUS.listo)pintarBuscar();bajar($("#inicio-buscar"))});
+ $("#rankEmp").addEventListener("click",e=>{const d=e.target.closest("[data-emp]");if(d)buscarDesde(EMP.get(d.dataset.emp).n)});
+ pintarGancho(false)}
+function pintarGancho(cuenta){const dep=GAN.dep,d30=masDias(ULT,-29),L=P.filter(p=>p.f>=d30&&p.dk.includes(dep)),nom=depNom(dep);
+ const ha=L.reduce((s,p)=>s+(p.hn||0),0),em=new Set(L.flatMap(p=>p.em===1?p.ek:[])).size;
+ $("#gN").textContent=miles(L.length);$("#gNs").textContent=`${L.length===1?"petitorio publicado":"petitorios publicados"} en ${nom} en los últimos 30 días`;
+ $("#gTxt").innerHTML=L.length?`Piden en total <b>${miles(Math.round(ha))} ha</b>${em?`; ${em===1?"<b>una empresa</b> presentó":`<b>${miles(em)} empresas</b> presentaron`} al menos uno`:""}. Sin una alerta, para enterarse tendría que revisar El Peruano cada día. Con la alerta gratuita le llega un resumen cada lunes; con un plan, el mismo día y con el área dibujada en el mapa.`
+  :`En los últimos 30 días no se publicaron petitorios en ${esc(nom)}. Con una alerta se enterará apenas se publique el próximo.`;
+ $("#gAlerta").textContent=`Avíseme gratis cuando pidan en ${nom}`;
+ const meses=[];let[y,m]=ULT.slice(0,7).split("-").map(Number);for(let i=0;i<12;i++){meses.unshift(`${y}-${String(m).padStart(2,"0")}`);m--;if(!m){m=12;y--}}
+ const cm=new Map();P.forEach(p=>{if(p.dk.includes(dep)){const k=p.f.slice(0,7);cm.set(k,(cm.get(k)||0)+1)}});const v=meses.map(k=>cm.get(k)||0),mx=Math.max(1,...v),W=240,H=70,bw=W/12;
+ $("#gSpark").innerHTML=v.map((n,i)=>{const h=n?Math.max(3,n/mx*(H-8)):1;return `<rect x="${(i*bw+2).toFixed(1)}" y="${(H-h).toFixed(1)}" width="${(bw-4).toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${i===11?"#ffc400":"#ffffff55"}"><title>${MESES[+meses[i].slice(5)-1]} de ${meses[i].slice(0,4)}: ${miles(n)}</title></rect>`}).join("");
+ $("#gSs").textContent=`Petitorios por mes en ${nom}, de ${MESES[+meses[0].slice(5)-1]} de ${meses[0].slice(0,4)} a ${MESES[+meses[11].slice(5)-1]} de ${meses[11].slice(0,4)} (el último mes, hasta el ${fCorta(ULT)}).`;
+ pintarRank(dep);if(cuenta)contar($("#gN"))}
+/* Llamado fijo en el celular: aparece al bajar de la cabecera, salvo en Alertas */
+function iniCtaMovil(){const b=$("#ctaMovil");if(!b||navigator.webdriver)return;const ver=()=>b.classList.toggle("ver",VISTA!=="alertas"&&scrollY>520);addEventListener("scroll",ver,{passive:true});addEventListener("hashchange",()=>setTimeout(ver,80));ver()}
 /* Lo último que se publicó, en tres partes: petitorios nuevos y concesiones otorgadas (las dos de El Peruano, por día de publicación)
    y el padrón del REINFO del MINEM, que no dice qué día se inscribió cada minero: de él solo se muestra la última revisión */
 const ULTI={tipo:"p",dia:"",t:null},ULT_DE={p:()=>P,c:()=>C};
@@ -1036,7 +1224,7 @@ async function copiarEnlace(){const url=enlaceBusqueda(),b=$("#copiarEnlace"),s=
  try{await navigator.clipboard.writeText(url);s.textContent="Enlace copiado";setTimeout(()=>{s.textContent="Copiar enlace"},2200)}
  catch(e){abrirModal(`<h2>Enlace de esta búsqueda</h2><p class="nota" style="margin-top:0">Cópielo y péguelo en un correo o un mensaje. Abre la plataforma con los mismos filtros.</p><input id="enlaceTxt" readonly style="width:100%;margin-top:10px" value="${esc(url)}">`);const i=$("#enlaceTxt");i.focus();i.select()}}
 function buscarDesde(q){BUS.q=(q||"").trim();marcar("buscar");ir("buscar");$("#q").value=BUS.q;BUS.n=20;if(BUS.listo)pintarBuscar()}
-document.addEventListener("click",e=>{const r=e.target.closest("#ultimos [data-ficha],#mapaVista [data-ficha],.mail [data-ficha]");if(r){e.preventDefault();abrirFicha(r.dataset.ficha)}});
+document.addEventListener("click",e=>{const r=e.target.closest("#ultimos [data-ficha],#mapaVista [data-ficha],.mail [data-ficha],#v3d [data-ficha]");if(r){e.preventDefault();abrirFicha(r.dataset.ficha)}});
 document.addEventListener("keydown",e=>{if(e.key!=="Enter")return;const r=e.target.closest&&e.target.closest("#ultimos [data-ficha]");if(r){e.preventDefault();abrirFicha(r.dataset.ficha)}});
 function coincide(x,palabras,codigo){if(codigo&&x.k!=="o"&&dig(x.c).includes(codigo))return true;return palabras.every(w=>x.s.includes(w))}
 function filtrar(salvo){const[a,b]=rango(BUS.per);const palabras=sinT(BUS.q).split(/\s+/).filter(Boolean);const codigo=/^[\d\s-]{6,}$/.test(BUS.q)?dig(BUS.q):"";
@@ -1151,6 +1339,7 @@ function barraMapa(){
    <label class="mb-dep"><select id="pmDep" aria-label="Departamento"><option value="">Todo el Perú</option>${DT.deps.map((n,i)=>[n,i]).sort((x,y)=>x[0].localeCompare(y[0],"es")).map(([n,i])=>`<option value="${i}"${String(i)===BUS.dep?" selected":""}>${esc(n)}</option>`).join("")}</select></label>
    <div class="seg" id="mbFondo" role="group" aria-label="Fondo del mapa">${["Mapa","Satélite","Relieve"].map(f=>`<button type="button" data-f="${f}" aria-pressed="${f===MB_FONDO}">${f}</button>`).join("")}</div>
    <button type="button" class="btn-lleno" id="btnInfMapa" title="Descarga una imagen con lo que muestra el mapa, sus cifras y la fuente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"/></svg><span>Imagen</span></button>
+   <button type="button" class="btn-lleno btn-3d" id="btn3d" title="Ver esta parte del mapa sobre el relieve real, en 3D"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg><span>3D</span></button>
    <button type="button" class="btn-lleno" id="btnLleno">${MB_LLENO?ICO_SALIR+"<span>Salir</span>":ICO_LLENO+"<span>Ampliar</span>"}</button></div></div>`}
 /* ---- Línea de tiempo del mapa: muestra los petitorios y las concesiones año por año, desde antes de 1992 hasta hoy.
    De El Peruano salen los petitorios y las concesiones de las listas (desde 2013, por su fecha de publicación). Lo demás se
@@ -1237,7 +1426,7 @@ function activarBarra(fondos,redib){const d=$("#mapaBarra"),sel=$("#pmSolo");sel
  $("#pmDep").addEventListener("change",e=>{BUS.dep=e.target.value;BUS.zona="";pintarBuscar()});
  const fondo=f=>{Object.entries(fondos).forEach(([n,l])=>{if(n===f)l.addTo(MB);else MB.removeLayer(l)});MB_FONDO=f;d.querySelectorAll("#mbFondo [data-f]").forEach(y=>y.setAttribute("aria-pressed",String(y.dataset.f===f)))};
  d.querySelectorAll("#mbFondo [data-f]").forEach(x=>x.addEventListener("click",()=>{fondo(x.dataset.f);redib()}));if(MB_FONDO!=="Mapa")fondo(MB_FONDO);
- $("#btnLleno").addEventListener("click",()=>pantallaMapa(!MB_LLENO));$("#btnInfMapa").addEventListener("click",bajarInfMapa)}
+ $("#btnLleno").addEventListener("click",()=>pantallaMapa(!MB_LLENO));$("#btn3d").addEventListener("click",abrir3DMapa);$("#btnInfMapa").addEventListener("click",bajarInfMapa)}
 function statsMapa({z,pp,cc,tt,rr,ncr,dep}){const e=$("#mbStats");if(!e)return;const V=MB_VER;
  const fila=(col,num,tit,det)=>`<div class="st-fila" style="--c:${col}"><b>${num}</b><span>${tit}</span>${det?`<small>${det}</small>`:""}</div>`;
  let h=`<h3>En esta parte del mapa</h3><p class="st-lugar">${textoTiempo()?`<b>${textoTiempo()}.</b> `:""}${dep!=null?`Departamento resaltado: ${esc(depNom(dep))}. `:""}Las cifras cambian al mover, acercar o filtrar el mapa.</p>`;
@@ -1431,6 +1620,90 @@ function pintarMapaBusqueda(todos){
 function descargarCSV(L){const f=x=>x.k==="p"?["Petitorio",x.n,x.c,x.t,lugar(x),x.hn??"",x.fp,x.f,pdf(x.a)]:x.k==="c"?["Concesión otorgada",x.n,x.c,x.t,x.dk.map(depNom).join(" / "),"","",x.f,pdf(x.a)]:x.k==="t"?["Concesión con título (catastro)",x.n,x.c,"",x.dk.map(depNom).join(" / "),Math.round(x.gha),x.fp,"",""]:["Otro aviso",tituloO(x),"","",DT.entidades[A[x.a].e],"","",x.f,pdf(x.a)];
  const filas=[["Tipo","Nombre","Código","Titular","Lugar","Hectáreas","Presentación","Publicación","PDF oficial"],...L.map(f)];
  const t="﻿"+filas.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(";")).join("\r\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));a.download="avisos_concesiones.csv";a.click()}
+/* ====================================================================== VISTA 3D
+   El mapa sobre el relieve real: imagen de satélite de Esri sobre el modelo de elevación de los Terrain Tiles de Mapzen
+   (datos abiertos en AWS), dibujado con MapLibre GL, gratuito y de código abierto. Se carga solo cuando alguien pide el 3D,
+   así el demo abre igual de rápido. Las áreas de los derechos se pegan al terreno. Necesita internet y WebGL. */
+const ML3D={js:"https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js",css:"https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css",sj:"sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj",sc:"sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V"};
+let ML3D_P=null;
+function cargarML(){if(window.maplibregl)return Promise.resolve();return ML3D_P??=new Promise((ok,mal)=>{
+ const l=document.createElement("link");l.rel="stylesheet";l.href=ML3D.css;l.integrity=ML3D.sc;l.crossOrigin="anonymous";document.head.appendChild(l);
+ const s=document.createElement("script");s.src=ML3D.js;s.integrity=ML3D.sj;s.crossOrigin="anonymous";s.onload=()=>ok();s.onerror=()=>{ML3D_P=null;s.remove();mal(new Error("sin MapLibre"))};document.head.appendChild(s)})}
+const soporta3D=()=>{try{const c=document.createElement("canvas");return !!(c.getContext("webgl2")||c.getContext("webgl"))}catch(e){return false}};
+const deRef=ref=>{const[k,i]=ref.split(":");return k==="p"?P[+i]:k==="c"?C[+i]:k==="t"?KT[+i]:RF[+i]};
+const V3={m:null,giro:0,exa:1.5,calle:false};
+const ESRI_SAT="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
+const DEM="https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png";
+function estilo3D(){return{version:8,sources:{
+  sat:{type:"raster",tiles:[ESRI_SAT],tileSize:256,maxzoom:18,attribution:"Imágenes &copy; Esri, Maxar, Earthstar Geographics"},
+  osm:{type:"raster",tiles:["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],tileSize:256,maxzoom:19,attribution:"&copy; colaboradores de OpenStreetMap"},
+  dem:{type:"raster-dem",tiles:[DEM],encoding:"terrarium",tileSize:256,maxzoom:14,attribution:"Relieve: Terrain Tiles de Mapzen (AWS Open Data)"},
+  dems:{type:"raster-dem",tiles:[DEM],encoding:"terrarium",tileSize:256,maxzoom:14}},
+ layers:[{id:"fondo",type:"background",paint:{"background-color":"#0d0f12"}},{id:"sat",type:"raster",source:"sat"},{id:"osm",type:"raster",source:"osm",layout:{visibility:"none"}},
+  {id:"sombra",type:"hillshade",source:"dems",paint:{"hillshade-exaggeration":.3,"hillshade-shadow-color":"#000000","hillshade-highlight-color":"#ffffff"}}],
+ terrain:{source:"dem",exaggeration:V3.exa}}}
+function geo3D(L,maxPol){const pol=[],pts=[];let np=0;
+ L.forEach(x=>{const pr={k:x.k,ref:x.k+":"+x.i};const a=x.g?areaLL(x):null;
+  if(a&&a.length>2&&np<maxPol){np++;const r=a.map(([y,lo])=>[lo,y]),f=r[0],u=r[r.length-1];if(f[0]!==u[0]||f[1]!==u[1])r.push(f);pol.push({type:"Feature",properties:pr,geometry:{type:"Polygon",coordinates:[r]}})}
+  const[la,lo]=centroLL(x);if(la!=null&&!isNaN(la))pts.push({type:"Feature",properties:pr,geometry:{type:"Point",coordinates:[lo,la]}})});
+ return{pol:{type:"FeatureCollection",features:pol},pts:{type:"FeatureCollection",features:pts}}}
+const COL3D=a=>["match",["get","k"],"p",a.p,"r",a.r,a.c];
+function msg3D(t){$("#v3dCarga").hidden=true;const e=$("#v3dMsg");e.hidden=!t;e.textContent=t||""}
+function girar3D(si){const b=$("#v3dGiro");cancelAnimationFrame(V3.giro);V3.giro=0;b.setAttribute("aria-pressed",String(!!si));if(!si||!V3.m)return;
+ let t=performance.now();const f=a=>{if(!V3.m)return;V3.m.setBearing(V3.m.getBearing()+(a-t)*.006);t=a;V3.giro=requestAnimationFrame(f)};V3.giro=requestAnimationFrame(f)}
+function cerrar3D(){girar3D(false);$("#v3d").hidden=true;document.body.classList.remove("con-3d");if(V3.m){V3.m.remove();V3.m=null}}
+async function abrir3D({titulo,sub,L,centro,zoom,caja,foco,borde}){
+ const o=$("#v3d");$("#v3dTit").innerHTML=`${esc(titulo)}<small>${sub}</small>`;o.hidden=false;document.body.classList.add("con-3d");msg3D("");$("#v3dCarga").hidden=false;
+ const V=MB_VER,ley=[[L.some(x=>x.k==="p"),"Petitorio en trámite",COLOR.p],[L.some(x=>x.k==="c"||x.k==="t"),"Concesión con título",COLOR.c],[L.some(x=>x.k==="r"),"Derecho con mineros en el REINFO",COLOR.r]].filter(q=>q[0]);
+ $("#v3dLey").innerHTML=(foco?`<div><i style="background:transparent;border-color:#fff;border-width:2.5px"></i>${esc(corta(foco.n,30))}</div>`:"")+ley.map(([,t,c])=>`<div><i style="background:${c}"></i>${t}</div>`).join("")+`<div style="color:#aab0ba">Arrastre con dos dedos o con el botón derecho para inclinar y girar.</div>`;
+ setTimeout(()=>$("#v3dCerrar").focus({preventScroll:true}),50);
+ if(!soporta3D()){msg3D("Este navegador no puede dibujar mapas en 3D (necesita WebGL). Pruebe con Chrome, Edge o Firefox actualizados.");return}
+ try{await cargarML()}catch(e){msg3D("La vista 3D necesita internet para cargar el relieve y la imagen de satélite. Revise su conexión e inténtelo de nuevo.");return}
+ if(o.hidden)return;if(V3.m){V3.m.remove();V3.m=null}
+ V3.calle=false;$("#v3dFondo").setAttribute("aria-pressed","false");$("#v3dFondo").textContent="Ver mapa de calles";$("#v3dExa").setAttribute("aria-pressed",String(V3.exa>1.5));
+ const g=geo3D(L,6000),m=V3.m=new maplibregl.Map({container:"v3dMapa",style:estilo3D(),center:[centro[1],centro[0]],zoom:Math.max(3,zoom),pitch:0,bearing:0,maxPitch:82,attributionControl:{compact:true},fadeDuration:200});
+ m.addControl(new maplibregl.NavigationControl({visualizePitch:true}),"top-right");m.addControl(new maplibregl.ScaleControl({unit:"metric"}),"bottom-right");
+ m.on("error",e=>{if(e&&e.error&&/WebGL|context/i.test(String(e.error.message||"")))msg3D("No se pudo dibujar el mapa en 3D en este equipo.")});
+ m.on("load",()=>{$("#v3dCarga").hidden=true;
+  const lin=Object.keys(DT.LD||{}).flatMap(i=>(limitesDep(+i)||[]).map(r=>r.map(([a,b])=>[b,a])));
+  m.addSource("deps",{type:"geojson",data:{type:"Feature",properties:{},geometry:{type:"MultiLineString",coordinates:lin}}});
+  m.addLayer({id:"deps",type:"line",source:"deps",paint:{"line-color":"#ffffff","line-opacity":.55,"line-width":1.2,"line-dasharray":[2,2]}});
+  m.addSource("pol",{type:"geojson",data:g.pol});m.addSource("pts",{type:"geojson",data:g.pts});
+  m.addLayer({id:"d-relleno",type:"fill",source:"pol",minzoom:8,paint:{"fill-color":COL3D(COLOR),"fill-opacity":["interpolate",["linear"],["zoom"],8,.25,11,.34,14,.2]}});
+  m.addLayer({id:"d-borde",type:"line",source:"pol",minzoom:8,paint:{"line-color":COL3D(CLARO),"line-width":["interpolate",["linear"],["zoom"],8,.6,13,2.6]}});
+  m.addLayer({id:"d-punto",type:"circle",source:"pts",maxzoom:11,paint:{"circle-color":COL3D(COLOR),"circle-radius":["interpolate",["linear"],["zoom"],3,1.6,6,2.4,10,5],"circle-stroke-color":"#ffffff","circle-stroke-width":["interpolate",["linear"],["zoom"],4,.3,10,1],"circle-opacity":.95,"circle-pitch-alignment":"map"}});
+  if(foco&&foco.g){const r=areaLL(foco).map(([y,lo])=>[lo,y]);r.push(r[0]);m.addSource("foco",{type:"geojson",data:{type:"Feature",properties:{},geometry:{type:"Polygon",coordinates:[r]}}});
+   m.addLayer({id:"foco-halo",type:"line",source:"foco",paint:{"line-color":"#000000","line-width":8,"line-opacity":.55,"line-blur":2}});
+   m.addLayer({id:"foco-linea",type:"line",source:"foco",paint:{"line-color":"#ffffff","line-width":3.5}});
+   m.addLayer({id:"foco-relleno",type:"fill",source:"foco",paint:{"fill-color":COLOR[foco.k]||COLOR.p,"fill-opacity":.38}},"foco-halo")}
+  const dur=ANIMAR?3200:0;
+  if(borde&&borde.length){m.addSource("borde",{type:"geojson",data:{type:"Feature",properties:{},geometry:{type:"MultiLineString",coordinates:borde.map(r=>r.map(([a,b])=>[b,a]))}}});
+   m.addLayer({id:"borde-halo",type:"line",source:"borde",paint:{"line-color":"#000000","line-width":7,"line-opacity":.45,"line-blur":2}});m.addLayer({id:"borde",type:"line",source:"borde",paint:{"line-color":"#ffffff","line-width":2.6}})}
+  if(caja){const cam=m.cameraForBounds([[caja[1],caja[0]],[caja[3],caja[2]]],{padding:50})||{};m.easeTo({center:cam.center||m.getCenter(),zoom:Math.min(foco?14:13,(cam.zoom||zoom)+(foco?-1.3:.35)),pitch:64,bearing:-28,duration:dur})}else m.easeTo({pitch:62,bearing:-25,zoom:Math.max(3,zoom+.3),duration:dur});
+  if(ANIMAR)m.once("moveend",()=>{if(V3.m===m)girar3D(true)})});
+ const capas=["d-relleno","d-punto"];
+ m.on("click",e=>{const f=m.queryRenderedFeatures(e.point,{layers:capas.filter(c=>m.getLayer(c))})[0];if(!f)return;const x=deRef(f.properties.ref);
+  new maplibregl.Popup({maxWidth:"300px"}).setLngLat(e.lngLat).setHTML(x.k==="r"?popupR(x):popupX(x)).addTo(m)});
+ capas.forEach(c=>{m.on("mouseenter",c,()=>m.getCanvas().style.cursor="pointer");m.on("mouseleave",c,()=>m.getCanvas().style.cursor="")});
+ ["mousedown","touchstart","wheel"].forEach(ev=>m.on(ev,()=>girar3D(false)))}
+/* Desde el mapa: lo que se ve en la parte del mapa que está en pantalla, con las mismas capas y la misma línea de tiempo */
+function abrir3DMapa(){if(!MB)return;const V=MB_VER,dep=BUS.dep!==""?+BUS.dep:null,lim=dep!=null?limitesDep(dep):null,bb=MB.getBounds().pad(.3),con=(MB_DATOS&&MB_DATOS.con)||[],L=[];
+ con.forEach(x=>{if((x.k==="p"?V.p:V.c)&&enTiempo(x)&&bb.contains(centroLL(x)))L.push(x)});
+ if(V.t)KT.forEach(x=>{if((dep==null||x.dk.includes(dep))&&enTiempo(x)&&bb.contains(centroLL(x)))L.push(x)});
+ if(V.r&&tiempoTodo())RF.forEach(r=>{if(bb.contains(centroLL(r))&&(!lim||(r["_d"+dep]??=enDep(r,lim))))L.push(r)});
+ const c=MB.getCenter(),z=MB.getZoom(),lugar=dep!=null?depNom(dep):"esta parte del mapa";
+ let caja=null;if(lim){let s=90,n=-90,w=180,e=-180;lim.forEach(an=>an.forEach(([y,x])=>{if(y<s)s=y;if(y>n)n=y;if(x<w)w=x;if(x>e)e=x}));caja=z<8?[s,w,n,e]:null}
+ abrir3D({titulo:`${dep!=null?depNom(dep):"El mapa"} en 3D`,sub:`${plural(L.length,"derecho","derechos")} de ${esc(lugar)} sobre el relieve real${textoTiempo()?" · "+esc(textoTiempo()):""}. Acérquese para ver la forma de cada área.`,L,centro:[c.lat,c.lng],zoom:z-1,caja,borde:lim})}
+/* Desde la ficha: el área elegida y lo que la rodea, con un vuelo que da la vuelta alrededor */
+function abrir3DFicha(x){if(!x||!x.g)return;const[s,w,n,e]=cajaP(x),dy=Math.max(.02,(n-s)*1.5),dx=Math.max(.02,(e-w)*1.5),L=[x];
+ for(const q of [...P,...C,...KT,...RF]){if(q===x||!q.g)continue;const[s2,w2,n2,e2]=cajaP(q);if(s2<n+dy&&n2>s-dy&&w2<e+dx&&e2>w-dx)L.push(q);if(L.length>600)break}
+ const c=centroLL(x);abrir3D({titulo:x.n,sub:`${x.k==="p"?"Petitorio en trámite":"Concesión con título"} · código ${esc(x.c)} · con ${plural(L.length-1,"derecho vecino","derechos vecinos")} alrededor`,L,centro:c,zoom:8,caja:[s,w,n,e],foco:x})}
+$("#v3dCerrar").addEventListener("click",cerrar3D);
+$("#v3dGiro").addEventListener("click",()=>girar3D($("#v3dGiro").getAttribute("aria-pressed")!=="true"));
+$("#v3dExa").addEventListener("click",()=>{V3.exa=V3.exa>1.5?1.5:3;$("#v3dExa").setAttribute("aria-pressed",String(V3.exa>1.5));if(V3.m)V3.m.setTerrain({source:"dem",exaggeration:V3.exa})});
+$("#v3dFondo").addEventListener("click",()=>{if(!V3.m)return;V3.calle=!V3.calle;V3.m.setLayoutProperty("osm","visibility",V3.calle?"visible":"none");V3.m.setLayoutProperty("sat","visibility",V3.calle?"none":"visible");
+ $("#v3dFondo").setAttribute("aria-pressed",String(V3.calle));$("#v3dFondo").textContent=V3.calle?"Ver satélite":"Ver mapa de calles"});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#v3d").hidden&&!modal.classList.contains("ver")&&!ficha.classList.contains("ver"))cerrar3D()});
 /* ====================================================================== FICHA */
 /* Mapa de la ficha: el área (amarilla si es petitorio, verde si es concesión otorgada) y las partes que también están en otra área.
    Abre en satélite. Sobre la imagen los trazos oscuros se pierden, así que cada contorno lleva debajo un halo negro más grueso y los
@@ -1471,7 +1744,7 @@ function abrirFicha(ref,quieto){if(ref.startsWith("t:")){abrirModal(fichaT(KT[+r
   let prev=null;const linea=pasos.map(([f,n,g,cl])=>{const gap=prev&&f?`<span class="gap">${plural(dias(prev,f),"día","días")} después</span>`:"";if(f)prev=f;return `<li class="${f?cl:"gris"}"><b>${n} ${ayuda(g)}</b><span>${f?fDia(f):"El aviso no trae esta fecha legible"}</span>${gap?"<br>"+gap:""}</li>`}).join("");
   const cerca=x.la!=null?P.filter(q=>q!==x&&q.la!=null&&Math.abs(q.la-x.la)<6&&Math.abs(q.lo-x.lo)<6).map(q=>[q,distKm(x,q)]).filter(([,d])=>d<=5).sort((a,b)=>a[1]-b[1]):null;
   cu=`<dl class="datos"><dt>Código ${ayuda("codigo")}</dt><dd>${esc(x.c)}</dd><dt>Titular ${ayuda("titular")}</dt><dd>${esc(titular(x))}</dd><dt>Lugar</dt><dd>${esc(lugar(x))}</dd><dt>Área ${ayuda("ha")}</dt><dd>${esc(area(x))}</dd><dt>Publicación</dt><dd>${esc(A[x.a].id)}, página ${x.pg}</dd></dl>
-  ${x.g&&hayMapaReal()?`<div class="ficha-sec"><h3>El área pedida en el mapa</h3><div id="fichaMapa" class="ficha-mapa" role="region" aria-label="Mapa con el área pedida"></div><p class="nota">En amarillo, sobre la imagen de satélite, el área que pide el petitorio (todavía en trámite), dibujada con las coordenadas del aviso${puede("vecinos")&&cerca&&cerca.length?"; con línea punteada, los petitorios a menos de 5 km":""}; la parte que también está en otra área se ve con un color más fuerte. Arriba a la derecha puede cambiar a la vista de mapa o de relieve.</p><p class="nota" id="fichaCruce"></p></div>`
+  ${x.g&&hayMapaReal()?`<div class="ficha-sec"><h3>El área pedida en el mapa</h3><div id="fichaMapa" class="ficha-mapa" role="region" aria-label="Mapa con el área pedida"></div><p class="nota">En amarillo, sobre la imagen de satélite, el área que pide el petitorio (todavía en trámite), dibujada con las coordenadas del aviso${puede("vecinos")&&cerca&&cerca.length?"; con línea punteada, los petitorios a menos de 5 km":""}; la parte que también está en otra área se ve con un color más fuerte. Arriba a la derecha puede cambiar a la vista de mapa o de relieve.</p><button type="button" class="btn sec chico btn-3d-ficha" data-3d="p:${x.i}">Ver el área en 3D, sobre el relieve</button><p class="nota" id="fichaCruce"></p></div>`
    :x.v?`<div class="ficha-sec"><h3>Forma del área</h3><div style="background:var(--papel);border-radius:10px;padding:10px;max-width:220px">${formaSVG(x.v)}</div><p class="nota">Dibujada con las coordenadas del aviso.</p></div>`:""}
   ${x.te?`<div class="ficha-sec"><h3>Qué hay en el área</h3><ul class="terr">${x.te.split(" · ").map(s=>`<li>${esc(s)}</li>`).join("")}</ul><p class="nota">Cruce del área con las capas públicas del INGEMMET: áreas naturales protegidas, zonas arqueológicas y urbanas, comunidades campesinas y nativas, cartera de proyectos, pasivos ambientales y áreas libres. Sirve para avisar y revisar; no es una opinión legal.</p></div>`:""}
   <div class="ficha-sec"><h3>Las fechas del trámite</h3><ul class="linea">${linea}</ul>${t?`<p class="nota">Resolución ${esc(t.r||"sin número legible")}${t.fr?` del ${fLarga(t.fr)}`:""}. <a href="#" data-ficha="c:${t.i}">Ver la concesión otorgada</a></p>`:""}</div>
@@ -1480,7 +1753,7 @@ function abrirFicha(ref,quieto){if(ref.startsWith("t:")){abrirModal(fichaT(KT[+r
  }else if(k==="c"){const p=x.pet;
   cab=`<span class="badge b-c">Concesión otorgada ${ayuda("otorgada")}</span><h2 id="fichaTit">${esc(x.n)}</h2>`;
   cu=`<dl class="datos"><dt>Código ${ayuda("codigo")}</dt><dd>${esc(x.c)}</dd><dt>Titular ${ayuda("titular")}</dt><dd>${esc(titular(x))}</dd><dt>Departamento</dt><dd>${esc(x.dk.map(depNom).join(" / ")||"No legible")}</dd><dt>Resolución</dt><dd>${esc(x.r||"No legible")}${x.fr?`, del ${fLarga(x.fr)}`:""}</dd><dt>Lista publicada</dt><dd>${fLarga(x.f)} (${esc(A[x.a].id)})</dd></dl>
-  ${x.g&&hayMapaReal()?`<div class="ficha-sec"><h3>El área en el mapa</h3><div id="fichaMapa" class="ficha-mapa" role="region" aria-label="Mapa con el área de la concesión"></div><p class="nota">En verde, sobre la imagen de satélite, el área de la concesión ${x.gf==="catastro"?`según el catastro del INGEMMET (hoy figura ${estadoCat(x.ley)}, ${miles(Math.round(x.gha))} ha)`:"dibujada con el aviso de su petitorio: su código no está en el catastro del INGEMMET"}; la parte que también está en otra área se ve con un color más fuerte. Arriba a la derecha puede cambiar a la vista de mapa o de relieve.</p><p class="nota" id="fichaCruce"></p></div>`:!x.g?`<div class="ficha-sec"><h3>El área en el mapa</h3><p class="nota">No se puede dibujar: el catastro del INGEMMET no tiene este código y su petitorio no está en la página con coordenadas legibles.</p></div>`:""}
+  ${x.g&&hayMapaReal()?`<div class="ficha-sec"><h3>El área en el mapa</h3><div id="fichaMapa" class="ficha-mapa" role="region" aria-label="Mapa con el área de la concesión"></div><p class="nota">En verde, sobre la imagen de satélite, el área de la concesión ${x.gf==="catastro"?`según el catastro del INGEMMET (hoy figura ${estadoCat(x.ley)}, ${miles(Math.round(x.gha))} ha)`:"dibujada con el aviso de su petitorio: su código no está en el catastro del INGEMMET"}; la parte que también está en otra área se ve con un color más fuerte. Arriba a la derecha puede cambiar a la vista de mapa o de relieve.</p><button type="button" class="btn sec chico btn-3d-ficha" data-3d="c:${x.i}">Ver el área en 3D, sobre el relieve</button><p class="nota" id="fichaCruce"></p></div>`:!x.g?`<div class="ficha-sec"><h3>El área en el mapa</h3><p class="nota">No se puede dibujar: el catastro del INGEMMET no tiene este código y su petitorio no está en la página con coordenadas legibles.</p></div>`:""}
   <div class="ficha-sec"><h3>Su petitorio</h3>${p?`<p style="margin:0">Se publicó el ${fLarga(p.f)}${p.fp?`, con fecha de presentación del ${fLarga(p.fp)}. Del pedido al título publicado pasaron <b>${plural(dias(p.fp,x.f),"día","días")}</b>`:""}. <a href="#" data-ficha="p:${p.i}">Ver el petitorio</a></p>`:`<p class="nota" style="font-size:14px">Su petitorio no está en la página de Concesiones Mineras o su código no se pudo leer.</p>`}</div>
   <div class="acciones">${pdf(x.a)?`<a class="btn" href="${esc(pdf(x.a))}" target="_blank" rel="noopener">${ICO.pdf}Abrir la lista oficial (PDF)</a>`:""}</div>`;
  }else{const a=A[x.a];
@@ -1495,6 +1768,7 @@ function abrirFicha(ref,quieto){if(ref.startsWith("t:")){abrirModal(fichaT(KT[+r
 }
 function distKm(p,q){const a=p.la/100,b=q.la/100;return Math.hypot((a-b)*111.2,(p.lo-q.lo)/100*111.2*Math.cos((a+b)/2*Math.PI/180))}
 $("#fichaCuerpo").addEventListener("click",e=>{const f=e.target.closest("[data-ficha]");if(f){e.preventDefault();abrirFicha(f.dataset.ficha,true);return}
+ const t3=e.target.closest("[data-3d]");if(t3){const x=deRef(t3.dataset["3d"]);cerrarTodo();abrir3DFicha(x);return}
  const v=e.target.closest("[data-vigila]");if(v){cerrarTodo();marcar("alertas-prueba");ir("alertas","alertas-prueba");if(v.dataset.vigila!==""){$("#simDep").value=v.dataset.vigila;simProvincias();pintarSim()}return}
  const s=e.target.closest("[data-sigue]");if(s){cerrarTodo();marcar("alertas-prueba");ir("alertas","alertas-prueba");SIM.tipo="emp";if(![...$("#simEmpSel").options].some(o=>o.value===s.dataset.sigue))$("#simEmpSel").insertAdjacentHTML("afterbegin",`<option value="${s.dataset.sigue}">${esc(EMP.get(s.dataset.sigue).n)}</option>`);$("#simEmpSel").value=s.dataset.sigue;pintarSim();return}
  const c=e.target.closest("[data-constancia]");if(c)abrirModal(constanciaHTML(P[+c.dataset.constancia]),true)});
@@ -1619,8 +1893,10 @@ function pintarCaso(){const v=P[EJ.vecino.nuevo],d1=masDias(v.fp,1),lun=masDias(
  <p class="nota">Fechas reales del aviso. El aviso temprano se simula con la fecha de presentación que trae el aviso ${ayuda("temprano")}</p>`}
 function faq(L){return L.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join("")}
 /* ====================================================================== MERCADO */
-const MER={listo:false,per:"12m",dep:""};
+const MER={listo:false,per:"12m",dep:"",tab:"m"};
+function tabEst(t){MER.tab=t;$$("#estTabs [data-est]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.est===t)));$$("#inicio-estadisticas [data-panel]").forEach(p=>p.hidden=p.dataset.panel!==t)}
 function iniMercado(){if(MER.listo)return;MER.listo=true;periodos($("#mPer"),false);$("#mPer").value="12m";
+ $("#estTabs").addEventListener("click",e=>{const b=e.target.closest("[data-est]");if(b)tabEst(b.dataset.est)});
  $("#mPer").addEventListener("change",e=>{MER.per=e.target.value;pintarMercado()});$("#mDep").addEventListener("change",e=>{MER.dep=e.target.value;pintarMercado()});
  $("#graficos").addEventListener("click",e=>{const d=e.target.closest("[data-dep]");if(d){MER.dep=MER.dep===d.dataset.dep?"":d.dataset.dep;pintarMercado();return}
   const m=e.target.closest("svg.mapa .dep");if(m&&m.dataset.i>=0){MER.dep=MER.dep===m.dataset.i?"":m.dataset.i;pintarMercado();return}
@@ -1641,14 +1917,39 @@ function pintarMercado(){
  const vr=(x,y)=>MER.per==="todo"||!y?`<span>${MER.per==="todo"?"Todo el archivo":"Sin periodo anterior con datos"}</span>`:!MER.comp?`<span>No se compara con ${a0.slice(0,4)}: faltan meses</span>`:`<span class="${x>=y?"sube":"baja"}">${x>=y?"+":"−"}${Math.abs(pct(x-y,y))}${NB}%</span> frente ${frente}`;
  $("#kpis").innerHTML=[["Petitorios publicados","petitorio",miles(L.length),vr(L.length,L0.length)],["Hectáreas solicitadas","ha",miles(ha),vr(ha,ha0)],
   ["Solicitados por empresas","empresas",pct(em,L.length)+NB+"%",!MER.comp?"<span>Del total de petitorios</span>":`<span>${pct(em0,L0.length)}${NB}% ${!esAnio?"en el periodo anterior":MER.per===ULT.slice(0,4)?`en los mismos meses de ${a0.slice(0,4)}`:`en ${a0.slice(0,4)}`}</span>`],
-  ["Concesiones otorgadas publicadas","otorgada",miles(CC.length),`<span>En las listas de la página actual ${ayuda("lista")}</span>`]].map(([l,g,v,s])=>`<div class="tarj kpi"><div class="lbl">${l} ${ayuda(g)}</div><b>${v}</b><div class="var">${s}</div></div>`).join("");
+  ["Empresas que pidieron áreas","empresas",miles(new Set(L.flatMap(p=>p.em===1?p.ek:[])).size),MER.comp?`<span>${miles(new Set(L0.flatMap(p=>p.em===1?p.ek:[])).size)} ${!esAnio?"en el periodo anterior":MER.per===ULT.slice(0,4)?`en los mismos meses de ${a0.slice(0,4)}`:`en ${a0.slice(0,4)}`}</span>`:"<span>Empresas distintas, sin contar personas naturales</span>"]].map(([l,g,v,s])=>`<div class="tarj kpi"><div class="lbl">${l} ${ayuda(g)}</div><b>${v}</b><div class="var">${s}</div></div>`).join("");
  const G=[];
  G.push(grafSerie(L,a,b,dep));
  G.push(grafDeps(L,dep));
- G.push(grafQuien(L));
+ G.push(MER.comp?grafCrece(L,L0,dep,frente):grafHa(L,dep));
  $("#graficos").innerHTML=G.join("");
  pintarReinfo(dep);
+ $("#estTabs").innerHTML=[["m","Cuánto se pide y dónde",`${plural(L.length,"petitorio","petitorios")} en ${esc(zona)}`,"#c00000"],
+  ...(RF.length&&DT.padron?[["r","Mineros en formalización",`REINFO: ${miles(DT.padron.vigentes)} inscripciones vigentes`,COLOR.r]]:[])].map(([k,t,s,c])=>`<button type="button" role="tab" data-est="${k}" style="--c:${c}" aria-selected="${k===MER.tab}"><b>${t}</b><small>${s}</small></button>`).join("");
+ tabEst(MER.tab);
 }
+/* Dónde crece: los departamentos (o provincias) que más cambiaron frente al periodo anterior */
+function grafCrece(L,L0,dep,frente){const clave=p=>dep==null?p.dk.map(depNom):(p.pr||"").split("/").map(q=>q.trim()).filter(Boolean);
+ const c=new Map(),c0=new Map();L.forEach(p=>clave(p).forEach(k=>c.set(k,(c.get(k)||0)+1)));L0.forEach(p=>clave(p).forEach(k=>c0.set(k,(c0.get(k)||0)+1)));
+ const fl=[...new Set([...c.keys(),...c0.keys()])].map(k=>[k,(c.get(k)||0)-(c0.get(k)||0),c.get(k)||0,c0.get(k)||0]).filter(x=>x[1]!==0);
+ const sube=fl.filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,6),baja=fl.filter(x=>x[1]<0).sort((a,b)=>a[1]-b[1]).slice(0,4),F=[...sube,...baja];
+ const mx=Math.max(1,...F.map(x=>Math.abs(x[1]))),W=520,rh=30,H=Math.max(1,F.length)*rh+6;
+ const g=F.map(([k,d,n,n0],i)=>{const w=(W-290)*Math.abs(d)/mx,y=i*rh+4,col=d>0?"#2d7a4d":"#a3121f";return `<g data-tip="${esc(k)}: ${miles(n)} frente a ${miles(n0)} ${esc(frente)}"><text x="0" y="${y+17}" font-size="13" fill="#262626">${esc(corta(k,20))}</text><rect x="150" y="${y+6}" width="${Math.max(2,w).toFixed(1)}" height="16" rx="4" fill="${col}"/><text x="${(156+w).toFixed(1)}" y="${y+19}" font-size="12" fill="#595959">${d>0?"+":"−"}${miles(Math.abs(d))}${n0?` (${d>0?"+":"−"}${Math.abs(pct(d,n0))}${NB}%)`:" (nuevo)"}</text></g>`}).join("");
+ const t=sube[0],idea=!F.length?"No hubo cambios frente al periodo anterior.":t?`${esc(t[0])} es ${dep==null?"el departamento":"la provincia"} que más creció: ${miles(t[2])} petitorios frente a ${miles(t[3])} ${esc(frente)}.${baja[0]?` Donde más bajó: ${esc(baja[0][0])}.`:""}`:`En todas bajó: donde más, ${esc(baja[0][0])}.`;
+ return tarjGraf("crece",`Dónde crece y dónde baja${dep!=null?" en "+esc(depNom(dep)):""}`,idea,F.length?`<svg class="ch hb" viewBox="0 0 ${W} ${H}" role="img" aria-label="Cambio de petitorios frente al periodo anterior" font-family="Segoe UI,Arial,sans-serif">${g}</svg>`:"",{fuente:FUENTE})}
+/* Sin periodo para comparar: cuántas hectáreas se piden en cada departamento */
+function grafHa(L,dep){const clave=p=>dep==null?p.dk.map(depNom):(p.pr||"").split("/").map(q=>q.trim()).filter(Boolean);const c=new Map();
+ L.forEach(p=>{const ks=clave(p);ks.forEach(k=>c.set(k,(c.get(k)||0)+(p.hn||0)/ks.length))});const F=[...c.entries()].sort((a,b)=>b[1]-a[1]).slice(0,10),mx=Math.max(1,...F.map(x=>x[1])),W=520,rh=30,H=Math.max(1,F.length)*rh+6,tot=L.reduce((s,p)=>s+(p.hn||0),0);
+ const g=F.map(([k,v],i)=>{const w=(W-270)*v/mx,y=i*rh+4;return `<g data-tip="${esc(k)}: ${miles(Math.round(v))} ha"><text x="0" y="${y+17}" font-size="13" fill="#262626">${esc(corta(k,20))}</text><rect x="150" y="${y+6}" width="${Math.max(2,w).toFixed(1)}" height="16" rx="4" fill="#8a1130"/><text x="${(156+w).toFixed(1)}" y="${y+19}" font-size="12" fill="#595959">${miles(Math.round(v))} ha</text></g>`}).join("");
+ return tarjGraf("ha",`Hectáreas pedidas por ${dep==null?"departamento":"provincia"}`,F.length?`${esc(F[0][0])} concentra ${pct(F[0][1],tot||1)}${NB}% de las hectáreas pedidas. Un petitorio que abarca dos lugares se reparte entre ellos.`:"No hay petitorios en este periodo.",F.length?`<svg class="ch hb" viewBox="0 0 ${W} ${H}" role="img" aria-label="Hectáreas pedidas" font-family="Segoe UI,Arial,sans-serif">${g}</svg>`:"",{fuente:FUENTE})}
+/* Vista previa del ranking de empresas del Plan Empresa: en el departamento elegido en «Su zona», últimos doce meses.
+   Las tres primeras se ven; las demás van difuminadas. Solo empresas: los nombres de personas naturales nunca se muestran. */
+function pintarRank(dep){const el=$("#rankEmp");if(!el)return;const d12=masDias(ULT,-364),c=new Map();
+ P.forEach(p=>{if(p.f<d12||p.em!==1||!p.dk.includes(dep))return;p.ek.forEach(k=>{const x=c.get(k)||[0,0];x[0]++;x[1]+=(p.hn||0)/p.ek.length;c.set(k,x)})});
+ const F=[...c.entries()].sort((a,b)=>b[1][0]-a[1][0]||b[1][1]-a[1][1]).slice(0,10),nom=depNom(dep);
+ const fila=([k,[n,ha]],i)=>`<li><b>${i+1}</b><button type="button" data-emp="${esc(k)}" title="Ver sus áreas en el mapa">${esc(corta(EMP.get(k).n,40))}</button><span>${plural(n,"petitorio","petitorios")} · ${miles(Math.round(ha))} ha</span></li>`;
+ el.innerHTML=`<div><span class="badge pl-empresa">Plan Empresa</span><h3>Las empresas que más piden en ${esc(nom)}</h3><p>${F.length?`${plural(c.size,"empresa presentó","empresas presentaron")} petitorios en ${esc(nom)} en los últimos doce meses. El Plan Empresa muestra el ranking completo de cada departamento, y le envía un resumen regional cada mes.`:`En los últimos doce meses ninguna empresa presentó petitorios en ${esc(nom)}.`}</p></div>
+  <div>${F.length?`<ol>${F.slice(0,3).map(fila).join("")}</ol>`:""}${F.length>3?`<div class="velo-r borroso"><ol aria-hidden="true">${F.slice(3,7).map((x,i)=>fila(x,i+3)).join("")}</ol><div class="candado">${ICO.lock}<b>${plural(c.size-3,"empresa más","empresas más")} en el ranking de ${esc(nom)}</b><button class="btn chico" type="button" data-plan="empresa">Ver el Plan Empresa</button></div></div>`:""}</div>`}
 /* REINFO: el padrón del MINEM es una foto (no dice cuándo se inscribió cada minero), así que no cambia con el periodo */
 const FUENTE_R="Fuente: padrón del REINFO del Ministerio de Energía y Minas y catastro minero del INGEMMET. Elaboración propia.";
 function depRF(r){if(r._dk===undefined){r._dk=null;for(const k of Object.keys(DT.LD||{})){const l=limitesDep(+k);if(l&&enDep(r,l)){r._dk=+k;break}}}return r._dk}
@@ -1659,12 +1960,10 @@ function pintarReinfo(dep){const caja=$("#estReinfo");if(!caja)return;if(!RF.len
  const k=dep==null?[
    ["Inscripciones vigentes en el padrón",miles(PD.vigentes),`<span>Y ${miles(PD.suspendidas)} suspendidas: ${miles(PD.vigentes+PD.suspendidas)} en total</span>`],
    ["Dentro de un derecho minero",miles(insT),`<span>${pct(insT,PD.vigentes)}${NB}% de las vigentes. Las otras ${miles(PD.vigentes-insT)} son plantas de beneficio o no se ubican en un derecho</span>`],
-   ["Derechos mineros con mineros inscritos",miles(todos.length),`<span>En promedio ${String(Math.round(insT/todos.length*10)/10).replace(".",",")} inscripciones por derecho</span>`],
-   ["Derechos con un solo minero",miles(todos.filter(r=>r.n===1).length),`<span>${pct(todos.filter(r=>r.n===1).length,todos.length)}${NB}% de los derechos; ${miles(todos.filter(r=>r.n>=10).length)} tienen diez o más</span>`]]
+   ["Derechos mineros con mineros inscritos",miles(todos.length),`<span>En promedio ${String(Math.round(insT/todos.length*10)/10).replace(".",",")} inscripciones por derecho; ${miles(todos.filter(r=>r.n>=10).length)} tienen diez o más</span>`]]
   :[["Derechos con mineros inscritos",miles(rr.length),`<span>${pct(rr.length,todos.length)}${NB}% de los del país</span>`],
    ["Inscripciones vigentes en esos derechos",miles(ins),`<span>${pct(ins,insT)}${NB}% de las del país</span>`],
-   ["Derechos con un solo minero",miles(rr.filter(r=>r.n===1).length),`<span>${pct(rr.filter(r=>r.n===1).length,rr.length||1)}${NB}% de los derechos de ${esc(zona)}</span>`],
-   ["Derechos con diez o más",miles(rr.filter(r=>r.n>=10).length),`<span>Donde más mineros hay anotados</span>`]];
+   ["Derechos con diez o más inscripciones",miles(rr.filter(r=>r.n>=10).length),`<span>Donde más mineros hay anotados en ${esc(zona)}</span>`]];
  $("#kpisR").innerHTML=k.map(([l,v,s])=>`<div class="tarj kpi"><div class="lbl">${l}</div><b>${v}</b><div class="var">${s}</div></div>`).join("");
  const G=[];
  // 0. Cómo cambió, con las cifras publicadas de cada año (paso 1c)
@@ -1679,19 +1978,13 @@ function pintarReinfo(dep){const caja=$("#estReinfo");if(!caja)return;if(!RF.len
   const fl=[...c.entries()].sort((a,b)=>b[1][0]-a[1][0]).slice(0,12),max=Math.max(1,...fl.map(x=>x[1][0])),W=520,rh=30,H=fl.length*rh+6;
   const g=fl.map(([d,[n,i]],j)=>{const w=(W-250)*n/max,y=j*rh+4;return `<g data-depr="${d}" style="cursor:pointer" data-tip="${esc(depNom(d))}: ${plural(n,"derecho","derechos")} con ${plural(i,"inscripción","inscripciones")}. Pulse para filtrar."><text x="0" y="${y+17}" font-size="13" fill="#262626">${esc(depNom(d))}</text><rect x="130" y="${y+6}" width="${Math.max(2,w).toFixed(1)}" height="16" rx="4" fill="#b35ad6"/><text x="${(136+w).toFixed(1)}" y="${y+19}" font-size="12" fill="#595959">${miles(n)} · ${miles(i)} insc.</text></g>`}).join("");
   const t3=fl.slice(0,3),s3=t3.reduce((s,x)=>s+x[1][0],0);
-  G.push(tarjGraf("rdeps","Dónde hay más derechos con mineros del REINFO",t3.length?`${t3.map(x=>depNom(x[0])).join(", ").replace(/, ([^,]*)$/," y $1")} reúnen el ${pct(s3,todos.length)}${NB}% de los derechos con mineros inscritos.`:"",`<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Departamentos con más derechos con mineros del REINFO" font-family="Segoe UI,Arial,sans-serif">${g}</svg>`,{fuente:FUENTE_R,alto:true}))}
+  G.push(tarjGraf("rdeps","Dónde hay más derechos con mineros del REINFO",t3.length?`${t3.map(x=>depNom(x[0])).join(", ").replace(/, ([^,]*)$/," y $1")} reúnen el ${pct(s3,todos.length)}${NB}% de los derechos con mineros inscritos.`:"",`<svg class="ch hb" viewBox="0 0 ${W} ${H}" role="img" aria-label="Departamentos con más derechos con mineros del REINFO" font-family="Segoe UI,Arial,sans-serif">${g}</svg>`,{fuente:FUENTE_R,alto:true}))}
  // 2. En qué derechos trabajan (estado en el catastro)
  {const nom={TITULADO:"Concesión con título",BLOQUEADO:"Bloqueado",TRAMITE:"Petitorio en trámite",EXTINGUIDO:"Extinguido",OTROS:"Otro estado"},col={TITULADO:"#00b050",BLOQUEADO:"#8c8c8c",TRAMITE:"#e3a600",EXTINGUIDO:"#d9a0a5",OTROS:"#d9d9d9"};
   const c=new Map();rr.forEach(r=>c.set(r.ley,(c.get(r.ley)||0)+1));const fl=[...c.entries()].sort((a,b)=>b[1]-a[1]),tot=Math.max(1,rr.length),W=520,rh=30,H=fl.length*rh+6,max=Math.max(1,...fl.map(x=>x[1]));
   const g=fl.map(([e,n],j)=>{const w=(W-250)*n/max,y=j*rh+4;return `<g data-tip="${nom[e]||e}: ${plural(n,"derecho","derechos")} (${pct(n,tot)} %)"><text x="0" y="${y+17}" font-size="13" fill="#262626">${nom[e]||esc(e)}</text><rect x="170" y="${y+6}" width="${Math.max(2,w).toFixed(1)}" height="16" rx="4" fill="${col[e]||"#bfbfbf"}"/><text x="${(176+w).toFixed(1)}" y="${y+19}" font-size="12" fill="#595959">${miles(n)} (${pct(n,tot)}${NB}%)</text></g>`}).join("");
   const ti=c.get("TITULADO")||0;
-  G.push(tarjGraf("rley","En qué derechos trabajan",rr.length?`${pct(ti,tot)}${NB}% trabaja dentro de una concesión con título. «Bloqueado» es el estado que el catastro del INGEMMET da a algunos derechos.`:"No hay derechos con mineros del REINFO en esta zona.",`<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Estado de los derechos con mineros del REINFO" font-family="Segoe UI,Arial,sans-serif">${g}</svg>`,{fuente:FUENTE_R}))}
- // 3. Cuántos mineros hay en cada derecho
- {const tr=[["1 inscripción",r=>r.n===1],["2 o 3",r=>r.n>=2&&r.n<=3],["4 a 9",r=>r.n>=4&&r.n<=9],["10 o más",r=>r.n>=10]].map(([l,f])=>[l,rr.filter(f).length]);
-  const W=520,H=150,max=Math.max(1,...tr.map(x=>x[1])),bw=W/tr.length;
-  const g=tr.map(([l,n],j)=>{const h=(H-50)*n/max,x=j*bw;return `<g data-tip="${l}: ${plural(n,"derecho","derechos")}"><rect x="${(x+bw*.2).toFixed(1)}" y="${(H-26-h).toFixed(1)}" width="${(bw*.6).toFixed(1)}" height="${Math.max(1,h).toFixed(1)}" rx="4" fill="#b35ad6"/><text x="${(x+bw/2).toFixed(1)}" y="${(H-32-h).toFixed(1)}" text-anchor="middle" font-size="12" fill="#262626">${miles(n)}</text><text x="${(x+bw/2).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="12" fill="#595959">${l}</text></g>`}).join("");
-  const uno=tr[0][1],diez=tr[3][1];
-  G.push(tarjGraf("rnum","Cuántos mineros hay en cada derecho",rr.length?`En ${pct(uno,rr.length||1)}${NB}% de los derechos hay un solo minero inscrito; en ${plural(diez,"derecho","derechos")} hay diez o más.`:"",`<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Inscripciones del REINFO por derecho" font-family="Segoe UI,Arial,sans-serif">${g}</svg>`,{fuente:FUENTE_R}))}
+  G.push(tarjGraf("rley","En qué derechos trabajan",rr.length?`${pct(ti,tot)}${NB}% trabaja dentro de una concesión con título. «Bloqueado» es el estado que el catastro del INGEMMET da a algunos derechos.`:"No hay derechos con mineros del REINFO en esta zona.",`<svg class="ch hb" viewBox="0 0 ${W} ${H}" role="img" aria-label="Estado de los derechos con mineros del REINFO" font-family="Segoe UI,Arial,sans-serif">${g}</svg>`,{fuente:FUENTE_R}))}
  $("#grafR").innerHTML=G.join("")}
 const FUENTE="Fuente: avisos de la página de Concesiones Mineras del Diario Oficial El Peruano. Elaboración propia.";
 function tarjGraf(id,tit,idea,svg,{ancho,alto,extra,g,fuente}={}){return `<div class="tarj graf${ancho?" ancho":""}${alto?" alto":""}" id="g-${id}"><div class="graf-cab"><h3>${tit} ${g?ayuda(g):""}</h3><button class="btn sec chico dl" type="button" data-png="${id}" aria-label="Descargar el gráfico como imagen">${ICO.dl}PNG</button></div><p class="idea">${idea}</p>${svg}${extra||""}<div class="fuente">${fuente||FUENTE}</div></div>`}
@@ -1717,7 +2010,7 @@ function grafDeps(L,dep){const c=new Map();L.forEach(p=>p.dk.forEach(k=>c.set(k,
  const g=f.map(([k,n],i)=>{const w=(W-200)*n/max,y=i*rh+4;return `<g data-dep="${k}" style="cursor:pointer" data-tip="${esc(depNom(k))}: ${plural(n,"petitorio","petitorios")}. Pulse para filtrar."><text x="0" y="${y+17}" font-size="13" fill="#262626"${dep===k?' font-weight="700"':""}>${esc(depNom(k))}</text><rect x="130" y="${y+6}" width="${Math.max(2,w).toFixed(1)}" height="16" rx="4" fill="${dep===k?"#8a1130":"#d9545a"}"/><text x="${(136+w).toFixed(1)}" y="${y+19}" font-size="12" fill="#595959">${miles(n)}</text></g>`}).join("");
  const tot=L.length,t3=f.slice(0,3).map(x=>x[0]),top3=L.filter(p=>p.dk.some(k=>t3.includes(k))).length,varios=L.filter(p=>p.dk.length>1).length;
  const idea=!f.length?"No hay petitorios en este periodo.":dep!=null?(varios?`De los ${plural(tot,"petitorio","petitorios")} de ${depNom(dep)}, ${miles(varios)} ${varios===1?"abarca":"abarcan"} también otro departamento.`:`Ningún petitorio de ${depNom(dep)} abarca otro departamento.`):`${t3.map(depNom).join(", ").replace(/, ([^,]*)$/," y $1")} reúnen el ${pct(top3,tot)}${NB}% de los petitorios. Uno que abarca dos departamentos se cuenta en los dos.`;
- return tarjGraf("deps","Departamentos con más petitorios",idea,`<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Departamentos con más petitorios" font-family="Segoe UI,Arial,sans-serif">${g}</svg>`)}
+ return tarjGraf("deps","Departamentos con más petitorios",idea,`<svg class="ch hb" viewBox="0 0 ${W} ${H}" role="img" aria-label="Departamentos con más petitorios" font-family="Segoe UI,Arial,sans-serif">${g}</svg>`)}
 function grafQuien(L){const em=L.filter(p=>p.em===1).length,na=L.filter(p=>p.em===0).length,sd=L.length-em-na,W=520,H=86,tot=Math.max(1,L.length);let x=0,g="";
  [[em,"#595959","Empresas"],[na,"#d9a0a5","Personas naturales"],[sd,"#d9d9d9","Sin dato legible"]].forEach(([v,c,t],i)=>{const w=W*v/tot;if(w>0)g+=`<rect x="${x.toFixed(1)}" y="4" width="${Math.max(0,w-2).toFixed(1)}" height="30" rx="4" fill="${c}" data-tip="${t}: ${plural(v,"petitorio","petitorios")} (${pct(v,tot)} %)"/>`;x+=w;g+=`<rect x="${i*175}" y="52" width="12" height="12" rx="2" fill="${c}"/><text x="${i*175+17}" y="62" font-size="12" fill="#595959">${t} ${pct(v,tot)}${NB}%</text>`});
  return tarjGraf("quien","Quién solicita",`${pct(em,tot)}${NB}% de los petitorios es de empresas y ${pct(na,tot)}${NB}% de personas naturales.`,`<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Quién solicita" font-family="Segoe UI,Arial,sans-serif">${g}</svg>`,{g:"titular"})}

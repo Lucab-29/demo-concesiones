@@ -675,6 +675,45 @@ table.tbl-res{width:100%;border-collapse:collapse;font-size:14px}
 .copia-ficha{margin:10px 0 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .copia-ficha input{flex:1 1 260px;border:1px solid var(--borde);border-radius:8px;padding:6px 8px;font-size:13px}
 @media(max-width:560px){.mas-filtros{grid-template-columns:1fr 1fr}}
+
+/* ===== Ajustes del 21-12-2026 ===== */
+.mod-cab{display:grid;grid-template-columns:1fr auto;column-gap:20px;align-items:end}.mod-cab>*{grid-column:1}
+.mod-cab .ver-como{grid-column:2;grid-row:1/4;align-self:center}
+.ver-como{display:inline-flex;background:#fff;border:1px solid var(--borde);border-radius:14px;padding:4px;gap:4px;box-shadow:0 6px 18px rgba(38,38,38,.07)}
+.ver-como a{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:10px;text-decoration:none;font-weight:700;font-size:15px;color:var(--tinta2)}
+.ver-como a svg{width:18px;height:18px}
+.ver-como a:hover{background:#f7eaea;color:#8a1130}
+.ver-como a[aria-current="page"]{background:linear-gradient(135deg,#c00000,#8a1130);color:#fff}
+.dep-sombra{filter:blur(6px);transform:translate(9px,12px)}
+.dep-alza{transform:translateY(-10px);filter:drop-shadow(0 1px 0 #9c1535) drop-shadow(0 2px 0 #7d0f2b) drop-shadow(0 3px 0 #650b22) drop-shadow(0 5px 0 #4c0819)}
+.animar .dep-alza{animation:alza .22s cubic-bezier(.2,.8,.3,1.2)}
+@keyframes alza{from{transform:translateY(0);filter:none}}
+.leaflet-pane>canvas.dep-puntos{z-index:300;transform:translateY(-10px)}.animar .dep-puntos{animation:alza2 .22s cubic-bezier(.2,.8,.3,1.2)}@keyframes alza2{from{transform:none}}
+#mbStats svg{overflow:visible}
+.depo:hover{fill:#f0a9b0!important;filter:drop-shadow(0 1px 0 #c8102e) drop-shadow(0 2px 0 #a00d26) drop-shadow(0 3px 0 #7a0a1e)}
+#kpis,#kpisR{grid-template-columns:repeat(3,minmax(0,1fr))}
+#kpis .kpi,#kpisR .kpi{position:relative;overflow:hidden;padding-top:20px}
+#kpis .kpi::before,#kpisR .kpi::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#c00000,#8a1130)}
+#kpisR .kpi::before{background:linear-gradient(90deg,#c02cff,#7a1fa8)}
+.est-filtros select{border:1px solid var(--borde);background:#fff;border-radius:10px;padding:9px 12px;font-size:15px;color:var(--tinta)}
+.est-panel>.est-tit{font-size:21px;margin:6px 0 10px;display:flex;align-items:center;gap:8px}
+.est-panel+.est-panel{margin-top:40px;padding-top:28px;border-top:1px solid var(--borde)}
+.zonas{margin:22px 0;padding:24px;border-radius:18px;background:linear-gradient(135deg,#2a0a13,#5c0a1e 60%,#8a1130);color:#fff}
+.zonas h3{font-size:22px;margin:0 0 6px;color:#fff}.zonas>p{margin:0 0 16px;color:#f6dfe3;max-width:860px;font-size:15px}
+.zonas-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.zona{background:#fff;color:var(--tinta);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.zona:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.zona svg{display:block;width:100%;height:auto;background:#f3efe6}
+.zona .z-c{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.zona b{font-size:16px;line-height:1.25}.zona small{color:var(--tinta2);font-size:13px}
+.zona ul{margin:2px 0 8px;padding:0;list-style:none;font-size:13.5px;display:grid;gap:4px}.zona li strong{color:#8a1130}
+.zona .btn{margin-top:auto;align-self:flex-start}
+.zonas .z-ley{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;margin:14px 0 0;color:#fff}.zonas .z-ley i{display:inline-block;width:14px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.zonas .z-aviso{margin:12px 0 0;font-size:13.5px;color:#f6dfe3}.zonas .z-aviso a{color:#fff}
+#v-infografias{margin-top:24px;border-top:1px solid var(--borde)}#v-infografias .sec-cab h2{font-size:26px;margin:4px 0 0}
+@media(max-width:860px){.zonas-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.nav{gap:0}.nav a{padding:7px 8px;font-size:13.5px}.mod-cab{grid-template-columns:1fr}.mod-cab .ver-como{grid-column:1;grid-row:auto;margin-top:12px;justify-self:stretch}.ver-como a{flex:1;justify-content:center}
+ .zonas{padding:18px 14px}.zonas-grid{grid-template-columns:1fr}#kpis,#kpisR{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -692,11 +731,9 @@ table.tbl-res{width:100%;border-collapse:collapse;font-size:14px}
  </a>
  <nav class="nav" aria-label="Secciones">
   <a href="#inicio" data-v="inicio">Inicio</a>
-  <a href="#explorador" data-v="explorador">Explorador</a>
-  <a href="#mapa" data-v="mapa">Mapa</a>
+  <a href="#mapa" data-v="mapa">Explorar</a>
   <a href="#estadisticas" data-v="estadisticas">Estadísticas</a>
   <a href="#alertas" data-v="alertas">Alertas y planes</a>
-  <a href="#infografias" data-v="infografias">Informes</a>
  </nav>
  <a class="btn" href="#alertas-prueba" data-ir="alertas-prueba">Crear alerta gratis</a>
 </div></header>
@@ -755,7 +792,8 @@ table.tbl-res{width:100%;border-collapse:collapse;font-size:14px}
 
 <!-- ================================================================ BÚSQUEDA COMPARTIDA (Explorador y Mapa) -->
 <div id="barraBusca" class="barra-busca">
- <div class="cont mod-cab"><div class="kicker" id="modKick"></div><h1 id="modTit"></h1><p id="modSub"></p></div>
+ <div class="cont mod-cab"><div class="kicker" id="modKick"></div><h1 id="modTit"></h1><p id="modSub"></p>
+  <div class="ver-como" role="group" aria-label="Cómo ver los resultados"><a href="#mapa" data-mod="mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Mapa</a><a href="#explorador" data-mod="explorador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Lista</a></div></div>
  <div class="filtros"><div class="cont">
   <div class="fila-busca">
    <form class="buscador" id="fBusca" role="search"><input id="q" type="search" placeholder="Nombre, empresa, lugar o código (por ejemplo 01-04890-26)" aria-label="Buscar avisos"><button class="btn chico" type="submit">Buscar</button></form>
@@ -809,25 +847,41 @@ table.tbl-res{width:100%;border-collapse:collapse;font-size:14px}
  <div class="cont">
   <div class="bloque" id="inicio-estadisticas">
    <h2>Estadísticas principales</h2>
-   <p class="sub">Dos preguntas que responden los datos: cuánto se pide y dónde crece, y cuántos mineros se están formalizando. Elija el periodo y el departamento; cada gráfico se descarga como imagen, con su fuente.</p>
-   <div class="est-tabs" id="estTabs" role="tablist" aria-label="Qué estadística ver"></div>
+   <p class="sub">Cuánto se pide y dónde crece, qué zonas mirar si busca un área, cuántos mineros se están formalizando e infografías para compartir. Elija el periodo y el departamento; cada gráfico se descarga como imagen, con su fuente.</p>
    <div class="est-filtros">
     <select id="mPer" aria-label="Periodo"></select><select id="mDep" aria-label="Departamento"></select>
     <span class="nota" id="mNota" style="margin:0"></span>
    </div>
-   <div class="est-panel" data-panel="m" role="tabpanel">
+   <div class="est-panel" data-panel="m">
+    <h3 class="est-tit">Cuánto se pide y dónde</h3>
     <p class="para-que"><b>Para qué sirve:</b> saber si la actividad minera sube o baja, en qué departamentos se concentra y cuántos la piden, antes de decidir dónde mirar.</p>
     <div class="kpis" id="kpis"></div>
+    <div class="zonas" id="estadisticas-zonas"></div>
     <div class="graficos" id="graficos"></div>
    </div>
-   <div class="est-panel est-reinfo" data-panel="r" id="estReinfo" role="tabpanel" hidden>
-    <h3>Mineros en formalización (REINFO) <span class="i" tabindex="0" role="button" data-g="reinfo" aria-label="Ayuda">i</span></h3>
+   <div class="est-panel est-reinfo" data-panel="r" id="estReinfo">
+    <h3 class="est-tit">Mineros en formalización (REINFO) <span class="i" tabindex="0" role="button" data-g="reinfo" aria-label="Ayuda">i</span></h3>
     <p class="sub" id="rNota"></p>
     <div class="kpis" id="kpisR"></div>
     <div class="graficos" id="grafR"></div>
    </div>
   </div>
  </div>
+<section id="v-infografias" aria-label="Infografías">
+ <div class="cont sec-cab"><div class="kicker">Gratis para todos</div><h2>Infografías para compartir</h2>
+  <p>Elija un tema y descargue la imagen para enviarla por celular, imprimirla o ponerla en una presentación. Las cifras salen de los avisos publicados y los nombres de personas naturales nunca aparecen.</p></div>
+ <div class="cont inf-grid">
+  <div class="tarj panel">
+   <span class="lbl">1. Elija el tema</span><div class="inf-temas" id="infTemas" role="group" aria-label="Tema de la infografía"></div>
+   <div class="campo" id="infCDep"><label for="infDep">Departamento</label><select id="infDep"></select></div>
+   <div class="campo" id="infCEmp"><label for="infEmp">Empresa</label><select id="infEmp"></select></div>
+   <div class="campo" id="infCPer"><label for="infPer">Periodo</label><select id="infPer"></select></div>
+   <div class="campo"><label for="infFmt">2. Elija la forma</label><select id="infFmt"><option value="v">Vertical, para el celular o para imprimir</option><option value="h">Horizontal, para una presentación</option></select></div>
+   <button class="btn" type="button" id="infPng">3. Descargar la imagen</button>
+  </div>
+  <div class="inf-vista" id="infVista"></div>
+ </div>
+</section>
 </section>
 
 <!-- ================================================================ ALERTAS -->
@@ -898,22 +952,7 @@ table.tbl-res{width:100%;border-collapse:collapse;font-size:14px}
  </div>
 </section>
 
-<!-- ================================================================ INFOGRAFÍAS -->
-<section class="vista" id="v-infografias" aria-label="Infografías">
- <div class="cont sec-cab"><div class="kicker">Gratis para todos</div><h1>Infografías para compartir</h1>
-  <p>Elija un tema y descargue la imagen para enviarla por celular, imprimirla o ponerla en una presentación. Las cifras salen de los avisos publicados y los nombres de personas naturales nunca aparecen.</p></div>
- <div class="cont inf-grid">
-  <div class="tarj panel">
-   <span class="lbl">1. Elija el tema</span><div class="inf-temas" id="infTemas" role="group" aria-label="Tema de la infografía"></div>
-   <div class="campo" id="infCDep"><label for="infDep">Departamento</label><select id="infDep"></select></div>
-   <div class="campo" id="infCEmp"><label for="infEmp">Empresa</label><select id="infEmp"></select></div>
-   <div class="campo" id="infCPer"><label for="infPer">Periodo</label><select id="infPer"></select></div>
-   <div class="campo"><label for="infFmt">2. Elija la forma</label><select id="infFmt"><option value="v">Vertical, para el celular o para imprimir</option><option value="h">Horizontal, para una presentación</option></select></div>
-   <button class="btn" type="button" id="infPng">3. Descargar la imagen</button>
-  </div>
-  <div class="inf-vista" id="infVista"></div>
- </div>
-</section>
+
 
 </main>
 
@@ -1100,21 +1139,22 @@ function mapaSVG(lista,o={}){
  return {svg:`<svg class="mapa" viewBox="0 0 ${m.W} ${m.H}" role="img" aria-label="Mapa del Perú con los petitorios"><g>${fondo}</g><g>${hx}</g>${bordes?`<g style="pointer-events:none">${bordes}</g>`:""}</svg>`,ley,c};
 }
 /* ====================================================================== navegación */
-const VISTAS=["inicio","explorador","mapa","estadisticas","alertas","infografias"];let VISTA="",MB_PEND=false;
+const VISTAS=["inicio","explorador","mapa","estadisticas","alertas"];let VISTA="",MB_PEND=false;
 /* Planes está dentro de Alertas y las estadísticas dentro de Inicio: los enlaces viejos llevan a esos bloques */
-const ALIAS={planes:"alertas-planes",mercado:"estadisticas",buscar:"mapa",informes:"infografias"},NAVEGA=v=>VISTAS.includes(v)||v in ALIAS;
+const ALIAS={planes:"alertas-planes",mercado:"estadisticas",buscar:"mapa",informes:"estadisticas",infografias:"estadisticas"},NAVEGA=v=>VISTAS.includes(v)||v in ALIAS;
 /* Dentro de otra página el demo no puede cambiar su dirección: se intenta y, si no se puede, la sección se muestra igual */
 function marcar(t){try{history.pushState(null,"","#"+t)}catch(e){}}
 /* Baja hasta un elemento moviendo solo el demo: scrollIntoView movería también la página donde está incrustado y escondería el menú */
 const bajar=(el,centro)=>{const q=el.getBoundingClientRect(),m=$(".cab").offsetHeight+16;scrollTo({top:Math.max(0,scrollY+q.top-(centro?Math.max(m,(innerHeight-q.height)/2):m)),behavior:"smooth"})};
-const MOD={explorador:["Explorador","Busque cualquier derecho minero","Petitorios y concesiones por nombre, empresa, código o lugar. Combine los filtros, ordene la tabla y abra la ficha de cada uno con su documento oficial."],
- mapa:["Mapa","Los derechos mineros sobre el territorio","Petitorios, concesiones y mineros del REINFO con las capas de áreas protegidas, comunidades y más. Los mismos filtros del Explorador."]};
+const MOD={explorador:["Explorar","Busque cualquier derecho minero","Petitorios y concesiones por nombre, empresa, código o lugar. Combine los filtros, ordene la tabla y abra la ficha de cada uno con su documento oficial."],
+ mapa:["Explorar","Los derechos mineros sobre el territorio","Petitorios, concesiones y mineros del REINFO con las capas de áreas protegidas, comunidades y más. Pase a «Lista» para ver lo mismo en una tabla."]};
 function ir(v,ancla){
+ const aInf=v==="infografias"||v==="informes";if(aInf)ancla="v-infografias";
  if(v in ALIAS){ancla=ancla||ALIAS[v];v=ALIAS[v].split("-")[0]}
  if(!VISTAS.includes(v))v="inicio";
- if(v!==VISTA){$$(".vista").forEach(s=>s.classList.toggle("activa",s.id==="v-"+v));$$(".nav a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});VISTA=v;
+ if(v!==VISTA){$$(".vista").forEach(s=>s.classList.toggle("activa",s.id==="v-"+v));$$(".nav a").forEach(a=>{if(a.dataset.v===(v==="explorador"?"mapa":v))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});$$(".ver-como a").forEach(a=>{if(a.dataset.mod===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});VISTA=v;
   document.body.dataset.vista=v;{const n=$(".nav"),a=$(".nav a[aria-current]");if(n&&a&&n.scrollWidth>n.clientWidth)n.scrollLeft=Math.max(0,a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2)}if(MOD[v]){$("#modKick").textContent=MOD[v][0];$("#modTit").textContent=MOD[v][1];$("#modSub").textContent=MOD[v][2]}
-  ({alertas:()=>{iniAlertas();iniPlanes()},infografias:iniInfografias,inicio:()=>{},estadisticas:()=>{if(RESTO.listo)iniMercado();else{$("#kpis").innerHTML=`<p class="nota">Cargando los petitorios desde 2013…</p>`;RESTO.p.then(()=>{if(!MER.listo)iniMercado()})}},
+  ({alertas:()=>{iniAlertas();iniPlanes()},inicio:()=>{},estadisticas:()=>{iniInfografias();if(RESTO.listo)iniMercado();else{$("#kpis").innerHTML=`<p class="nota">Cargando los petitorios desde 2013…</p>`;RESTO.p.then(()=>{if(!MER.listo)iniMercado();if(location.hash==="#infografias")setTimeout(()=>bajar($("#v-infografias")),80)})}},
     explorador:()=>{iniBuscar();pintarTabla()},
     mapa:()=>{iniBuscar();setTimeout(()=>{if(MB_PEND||!MB)pintarBuscar();else MB.invalidateSize()},0)}})[v]()}
  const el=ancla&&document.getElementById(ancla);if(el)setTimeout(()=>bajar(el),60);else scrollTo({top:0});
@@ -1235,7 +1275,7 @@ function iniUltimo(){
   if(BUS.listo)pintarBuscar();
   if(r){CAPAS.forEach(k=>MB_VER[k]=!!SOLO.r[k]);const s=$("#pmSolo");if(s){s.value="r";s.dispatchEvent(new Event("change"))}}
   marcar("mapa");ir("mapa")});
- $("#ultR").addEventListener("click",e=>{if(e.target.closest("[data-irr]")){e.preventDefault();marcar("estadisticas");ir("estadisticas");tabEst("r")}});
+ $("#ultR").addEventListener("click",e=>{if(e.target.closest("[data-irr]")){e.preventDefault();marcar("estadisticas");ir("estadisticas","estReinfo")}});
  pintarTipo("p")}
 function pintarTipo(k){ULTI.tipo=k;$$("#ultTipos button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tipo===k)));
  const r=k==="r";$("#ultDias").hidden=r;$(".ult-carril").hidden=r;$("#ultR").hidden=!r;
@@ -1392,7 +1432,7 @@ const ESTILO_CRUCE={color:"#8f6800",weight:1,fillColor:"#8f6800",fillOpacity:.4}
 function areaLL(p){if(!p.g)return null;if(p._ll)return p._ll;let x=0,y=0;const o=[];for(let i=0;i<p.g.length;i+=2){x+=p.g[i];y+=p.g[i+1];o.push([y/1e5,x/1e5])}return p._ll=o}
 function centroLL(p){const a=areaLL(p);if(a)return p._c||(p._c=[a.reduce((s,q)=>s+q[0],0)/a.length,a.reduce((s,q)=>s+q[1],0)/a.length]);return [p.la/100,p.lo/100]}
 function popupP(p){return `<b>${esc(p.n)}</b><br>Código ${esc(p.c)} · ${esc(area(p))}<br>${esc(lugarCorto(p))}<br>Publicado el ${fCorta(p.f)}<br><a href="#" data-ficha="p:${p.i}">Ver la ficha</a>`}
-let MB_CUENTA_R=0,MB=null,MB_VISTA=null,MB_DEP=null,MB_Q="",FM=null,MB_LLENO=false,MB_CUENTA={},MB_FONDO="Mapa",MB_DATOS=null;
+let MB_CUENTA_R=0,MB=null,MB_VISTA=null,MB_DEP=null,MB_Q="",FM=null,MB_LLENO=false,MB_CUENTA={},MB_FONDO="Mapa",MB_DATOS=null,MB_ZONA=null;
 /* Qué capas se ven en el mapa de Buscar: p petitorios, c concesiones de las listas, t concesiones del catastro, r REINFO.
    No hay capa de superposiciones: las áreas son semitransparentes y donde se juntan dos o más el color se ve más fuerte. */
 const MB_VER={p:true,c:true,t:true,r:true},CAPAS=["p","c","t","r"];
@@ -1612,7 +1652,8 @@ function pintarMapaReal(ps){
  $("#mapaVista").innerHTML=`<div class="tarj"><div id="mapaCaja" class="mapa-caja">${barraMapa()}<div id="mapaReal" class="mapa-real" role="region" aria-label="Mapa con los petitorios y las concesiones otorgadas"></div>${barraTiempo(ps,depT)}</div>
   <p class="nota" id="mbNota" style="color:#333;margin-top:10px"></p>
   <p class="nota">Las concesiones con título vienen de dos fuentes: con borde verde grueso, las de una lista de títulos de la página; con borde delgado, las que solo están en el catastro del INGEMMET. Pulse un área o un punto para ver sus datos.</p></div><aside class="tarj panel-stats" id="mbStats" aria-live="polite"></aside>`;$("#mapaVista").classList.add("una");
- MB=L.map("mapaReal",{preferCanvas:true,minZoom:4,maxBounds:[[-30,-98],[12,-50]],maxBoundsViscosity:.9});const capaR=L.layerGroup().addTo(MB),capaT=L.layerGroup().addTo(MB),capaX=L.layerGroup();
+ MB=L.map("mapaReal",{preferCanvas:true,minZoom:4,zoomSnap:.25,maxBounds:[[-24,-88],[5.5,-62]],maxBoundsViscosity:.9});
+ const PERU_LL=L.latLngBounds([[-18.4,-81.4],[0,-68.6]]),topeZoom=()=>{if(!MB)return;const q=MB.getSize();if(q.x<100||q.y<100)return;const z=MB.getBoundsZoom(PERU_LL,false,[4,4]);if(isFinite(z))MB.setMinZoom(Math.max(4,Math.min(7,z)))};topeZoom();MB.on("resize",topeZoom);const capaR=L.layerGroup().addTo(MB),capaT=L.layerGroup().addTo(MB),capaX=L.layerGroup();
  const fondos=capasBase(MB,null,null);activarBarra(fondos,()=>dibujar());activarTiempo(ps,depT,()=>dibujar());if(MB_LLENO)pantallaMapa(true);
  const dep=BUS.dep!==""?+BUS.dep:null,lim=dep!=null?limitesDep(dep):null;MB_DATOS={con,dep};
  MB.createPane("reinfo").style.zIndex=450;const renR=L.canvas({padding:.3,pane:"reinfo"});
@@ -1662,12 +1703,14 @@ function pintarMapaReal(ps){
  const qNueva=!!BUS.q&&BUS.q!==MB_Q;MB_Q=BUS.q;
  const destino=qNueva&&con.length&&con.length<=60?L.latLngBounds(con.flatMap(x=>areaLL(x)||[centroLL(x)])):null;
  if(destino){
-  if(MB_VISTA&&!cambioDep)MB.setView(MB_VISTA[0],MB_VISTA[1]);else if(lim)MB.fitBounds(L.latLngBounds(lim.flat()),{padding:[20,20]});else MB.setView([-9.3,-75],5);
+  if(MB_VISTA&&!cambioDep)MB.setView(MB_VISTA[0],MB_VISTA[1]);else if(lim)MB.fitBounds(L.latLngBounds(lim.flat()),{padding:[20,20]});else MB.fitBounds(PERU_LL,{padding:[2,2]});
   const quieto=matchMedia("(prefers-reduced-motion: reduce)").matches,m=MB;
   setTimeout(()=>{if(MB!==m)return;if(quieto)m.fitBounds(destino,{padding:[40,40],maxZoom:15});else m.flyToBounds(destino,{padding:[40,40],maxZoom:15,duration:3})},400)}
  else if(MB_VISTA&&!cambioDep)MB.setView(MB_VISTA[0],MB_VISTA[1]);
  else if(lim)MB.fitBounds(L.latLngBounds(lim.flat()),{padding:[20,20]});
- else if(con.length)MB.fitBounds(L.latLngBounds(con.map(centroLL)),{padding:[20,20],maxZoom:13});else MB.setView([-9.3,-75],5);
+ else if(con.length&&(BUS.q||con.length<400))MB.fitBounds(L.latLngBounds(con.map(centroLL)),{padding:[20,20],maxZoom:13});else MB.fitBounds(PERU_LL,{padding:[2,2]});
+ if(MB_ZONA){if(MB_ZONA.dep!==BUS.dep||BUS.q)MB_ZONA=null;else{const z=MB_ZONA,b=L.latLngBounds(z.b);if(!z.visto){z.visto=true;MB.fitBounds(b,{padding:[50,50]})}
+  L.rectangle(b,{pane:"mascara",renderer:L.svg({pane:"mascara",padding:.5}),color:"#c00000",weight:3,dashArray:"9 6",fill:false,interactive:false}).addTo(MB)}}
  const CEN_R={};Object.keys(DT.LD||{}).forEach(k=>{const r=limitesDep(+k);if(!r)return;const big=r.reduce((a,b)=>b.length>a.length?b:a);CEN_R[k]=[big.reduce((s,q)=>s+q[0],0)/big.length,big.reduce((s,q)=>s+q[1],0)/big.length]});
  function burbujasR(z){const x=fotoR(anioVer());if(!x||!x.dep)return 0;const fu=fuenteR(x),k=Math.max(.7,Math.min(2.4,.8+(z-5)*.4));
   const ent=Object.entries(x.dep).filter(([i])=>dep==null||+i===dep).sort((a,b)=>b[1][0]-a[1][0]),puestas=[],tope=z<=5?7:z<=6?12:25;
@@ -1715,24 +1758,30 @@ function pintarMapaReal(ps){
   if(!CAPAS.some(k=>V[k]))tx.push("Marque al menos una capa en la barra de encima del mapa.");
   $("#mbNota").textContent=tx.filter(Boolean).join(" ")}
  MB.on("moveend",dibujar);dibujar();setTimeout(()=>MB&&MB.invalidateSize(),200);
- if(matchMedia("(hover:hover)").matches){const pH=MB.createPane("hoverDep");pH.style.zIndex=396;pH.style.pointerEvents="none";const svH=L.svg({pane:"hoverDep",padding:.5});
+ if(matchMedia("(hover:hover)").matches){const pH=MB.createPane("hoverDep");pH.style.zIndex=456;pH.style.pointerEvents="none";const svH=L.svg({pane:"hoverDep",padding:.5});
   const cajas=Object.keys(DT.LD||{}).map(k=>{const r=limitesDep(+k);if(!r)return null;let s=90,n=-90,w=180,e=-180;r.forEach(an=>an.forEach(([y,x])=>{if(y<s)s=y;if(y>n)n=y;if(x<w)w=x;if(x>e)e=x}));return{i:+k,r,s,n,w,e}}).filter(Boolean);
   const dentro=(r,la,lo)=>r.some(an=>{let d=false;for(let i=0,j=an.length-1;i<an.length;j=i++){const[yi,xi]=an[i],[yj,xj]=an[j];if((yi>la)!==(yj>la)&&lo<(xj-xi)*(la-yi)/(yj-yi)+xi)d=!d}return d});
   const tip=L.DomUtil.create("div","dep-hover",MB.getContainer());tip.setAttribute("aria-hidden","true");
   let hov=null,capaH=null,raf=0,ev=null,cuenta=null;
-  const quitar=()=>{if(capaH){MB.removeLayer(capaH);capaH=null}hov=null;tip.classList.remove("ver")};
+  /* Los puntos del departamento se copian encima de la placa levantada, para que suban con ella */
+  let copia=null;const levantar=c=>{const lp=c.r.map(an=>an.map(q=>MB.latLngToLayerPoint(q))),xs=lp.flat(),b=L.bounds(xs),t=b.getSize(),k=devicePixelRatio||1;if(t.x>3000||t.y>3000)return;
+   const cv=document.createElement("canvas");cv.width=t.x*k;cv.height=t.y*k;cv.className="dep-puntos";cv.style.cssText=`position:absolute;left:${b.min.x}px;top:${b.min.y}px;width:${t.x}px;height:${t.y}px`;
+   const g=cv.getContext("2d");g.scale(k,k);g.translate(-b.min.x,-b.min.y);g.beginPath();lp.forEach(an=>{an.forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.closePath()});g.clip("evenodd");
+   [ren,renR].forEach(r=>{const o=r._container;if(!o||!o.isConnected||!o.width)return;const d=L.DomUtil.getPosition(o)||{x:0,y:0};g.drawImage(o,d.x,d.y,parseFloat(o.style.width),parseFloat(o.style.height))});pH.appendChild(cv);copia=cv};
+  const quitar=()=>{if(copia){copia.remove();copia=null}if(capaH){MB.removeLayer(capaH);capaH=null}hov=null;tip.classList.remove("ver")};
   MB.on("movestart zoomstart",()=>{cuenta=null;quitar()});
   MB.on("mousemove",e=>{ev=e;if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(!MB||!ev)return;const la=ev.latlng.lat,lo=ev.latlng.lng;
    const c=cajas.find(o=>la>=o.s&&la<=o.n&&lo>=o.w&&lo<=o.e&&dentro(o.r,la,lo));if(!c){quitar();return}
-   if(!hov||hov.i!==c.i){if(capaH)MB.removeLayer(capaH);hov=c;
-    capaH=L.layerGroup([L.polygon(c.r,{renderer:svH,interactive:false,stroke:false,fillColor:"#c8102e",fillOpacity:.14}),
-     L.polygon(c.r,{renderer:svH,interactive:false,fill:false,color:"#fff",weight:6,opacity:.9}),
-     L.polygon(c.r,{renderer:svH,interactive:false,fill:false,color:"#8b1030",weight:2.8})]).addTo(MB);
-    if(!cuenta)cuenta=cuentaDep(MB_VER);const v=cuenta.get(c.i)||0;
+   if(!hov||hov.i!==c.i){quitar();hov=c;
+    capaH=L.layerGroup(String(c.i)===BUS.dep?[]:[L.polygon(c.r,{renderer:svH,className:"dep-sombra",interactive:false,stroke:false,fillColor:"#1b0509",fillOpacity:.5}),
+     L.polygon(c.r,{renderer:svH,className:"dep-alza",interactive:false,color:"#fff",weight:2.2,fillColor:"#fbe3e6",fillOpacity:1})]).addTo(MB);
+    if(String(c.i)!==BUS.dep)levantar(c);if(!cuenta)cuenta=cuentaDep(MB_VER);const v=cuenta.get(c.i)||0;
     const elegido=String(c.i)===BUS.dep;MB.getContainer().classList.toggle("dep-clic",!elegido);
     tip.innerHTML=`<b>${esc(depNom(c.i))}</b><span>${CAPAS.some(k=>MB_VER[k])?plural(v,"derecho","derechos")+" con las capas marcadas":"Marque una capa para ver sus derechos"}${textoTiempo()?" · "+esc(textoTiempo()):""}</span>${elegido?"":`<em>Haga clic para ver solo ${esc(depNom(c.i))}</em>`}`}
-   const W=MB.getSize().x,pw=tip.offsetWidth/2+6,px=Math.max(pw,Math.min(W-pw,ev.containerPoint.x));
-   tip.classList.toggle("abajo",ev.containerPoint.y<tip.offsetHeight+24);tip.style.left=px+"px";tip.style.top=ev.containerPoint.y+"px";tip.classList.add("ver")})});
+   /* El recuadro va encima o debajo del departamento, para no taparlo; si no cabe, junto al cursor */
+   const S=MB.getSize(),pw=tip.offsetWidth/2+6,yn=MB.latLngToContainerPoint([c.n,lo]).y-10,ys=MB.latLngToContainerPoint([c.s,lo]).y,al=tip.offsetHeight,fuera=String(c.i)!==BUS.dep;
+   const ar=fuera&&yn-al-16>4,ab=fuera&&!ar&&ys+al+20<S.y-4,y=ar?yn:ab?ys:ev.containerPoint.y;
+   tip.classList.toggle("abajo",ab||!ar&&y<al+24);tip.style.left=Math.max(pw,Math.min(S.x-pw,ar||ab?MB.latLngToContainerPoint([la,(c.w+c.e)/2]).x:ev.containerPoint.x))+"px";tip.style.top=y+"px";tip.classList.add("ver")})});
   MB.on("mouseout",()=>{quitar();MB.getContainer().classList.remove("dep-clic")});
   /* Clic en el departamento resaltado: se elige, como en el filtro. Si el clic abrió la ficha de un punto o un área, se respeta ese clic. */
   MB.on("click",()=>{if(!hov||String(hov.i)===BUS.dep)return;if(MB._popup&&MB.hasLayer(MB._popup))return;
@@ -2204,9 +2253,40 @@ function pintarCaso(){const v=P[EJ.vecino.nuevo],d1=masDias(v.fp,1),lun=masDias(
 function faq(L){return L.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join("")}
 /* ====================================================================== MERCADO */
 const MER={listo:false,per:"12m",dep:"",tab:"m"};
-function tabEst(t){MER.tab=t;$$("#estTabs [data-est]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.est===t)));$$("#inicio-estadisticas [data-panel]").forEach(p=>p.hidden=p.dataset.panel!==t)}
+/* ====================================================================== zonas para explorar
+   El territorio se divide en cuadros de 0,1 grados (unos 11 km de lado). Quedan los que tienen petitorios de los últimos doce
+   meses en el cuadro o en los ocho de alrededor y, a la vez, la mayor parte sin petitorios ni concesiones en los datos del demo.
+   Se descartan los que tocan un área natural protegida. No dice que un área esté libre: eso se confirma en el INGEMMET. */
+let ZONAS=null;const ZD=.1;
+const enAnillo=(a,la,lo)=>{let d=false;for(let i=0,j=a.length-1;i<a.length;j=i++){const y=a[i][0],x=a[i][1],v=a[j][0],u=a[j][1];if((y>la)!==(v>la)&&lo<(u-x)*(la-y)/(v-y)+x)d=!d}return d};
+function calcularZonas(){if(ZONAS)return ZONAS;const kc=(i,j)=>i*10000+j,ci=la=>Math.floor((la+30)/ZD),cj=lo=>Math.floor((lo+90)/ZD);
+ const reja=L=>{const m=new Map();L.forEach(o=>{let s=90,n=-90,w=180,e=-180;o.a.forEach(([y,x])=>{if(y<s)s=y;if(y>n)n=y;if(x<w)w=x;if(x>e)e=x});for(let i=ci(s);i<=ci(n);i++)for(let j=cj(w);j<=cj(e);j++){const k=kc(i,j);if(m.has(k))m.get(k).push(o);else m.set(k,[o])}});return m};
+ const der=reja([...P,...C,...KT].filter(x=>x.g).map(x=>({a:areaLL(x),k:x.k==="p"?"p":"c"}))),T=terrLL(),capaT=k=>reja((T[k]||[]).flatMap(o=>o.a.filter(r=>r.length>2).map(a=>({a})))),anp=capaT("anp"),com=reja(["campesina","nativa"].flatMap(k=>(T[k]||[]).flatMap(o=>o.a.filter(r=>r.length>2).map(a=>({a})))));
+ const rec=new Map(),d12=masDias(ULT,-364);P.forEach(p=>{if(p.f<d12||!p.g)return;const[la,lo]=centroLL(p),k=kc(ci(la),cj(lo));if(rec.has(k))rec.get(k).push(p);else rec.set(k,[p])});
+ const cand=new Set();rec.forEach((_,k)=>{const i=Math.floor(k/10000),j=k%10000;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)cand.add(kc(i+a,j+b))});
+ const lims=Object.keys(DT.LD||{}).map(k=>[+k,limitesDep(+k)]).filter(q=>q[1]),out=[],N=10;
+ cand.forEach(k=>{const i=Math.floor(k/10000),j=k%10000,V=[];for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)V.push(...(rec.get(kc(i+a,j+b))||[]));if(V.length<5)return;
+  const s=i*ZD-30,w=j*ZD-90,la0=s+ZD/2,lo0=w+ZD/2,D=lims.find(q=>q[1].some(a=>enAnillo(a,la0,lo0)));if(!D)return;
+  const od=der.get(k)||[],oa=anp.get(k)||[],oc=com.get(k)||[];let libre=0,cm=0;
+  for(let a=0;a<N;a++)for(let b=0;b<N;b++){const la=s+(a+.5)*ZD/N,lo=w+(b+.5)*ZD/N;if(oa.some(o=>enAnillo(o.a,la,lo)))return;if(!D[1].some(r=>enAnillo(r,la,lo)))continue;
+   if(!od.some(o=>enAnillo(o.a,la,lo))){libre++;if(oc.some(o=>enAnillo(o.a,la,lo)))cm++}}
+  const f=libre/(N*N);if(f<.6)return;const dist=p=>{const[y,x]=centroLL(p);return (y-la0)**2+(x-lo0)**2},cer=V.filter(p=>p.di&&p.pr&&p.dk.includes(D[0])).sort((a,b)=>dist(a)-dist(b))[0];if(!cer)return;
+  out.push({i,j,s,w,dep:D[0],f,n:V.length,cm:cm>0,ha:Math.round(100*f*(ZD*111.2)*(ZD*111.2*Math.cos(la0*Math.PI/180))),di:cer.di.split("/")[0].trim(),pr:cer.pr.split("/")[0].trim()})});
+ out.sort((a,b)=>b.n*b.f-a.n*a.f);const L=[];out.forEach(z=>{if(!L.some(q=>Math.abs(q.i-z.i)<4&&Math.abs(q.j-z.j)<4))L.push(z)});L.forEach(z=>z.der=der);return ZONAS=L}
+function miniZona(z){const W=320,H=190,gx=ZD*2.6,gy=gx*H/W/1.0,la1=z.s+ZD/2+gy/2,lo1=z.w+ZD/2-gx/2,X=lo=>((lo-lo1)/gx*W).toFixed(1),Y=la=>((la1-la)/gy*H).toFixed(1),v=new Set();
+ for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++)(z.der.get((z.i+a)*10000+z.j+b)||[]).forEach(o=>v.add(o));
+ const pol=k=>`<path d="${[...v].filter(o=>o.k===k).map(o=>"M"+o.a.map(([y,x])=>X(x)+" "+Y(y)).join("L")+"Z").join("")}" fill="${k==="c"?"#7fd3a3":COLOR[k]}" fill-opacity="${k==="c"?1:.75}" stroke="${BORDE[k]}" stroke-width=".8"/>`;
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Derechos mineros alrededor de la zona">${pol("p")}${pol("c")}<rect x="${X(z.w)}" y="${Y(z.s+ZD)}" width="${(ZD/gx*W).toFixed(1)}" height="${(ZD/gy*H).toFixed(1)}" fill="none" stroke="#c00000" stroke-width="3" stroke-dasharray="8 5"/></svg>`}
+function pintarZonas(dep){const e=$("#estadisticas-zonas");if(!e)return;const cab=`<h3>Zonas para explorar si busca un área${dep!=null?" en "+esc(depNom(dep)):""}</h3>`;
+ if(GEO.error){e.innerHTML=cab+`<p>No se pudieron cargar las áreas. Vuelva a cargar la página.</p>`;return}
+ if(!GEO.listo){e.innerHTML=cab+`<p>Cargando las áreas de los petitorios y las concesiones…</p>`;GEO.p.then(()=>pintarZonas(MER.dep!==""?+MER.dep:null));return}
+ const F=calcularZonas().filter(z=>dep==null||z.dep===dep).slice(0,6);
+ e.innerHTML=cab+(F.length?`<p>Lugares donde otros mineros están pidiendo áreas ahora y donde todavía queda espacio sin petitorios ni concesiones en los datos de este demo. Se descartan las áreas naturales protegidas. No cambia con el periodo: usa los últimos doce meses.</p><div class="zonas-grid">${F.map((z,i)=>`<article class="zona">${miniZona(z)}<div class="z-c"><b>Cerca de ${esc(z.di)}</b><small>${esc(z.pr)} · ${esc(depNom(z.dep))}</small><ul><li><strong>${Math.round(z.f*100)}${NB}%</strong> sin derechos: unas ${miles(Math.round(z.ha/100)*100)}${NB}ha</li><li><strong>${miles(z.n)}</strong> petitorios en la zona y alrededor en doce meses</li>${z.cm?"<li>Hay comunidades campesinas o nativas en la zona</li>":""}</ul><button class="btn chico" type="button" data-zona="${i}">Ver en el mapa</button></div></article>`).join("")}</div>
+  <p class="z-ley"><span><i style="background:#ffc400"></i>Petitorio</span><span><i style="background:#00b050"></i>Concesión con título</span><span><i style="border:1.5px dashed #fff;border-radius:0;width:18px;box-sizing:border-box"></i>Zona propuesta, de unos 11 km de lado</span></p>
+  <p class="z-aviso"><b>No quiere decir que el área esté libre ni que tenga mineral.</b> El demo no tiene todos los petitorios en trámite. Antes de pedir un área, confírmela en el <a href="https://geocatmin.ingemmet.gob.pe/geocatmin/" target="_blank" rel="noopener">GEOCATMIN del INGEMMET</a>.</p>`
+  :`<p>Aquí no hay zonas que cumplan las dos condiciones: petitorios nuevos alrededor en los últimos doce meses y la mayor parte del terreno sin derechos en los datos de este demo. Pruebe con otro departamento.</p>`);
+ e.onclick=ev=>{const b=ev.target.closest("[data-zona]");if(!b)return;const z=F[+b.dataset.zona];Object.assign(BUS,BUS_INI,{dep:String(z.dep)});if($("#q"))$("#q").value="";MB_ZONA={dep:BUS.dep,b:[[z.s,z.w],[z.s+ZD,z.w+ZD]]};MB_PEND=true;marcar("mapa");ir("mapa")}}
 function iniMercado(){if(MER.listo)return;MER.listo=true;periodos($("#mPer"),false);$("#mPer").value="12m";
- $("#estTabs").addEventListener("click",e=>{const b=e.target.closest("[data-est]");if(b)tabEst(b.dataset.est)});
  $("#mPer").addEventListener("change",e=>{MER.per=e.target.value;pintarMercado()});$("#mDep").addEventListener("change",e=>{MER.dep=e.target.value;pintarMercado()});
  $("#graficos").addEventListener("click",e=>{const d=e.target.closest("[data-dep]");if(d){MER.dep=MER.dep===d.dataset.dep?"":d.dataset.dep;pintarMercado();return}
   const m=e.target.closest("svg.mapa .dep");if(m&&m.dataset.i>=0){MER.dep=MER.dep===m.dataset.i?"":m.dataset.i;pintarMercado();return}
@@ -2221,11 +2301,11 @@ function pintarMercado(){
  $("#mDep").innerHTML=`<option value="">Todo el Perú</option>`+DT.deps.map((n,i)=>[n,i]).sort((x,y)=>x[0].localeCompare(y[0],"es")).map(([n,i])=>`<option value="${i}"${String(i)===MER.dep?" selected":""}>${esc(n)}</option>`).join("");
  const per=$("#mPer").selectedOptions[0].text,zona=dep==null?"el Perú":depNom(dep);MER.txt=`${zona}, ${per.toLowerCase().replace(/ \(.*\)/,"")}`;
  $("#mNota").textContent=`Del ${fLarga(a)} al ${fLarga(b>ULT?ULT:b)}.`;
- const ha=L.reduce((s,p)=>s+(p.hn||0),0),ha0=L0.reduce((s,p)=>s+(p.hn||0),0),em=L.filter(p=>p.em===1).length,em0=L0.filter(p=>p.em===1).length;
+ const em=L.filter(p=>p.em===1).length,em0=L0.filter(p=>p.em===1).length;
  const esAnio=/^\d{4}$/.test(MER.per),frente=!esAnio?"al periodo anterior":MER.per===ULT.slice(0,4)?`a los mismos meses de ${a0.slice(0,4)}`:`a ${a0.slice(0,4)}`;
  MER.comp=MER.per!=="todo"&&L0.length>0&&!mesesVacios(a0,b0)&&!mesesVacios(a,b>ULT?ULT:b);
  const vr=(x,y)=>MER.per==="todo"||!y?`<span>${MER.per==="todo"?"Todo el archivo":"Sin periodo anterior con datos"}</span>`:!MER.comp?`<span>No se compara con ${a0.slice(0,4)}: faltan meses</span>`:`<span class="${x>=y?"sube":"baja"}">${x>=y?"+":"−"}${Math.abs(pct(x-y,y))}${NB}%</span> frente ${frente}`;
- $("#kpis").innerHTML=[["Petitorios publicados","petitorio",miles(L.length),vr(L.length,L0.length)],["Hectáreas solicitadas","ha",miles(ha),vr(ha,ha0)],
+ $("#kpis").innerHTML=[["Petitorios publicados","petitorio",miles(L.length),vr(L.length,L0.length)],
   ["Solicitados por empresas","empresas",pct(em,L.length)+NB+"%",!MER.comp?"<span>Del total de petitorios</span>":`<span>${pct(em0,L0.length)}${NB}% ${!esAnio?"en el periodo anterior":MER.per===ULT.slice(0,4)?`en los mismos meses de ${a0.slice(0,4)}`:`en ${a0.slice(0,4)}`}</span>`],
   ["Empresas que pidieron áreas","empresas",miles(new Set(L.flatMap(p=>p.em===1?p.ek:[])).size),MER.comp?`<span>${miles(new Set(L0.flatMap(p=>p.em===1?p.ek:[])).size)} ${!esAnio?"en el periodo anterior":MER.per===ULT.slice(0,4)?`en los mismos meses de ${a0.slice(0,4)}`:`en ${a0.slice(0,4)}`}</span>`:"<span>Empresas distintas, sin contar personas naturales</span>"]].map(([l,g,v,s])=>`<div class="tarj kpi"><div class="lbl">${l} ${ayuda(g)}</div><b>${v}</b><div class="var">${s}</div></div>`).join("");
  const G=[];
@@ -2234,9 +2314,7 @@ function pintarMercado(){
  G.push(MER.comp?grafCrece(L,L0,dep,frente):grafHa(L,dep));
  $("#graficos").innerHTML=G.join("");
  pintarReinfo(dep);
- $("#estTabs").innerHTML=[["m","Cuánto se pide y dónde",`${plural(L.length,"petitorio","petitorios")} en ${esc(zona)}`,"#c00000"],
-  ...(RF.length&&DT.padron?[["r","Mineros en formalización",`REINFO: ${miles(DT.padron.vigentes)} inscripciones vigentes`,COLOR.r]]:[])].map(([k,t,s,c])=>`<button type="button" role="tab" data-est="${k}" style="--c:${c}" aria-selected="${k===MER.tab}"><b>${t}</b><small>${s}</small></button>`).join("");
- tabEst(MER.tab);
+ pintarZonas(dep);
 }
 /* Dónde crece: los departamentos (o provincias) que más cambiaron frente al periodo anterior */
 function grafCrece(L,L0,dep,frente){const clave=p=>dep==null?p.dk.map(depNom):(p.pr||"").split("/").map(q=>q.trim()).filter(Boolean);

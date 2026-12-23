@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Concesiones Mineras · El Peruano (demo)</title>
+<title>Concesiones Mineras · Diario Oficial El Peruano (demo)</title>
 <!-- Mapa real gratuito: Leaflet con OpenStreetMap (y vista satelital de Esri). Necesita internet; sin él, el demo usa su mapa propio. -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script async src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" onload="window.alCargarMapa&&alCargarMapa()"></script>
@@ -714,10 +714,22 @@ table.tbl-res{width:100%;border-collapse:collapse;font-size:14px}
 @media(max-width:860px){.zonas-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.nav{gap:0}.nav a{padding:7px 8px;font-size:13.5px}.mod-cab{grid-template-columns:1fr}.mod-cab .ver-como{grid-column:1;grid-row:auto;margin-top:12px;justify-self:stretch}.ver-como a{flex:1;justify-content:center}
  .zonas{padding:18px 14px}.zonas-grid{grid-template-columns:1fr}#kpis,#kpisR{grid-template-columns:1fr}}
+
+/* ===== Orden del 22-12-2026 ===== */
+.hero-busca{display:flex;gap:8px;margin-top:20px;max-width:620px;background:#fff;border-radius:14px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.hero-busca input{flex:1;min-width:0;border:0;outline:0;font-size:16px;padding:12px 14px;border-radius:10px;color:var(--tinta);background:transparent}
+.hero-busca input:focus-visible{box-shadow:inset 0 0 0 2px #c00000}
+.hero-busca .btn{padding:12px 22px}
+.cifra-ult{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:#8a1130;text-decoration:none}
+.cifra-ult:hover{text-decoration:underline}
+#inicio-valor .rank{margin-top:22px}
+#inicio-planes .franja{margin-top:22px}
+@media(max-width:560px){.hero-busca{margin-top:14px}.hero-busca input{font-size:15px;padding:12px 6px}.hero-busca .btn{padding:12px 14px}}
+@media(max-width:420px){.nav a{padding:7px 6px;font-size:13px}}
 </style>
 </head>
 <body>
-<div id="carga" role="status"><div><b>Cargando los avisos de El Peruano…</b><div class="barra"><i></i></div><p class="nota">Los datos se abren en su computadora. No se envía nada a internet.</p></div></div>
+<div id="carga" role="status"><div><b>Cargando los avisos del Diario Oficial El Peruano…</b><div class="barra"><i></i></div><p class="nota">Los datos se abren en su computadora. No se envía nada a internet.</p></div></div>
 
 <div class="demobar"><div class="cont">
  <span><b>Demo para presentación.</b><span class="largo"> Avisos reales publicados hasta el 17 de diciembre de 2026.</span></span>
@@ -727,12 +739,12 @@ table.tbl-res{width:100%;border-collapse:collapse;font-size:14px}
 <header class="cab"><div class="cont">
  <a class="marca" href="#inicio" aria-label="Inicio">
   <i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 20l5-9 3 5 2-3 4 7"/><path d="M14 6l2-2 2 2"/></svg></i>
-  <div><b>Concesiones Mineras</b><small><em>El Peruano</em> · Boletín Oficial</small></div>
+  <div><b>Concesiones Mineras</b><small><em>Diario Oficial El Peruano</em></small></div>
  </a>
  <nav class="nav" aria-label="Secciones">
   <a href="#inicio" data-v="inicio">Inicio</a>
-  <a href="#mapa" data-v="mapa">Explorar</a>
-  <a href="#estadisticas" data-v="estadisticas">Estadísticas</a>
+  <a href="#mapa" data-v="mapa">Mapa minero</a>
+  <a href="#estadisticas" data-v="estadisticas">Análisis</a>
   <a href="#alertas" data-v="alertas">Alertas y planes</a>
  </nav>
  <a class="btn" href="#alertas-prueba" data-ir="alertas-prueba">Crear alerta gratis</a>
@@ -747,6 +759,7 @@ table.tbl-res{width:100%;border-collapse:collapse;font-size:14px}
    <div class="kicker">Diario Oficial El Peruano · Boletín Oficial</div>
    <h1>Todos los derechos mineros del Perú, <span>en un solo mapa</span></h1>
    <p class="lead">Busque entre los avisos de la página de Concesiones Mineras, de enero de 2013 al 17 de diciembre de 2026, véalos en el mapa con las concesiones del catastro y los mineros del REINFO, y reciba un aviso cuando pidan un área en su zona.</p>
+   <form class="hero-busca" id="fHero" role="search"><input id="qHero" type="search" placeholder="Nombre, empresa, lugar o código" aria-label="Buscar derechos mineros"><button class="btn" type="submit">Buscar</button></form>
   </div>
   <figure class="hero-mapa" style="margin:0"><div id="mapaHero"></div><figcaption>Petitorios mineros publicados en los últimos doce meses. Pulse un departamento para verlo en el mapa.</figcaption></figure>
  </div></div>
@@ -781,12 +794,14 @@ table.tbl-res{width:100%;border-collapse:collapse;font-size:14px}
     </div>
     <div class="g-num"><b id="gN">0</b><span id="gNs"></span><svg id="gSpark" viewBox="0 0 240 70" preserveAspectRatio="none" role="img" aria-label="Petitorios por mes en el último año"></svg><small id="gSs"></small></div>
    </div>
+   <div class="tarj rank" id="rankEmp"></div>
+  </div>
+  <div class="bloque" id="inicio-planes">
    <h2>Lo que suma un plan</h2>
    <p class="sub">Buscar y leer es gratis. Esto es lo que se agrega al pagar; pulse «Pruébelo» para verlo funcionando con avisos reales.</p>
-   <div class="tarj rank" id="rankEmp"></div>
    <div class="valor-grid" id="valorPlan"></div>
+   <div class="franja" id="franjaPlanes"></div>
   </div>
-  <div class="bloque"><div class="franja" id="franjaPlanes"></div></div>
  </div>
 </section>
 
@@ -843,10 +858,10 @@ table.tbl-res{width:100%;border-collapse:collapse;font-size:14px}
 </section>
 
 <!-- ================================================================ ESTADÍSTICAS -->
-<section class="vista" id="v-estadisticas" aria-label="Estadísticas">
+<section class="vista" id="v-estadisticas" aria-label="Análisis">
  <div class="cont">
   <div class="bloque" id="inicio-estadisticas">
-   <h2>Estadísticas principales</h2>
+   <h2>Análisis</h2>
    <p class="sub">Cuánto se pide y dónde crece, qué zonas mirar si busca un área, cuántos mineros se están formalizando e infografías para compartir. Elija el periodo y el departamento; cada gráfico se descarga como imagen, con su fuente.</p>
    <div class="est-filtros">
     <select id="mPer" aria-label="Periodo"></select><select id="mDep" aria-label="Departamento"></select>
@@ -1020,11 +1035,11 @@ const GLOS={
  ha:"<b>Hectárea.</b> 10 000 metros cuadrados. Un petitorio suele pedir entre 100 y 1 000 hectáreas.",
  presentacion:"<b>Presentación.</b> El día en que el titular presentó el petitorio ante el INGEMMET o el gobierno regional. Lo dice el aviso.",
  fechaaviso:"<b>Aviso firmado.</b> El día en que la entidad firmó el aviso. Desde que se lo notifican, el titular tiene 30 días hábiles para publicarlo (D. S. 020-2020-EM, artículo 31).",
- publicacion:"<b>Publicación.</b> El día en que el aviso salió en el Boletín Oficial de El Peruano.",
+ publicacion:"<b>Publicación.</b> El día en que el aviso salió en el Boletín Oficial del Diario Oficial El Peruano.",
  catastro:"<b>Catastro minero.</b> El registro público del INGEMMET con todos los derechos mineros y su mapa. Muestra un petitorio poco después de presentado, meses antes de que se publique su aviso.",
  hex:"<b>Mapa de hexágonos.</b> Cada hexágono cubre unos 40 km de ancho y reúne los petitorios cuyo punto central cae en él. Los avisos sin coordenadas legibles no aparecen.",
  distancia:"<b>Distancia.</b> Se mide entre los puntos centrales de cada área, en línea recta. Es aproximada.",
- tiempo:"<b>Tiempo hasta publicar.</b> Días entre la presentación del petitorio y la salida de su aviso en El Peruano. Solo cuenta los avisos que traen las dos fechas.",
+ tiempo:"<b>Tiempo hasta publicar.</b> Días entre la presentación del petitorio y la salida de su aviso en el Diario Oficial El Peruano. Solo cuenta los avisos que traen las dos fechas.",
  empresas:"<b>Solicitados por empresas.</b> Parte de los petitorios cuyo titular es una empresa. El resto son personas naturales o avisos en que no se pudo leer el titular.",
  igv:"<b>IGV.</b> Impuesto General a las Ventas, 18 %.",
  filtros:"Los filtros se suman: cada uno reduce la lista. El número de cada opción dice cuántos resultados quedarían.",
@@ -1146,8 +1161,8 @@ const ALIAS={planes:"alertas-planes",mercado:"estadisticas",buscar:"mapa",inform
 function marcar(t){try{history.pushState(null,"","#"+t)}catch(e){}}
 /* Baja hasta un elemento moviendo solo el demo: scrollIntoView movería también la página donde está incrustado y escondería el menú */
 const bajar=(el,centro)=>{const q=el.getBoundingClientRect(),m=$(".cab").offsetHeight+16;scrollTo({top:Math.max(0,scrollY+q.top-(centro?Math.max(m,(innerHeight-q.height)/2):m)),behavior:"smooth"})};
-const MOD={explorador:["Explorar","Busque cualquier derecho minero","Petitorios y concesiones por nombre, empresa, código o lugar. Combine los filtros, ordene la tabla y abra la ficha de cada uno con su documento oficial."],
- mapa:["Explorar","Los derechos mineros sobre el territorio","Petitorios, concesiones y mineros del REINFO con las capas de áreas protegidas, comunidades y más. Pase a «Lista» para ver lo mismo en una tabla."]};
+const MOD={explorador:["Mapa minero","Busque cualquier derecho minero","Petitorios y concesiones por nombre, empresa, código o lugar. Combine los filtros, ordene la tabla y abra la ficha de cada uno con su documento oficial."],
+ mapa:["Mapa minero","Los derechos mineros sobre el territorio","Petitorios, concesiones y mineros del REINFO con las capas de áreas protegidas, comunidades y más. Pase a «Lista» para ver lo mismo en una tabla."]};
 function ir(v,ancla){
  const aInf=v==="infografias"||v==="informes";if(aInf)ancla="v-infografias";
  if(v in ALIAS){ancla=ancla||ALIAS[v];v=ALIAS[v].split("-")[0]}
@@ -1176,7 +1191,7 @@ function insignia(f){const pl=PL.planes.find(x=>x.clave===planDe(f));if(!pl||!pl
  return `<button type="button" class="ins-plan" data-plan="${pl.clave}" title="Ver qué incluye el Plan ${esc(pl.nombre)}">${ICO.check}Plan ${esc(pl.nombre)}</button>`}
 /* «Lo que suma un plan» en Inicio: cada función de pago con su plan y un botón que la abre funcionando */
 function pintarValor(){const el=$("#valorPlan");if(!el)return;
- const F=[["mismo_dia","Aviso el mismo día","Un correo el mismo día en que El Peruano publica un petitorio en su zona, en vez de enterarse por casualidad.","alerta"],
+ const F=[["mismo_dia","Aviso el mismo día","Un correo el mismo día en que el Diario Oficial El Peruano publica un petitorio en su zona, en vez de enterarse por casualidad.","alerta"],
   ["vecinos","Quién pide cerca de su derecho","Los petitorios a menos de 5 km de su área, con su ubicación y fecha, y un aviso si piden otro.","vecino"],
   ["constancia_incluida","Constancia de publicación incluida","La constancia de cada aviso, sin pagarla aparte.","constancia"],
   ["csv","Excel y seguimiento de empresas","Descargue cualquier búsqueda en Excel y siga lo que pide una empresa.","excel"]];
@@ -1194,10 +1209,10 @@ function cerrarTodo(){const abierto=modal.classList.contains("ver")||ficha.class
 velo.addEventListener("click",cerrarTodo);document.addEventListener("keydown",e=>{if(e.key==="Escape")cerrarTodo()});
 document.addEventListener("click",e=>{if(e.target.closest("[data-cerrar]"))cerrarTodo()});
 $("#abrirAcerca").addEventListener("click",()=>abrirModal(`<h2>Qué es real y qué es simulado</h2>
- <p>Este demo funciona sin internet, con los avisos que la página de Concesiones Mineras de El Peruano publicó entre enero de 2013 y el ${fLarga(ULT)}.</p>
+ <p>Este demo funciona sin internet, con los avisos que la página de Concesiones Mineras del Diario Oficial El Peruano publicó entre enero de 2013 y el ${fLarga(ULT)}.</p>
  <div class="dos"><div><h3 style="font-size:15px;margin:8px 0">Real</h3><ul>
   <li>Los ${miles(P.length)} petitorios, las ${miles(C.length)} concesiones otorgadas y los demás avisos, con sus fechas, lugares y áreas.</li>
-  <li>Los enlaces a los PDF oficiales de El Peruano.</li><li>Todas las cifras y gráficos de las estadísticas.</li>
+  <li>Los enlaces a los PDF oficiales del Diario Oficial El Peruano.</li><li>Todas las cifras y gráficos de las estadísticas.</li>
   <li>Los correos de ejemplo: se arman con avisos que de verdad se publicaron.</li></ul></div>
  <div><h3 style="font-size:15px;margin:8px 0">Simulado</h3><ul>
   <li>El registro, el envío de correos y los pagos: no se guarda ni se envía nada.</li>
@@ -1213,10 +1228,12 @@ function iniInicio(){
  $("#pruebasHero").innerHTML="Pruebe:"+pruebas.filter(x=>x[0]).map(([q])=>` <button type="button" data-q="${esc(q)}">${esc(q)}</button>`).join("");
  $("#pruebasHero").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(b)buscarDesde(b.dataset.q)});
  const nk=KT.length||DT.nKT||0,np=DT.nP||P.length;$("#cifrasInicio").innerHTML=[
-  [miles(np),"petitorios mineros","publicados en El Peruano desde 2013","petitorio",COLOR.p],
+  [miles(np),"petitorios mineros","publicados en el Diario Oficial El Peruano desde 2013","petitorio",COLOR.p],
   ...(RF.length?[[miles(RF.length),"derechos mineros con mineros del REINFO","con personas inscritas en el padrón del Ministerio de Energía y Minas","reinfo",COLOR.r]]:[[miles(P12.length),"petitorios mineros","en los últimos doce meses","ultimos12",COLOR.p]]),
-  [miles(C.length+nk),nk?"concesiones con título":"concesiones otorgadas",nk?`${miles(C.length)} en las listas de El Peruano y ${miles(nk)} que solo están en el catastro del INGEMMET (de todos los años)`:"en las listas publicadas",nk?"tituladas":"otorgada",COLOR.c]
- ].map(([b,s,d,g,c])=>`<div class="cifra" style="--c:${c}"><b>${b}</b><div><span>${s} ${ayuda(g)}</span><small>${d}</small></div></div>`).join("");
+  [miles(C.length+nk),nk?"concesiones con título":"concesiones otorgadas",nk?`${miles(C.length)} en las listas del Diario Oficial El Peruano y ${miles(nk)} que solo están en el catastro del INGEMMET (de todos los años)`:"en las listas publicadas",nk?"tituladas":"otorgada",COLOR.c]
+ ].map(([b,s,d,g,c],i)=>{const u=["p",RF.length?"r":"p","c"][i];return `<div class="cifra" style="--c:${c}"><b>${b}</b><div><span>${s} ${ayuda(g)}</span><small>${d}</small><a class="cifra-ult" href="#inicio-ultimo" data-ult="${u}">Ver lo último ↓</a></div></div>`}).join("");
+ $("#cifrasInicio").addEventListener("click",e=>{const a=e.target.closest("[data-ult]");if(!a)return;e.preventDefault();pintarTipo(a.dataset.ult);$("#inicio-ultimo").scrollIntoView({behavior:"smooth",block:"start"})});
+ $("#fHero").addEventListener("submit",e=>{e.preventDefault();buscarDesde($("#qHero").value.trim())});
  iniUltimo();enVivo();iniSubnav();iniGancho();iniCtaMovil();
  const t=PL.planes.find(x=>x.clave==="titular");
  $("#franjaPlanes").innerHTML=`<div><h3>Gratis para empezar. Y un plan para cuidar sus derechos.</h3><p>El Plan Titular avisa el mismo día si alguien pide un área cerca de sus derechos.</p></div><a class="btn" href="#planes" data-ir="planes">Ver los planes</a>`;
@@ -1224,7 +1241,7 @@ function iniInicio(){
 }
 /* En vivo: cuántos petitorios salieron el último día y, uno tras otro, cuáles (nombre del petitorio y lugar) */
 function enVivo(){const e=$("#envivo span");if(!e)return;const hoy=P.filter(p=>p.f===ULT);
- const T=[`Al ${fLarga(ULT)}: <b>${plural(hoy.length,"petitorio nuevo","petitorios nuevos")}</b> en El Peruano`,...hoy.slice(0,10).map(p=>`Nuevo: <b>${esc(p.n)}</b> · ${esc(lugarCorto(p))}`)];
+ const T=[`Al ${fLarga(ULT)}: <b>${plural(hoy.length,"petitorio nuevo","petitorios nuevos")}</b> en el Diario Oficial El Peruano`,...hoy.slice(0,10).map(p=>`Nuevo: <b>${esc(p.n)}</b> · ${esc(lugarCorto(p))}`)];
  let i=0;e.innerHTML=T[0];if(!ANIMAR||T.length<2)return;
  setInterval(()=>{if(document.hidden)return;e.classList.add("sale");setTimeout(()=>{i=(i+1)%T.length;e.innerHTML=T[i];e.classList.remove("sale")},350)},3800)}
 /* Subnavegación: marca la parte de Inicio que está a la vista */
@@ -1246,7 +1263,7 @@ function iniGancho(){const sel=$("#gDep");if(!sel)return;const d30=masDias(ULT,-
 function pintarGancho(cuenta){const dep=GAN.dep,d30=masDias(ULT,-29),L=P.filter(p=>p.f>=d30&&p.dk.includes(dep)),nom=depNom(dep);
  const ha=L.reduce((s,p)=>s+(p.hn||0),0),em=new Set(L.flatMap(p=>p.em===1?p.ek:[])).size;
  $("#gN").textContent=miles(L.length);$("#gNs").textContent=`${L.length===1?"petitorio publicado":"petitorios publicados"} en ${nom} en los últimos 30 días`;
- $("#gTxt").innerHTML=L.length?`Piden en total <b>${miles(Math.round(ha))} ha</b>${em?`; ${em===1?"<b>una empresa</b> presentó":`<b>${miles(em)} empresas</b> presentaron`} al menos uno`:""}. Sin una alerta, para enterarse tendría que revisar El Peruano cada día. Con la alerta gratuita le llega un resumen cada lunes; con un plan, el mismo día y con el área dibujada en el mapa.`
+ $("#gTxt").innerHTML=L.length?`Piden en total <b>${miles(Math.round(ha))} ha</b>${em?`; ${em===1?"<b>una empresa</b> presentó":`<b>${miles(em)} empresas</b> presentaron`} al menos uno`:""}. Sin una alerta, para enterarse tendría que revisar el Diario Oficial El Peruano cada día. Con la alerta gratuita le llega un resumen cada lunes; con un plan, el mismo día y con el área dibujada en el mapa.`
   :`En los últimos 30 días no se publicaron petitorios en ${esc(nom)}. Con una alerta se enterará apenas se publique el próximo.`;
  $("#gAlerta").textContent=`Avíseme gratis cuando pidan en ${nom}`;
  const meses=[];let[y,m]=ULT.slice(0,7).split("-").map(Number);for(let i=0;i<12;i++){meses.unshift(`${y}-${String(m).padStart(2,"0")}`);m--;if(!m){m=12;y--}}
@@ -1256,14 +1273,15 @@ function pintarGancho(cuenta){const dep=GAN.dep,d30=masDias(ULT,-29),L=P.filter(
  pintarRank(dep);if(cuenta)contar($("#gN"))}
 /* Llamado fijo en el celular: aparece al bajar de la cabecera, salvo en Alertas */
 function iniCtaMovil(){const b=$("#ctaMovil");if(!b||navigator.webdriver)return;const ver=()=>b.classList.toggle("ver",VISTA!=="alertas"&&scrollY>520);addEventListener("scroll",ver,{passive:true});addEventListener("hashchange",()=>setTimeout(ver,80));ver()}
-/* Lo último que se publicó, en tres partes: petitorios nuevos y concesiones otorgadas (las dos de El Peruano, por día de publicación)
+/* Lo último que se publicó, en tres partes: petitorios nuevos y concesiones otorgadas (las dos del Diario Oficial El Peruano, por día de publicación)
    y el padrón del REINFO del MINEM, que no dice qué día se inscribió cada minero: de él solo se muestra la última revisión */
 const ULTI={tipo:"p",dia:"",t:null},ULT_DE={p:()=>P,c:()=>C};
 const diasUlt=k=>[...new Set(ULT_DE[k]().map(x=>x.f))].sort().reverse().slice(0,5);
 const diaCorto=d=>{const[a,m,x]=ymd(d);return `${DIAS[new Date(a,m-1,x).getDay()].slice(0,3)} ${x} ${MESES[m-1].slice(0,3)}`};
 function iniUltimo(){
- const tabs=[["p","Petitorios nuevos","En El Peruano",diasUlt("p")[0]],["c","Concesiones otorgadas","Listas de títulos en El Peruano",diasUlt("c")[0]]];
+ const tabs=[["p","Petitorios nuevos","En el Diario Oficial El Peruano",diasUlt("p")[0]]];
  if(RF.length&&DT.padron)tabs.push(["r","Mineros en el REINFO","Padrón del MINEM",DT.padron.fecha]);
+ tabs.push(["c","Concesiones otorgadas","Listas de títulos en el Diario Oficial El Peruano",diasUlt("c")[0]]);
  $("#ultTipos").innerHTML=tabs.map(([k,n,s,f])=>`<button type="button" role="tab" data-tipo="${k}" aria-selected="false"><b>${n}</b><small>${s} · ${k==="r"?"revisado el":"último"} ${fCorta(f)}</small></button>`).join("");
  $("#ultTipos").addEventListener("click",e=>{const b=e.target.closest("[data-tipo]");if(b)pintarTipo(b.dataset.tipo)});
  $("#ultDias").addEventListener("click",e=>{const b=e.target.closest("[data-dia]");if(b)pintarUltimo(b.dataset.dia)});
@@ -1288,12 +1306,12 @@ function pintarUltimo(d){ULTI.dia=d;const k=ULTI.tipo,L=ULT_DE[k]().filter(x=>x.
  $$("#ultDias button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.dia===d));
  const deps=new Set();L.forEach(x=>x.dk.forEach(j=>deps.add(j)));const top=[...deps].map(j=>[j,L.filter(x=>x.dk.includes(j)).length]).sort((a,b)=>b[1]-a[1])[0];
  if(k==="p"){L.sort((x,y)=>(y.hn||0)-(x.hn||0));const ha=L.reduce((a,p)=>a+(p.hn||0),0),em=L.filter(p=>p.em===1).length;
-  $("#ultimoTxt").innerHTML=`El <b>${fDia(d)}</b> El Peruano publicó los avisos de <b>${plural(L.length,"petitorio minero","petitorios mineros")}</b>, pedidos nuevos de un área, en ${plural(deps.size,"departamento","departamentos")}: ${miles(ha)}${NB}ha en total, ${pct(em,L.length)}${NB}% pedidos por empresas.`+(top&&deps.size>1?` Donde más se pidió: ${esc(depNom(top[0]))} (${miles(top[1])}).`:"");
+  $("#ultimoTxt").innerHTML=`El <b>${fDia(d)}</b> el Diario Oficial El Peruano publicó los avisos de <b>${plural(L.length,"petitorio minero","petitorios mineros")}</b>, pedidos nuevos de un área, en ${plural(deps.size,"departamento","departamentos")}: ${miles(ha)}${NB}ha en total, ${pct(em,L.length)}${NB}% pedidos por empresas.`+(top&&deps.size>1?` Donde más se pidió: ${esc(depNom(top[0]))} (${miles(top[1])}).`:"");
   $("#ultimos").innerHTML=L.map(tarjetaUlt).join("");
   $("#ultNota").textContent="Ordenados de mayor a menor área. Pulse una tarjeta para ver su ficha, su área en el mapa y el aviso oficial.";
   $("#ultMapa").textContent=L.length===1?"Ver este petitorio en el mapa":`Ver los ${miles(L.length)} en el mapa`}
  else{L.sort((x,y)=>(y.fr||"").localeCompare(x.fr||"")||x.n.localeCompare(y.n,"es"));const listas=new Set(L.map(x=>x.a)).size,fr=L.map(x=>x.fr).filter(Boolean).sort();
-  $("#ultimoTxt").innerHTML=`El <b>${fDia(d)}</b> El Peruano publicó ${listas===1?"una lista de títulos":miles(listas)+" listas de títulos"} con <b>${plural(L.length,"concesión otorgada","concesiones otorgadas")}</b> ${deps.size===1?"en "+esc(depNom([...deps][0])):"en "+miles(deps.size)+" departamentos"}: derechos que ya recibieron su título.`+(fr.length?` ${fr[0]===fr[fr.length-1]?`Su resolución es del ${fLarga(fr[0])}`:`Sus resoluciones son del ${fLarga(fr[0])} al ${fLarga(fr[fr.length-1])}`}: la lista sale después del título.`:"");
+  $("#ultimoTxt").innerHTML=`El <b>${fDia(d)}</b> el Diario Oficial El Peruano publicó ${listas===1?"una lista de títulos":miles(listas)+" listas de títulos"} con <b>${plural(L.length,"concesión otorgada","concesiones otorgadas")}</b> ${deps.size===1?"en "+esc(depNom([...deps][0])):"en "+miles(deps.size)+" departamentos"}: derechos que ya recibieron su título.`+(fr.length?` ${fr[0]===fr[fr.length-1]?`Su resolución es del ${fLarga(fr[0])}`:`Sus resoluciones son del ${fLarga(fr[0])} al ${fLarga(fr[fr.length-1])}`}: la lista sale después del título.`:"");
   $("#ultimos").innerHTML=L.map(tarjetaUltC).join("");
   $("#ultNota").textContent="Ordenadas de la resolución más reciente a la más antigua. Pulse una tarjeta para ver su ficha y la lista oficial.";
   $("#ultMapa").textContent=L.length===1?"Ver esta concesión en el mapa":`Ver las ${miles(L.length)} en el mapa`}
@@ -1488,7 +1506,7 @@ function barraMapa(){
    <button type="button" class="btn-lleno btn-3d" id="btn3d" title="Ver esta parte del mapa sobre el relieve real, en 3D"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg><span>3D</span></button>
    <button type="button" class="btn-lleno" id="btnLleno">${MB_LLENO?ICO_SALIR+"<span>Salir</span>":ICO_LLENO+"<span>Ampliar</span>"}</button></div></div>`}
 /* ---- Línea de tiempo del mapa: muestra los petitorios y las concesiones año por año, desde antes de 1992 hasta hoy.
-   De El Peruano salen los petitorios y las concesiones de las listas (desde 2013, por su fecha de publicación). Lo demás se
+   Del Diario Oficial El Peruano salen los petitorios y las concesiones de las listas (desde 2013, por su fecha de publicación). Lo demás se
    complementó: las concesiones que solo están en el catastro del INGEMMET van por el año de su petitorio (también las de
    antes de 2013) y lo anterior a 1992 se junta en «Antes de 1992». El REINFO va aparte (ver fotoR más abajo). */
 const A0=1991,A_EP=2013,A1=()=>+ULT.slice(0,4);
@@ -1538,7 +1556,7 @@ function cuentaAnios(ps,dep){const n=A1()-A0+1,p=new Array(n).fill(0),c=new Arra
  return{p,c,r}}
 function barrasTiempo(C){const n=C.p.length,W=430,H=46,bw=W/n,mx=Math.max(1,...C.p,...C.c,...C.r),y=MB_T.anio??A1(),modo=MB_T.modo,xe=(A_EP-A0)*bw;
  const rot=a=>a===y||a===A0||((a===A1()||(a%5===0&&A1()-a>2))&&Math.abs(a-y)>2);
- return `<svg viewBox="0 0 ${W} ${H+18}" role="img" aria-label="Petitorios, concesiones con título y derechos con mineros del REINFO por año"><rect x="0" y="0" width="${xe.toFixed(1)}" height="${H+2}" fill="#f2f2f2"/><line x1="${xe.toFixed(1)}" x2="${xe.toFixed(1)}" y1="0" y2="${H+2}" stroke="#a6a6a6" stroke-dasharray="3 2"/><text x="${(xe/2).toFixed(1)}" y="11" font-size="10.5" text-anchor="middle" fill="#595959">Antes de 2013: solo catastro del INGEMMET</text><text x="${(xe+4).toFixed(1)}" y="11" font-size="10.5" fill="#595959">Desde 2013: El Peruano</text>${C.p.map((v,i)=>{const a=A0+i,on=modo==="solo"?a===y:a<=y,
+ return `<svg viewBox="0 0 ${W} ${H+18}" role="img" aria-label="Petitorios, concesiones con título y derechos con mineros del REINFO por año"><rect x="0" y="0" width="${xe.toFixed(1)}" height="${H+2}" fill="#f2f2f2"/><line x1="${xe.toFixed(1)}" x2="${xe.toFixed(1)}" y1="0" y2="${H+2}" stroke="#a6a6a6" stroke-dasharray="3 2"/><text x="${(xe/2).toFixed(1)}" y="11" font-size="10.5" text-anchor="middle" fill="#595959">Antes de 2013: solo catastro del INGEMMET</text><text x="${(xe+4).toFixed(1)}" y="11" font-size="10.5" fill="#595959">Desde 2013: Diario Oficial El Peruano</text>${C.p.map((v,i)=>{const a=A0+i,on=modo==="solo"?a===y:a<=y,
   hp=v?Math.max(2,v/mx*H):0,hc=C.c[i]?Math.max(2,C.c[i]/mx*H):0,hr=C.r[i]?Math.max(2,C.r[i]/mx*H):0,op=on?1:.22;
   return `<g data-y="${a}"><rect x="${(i*bw).toFixed(1)}" y="0" width="${bw.toFixed(1)}" height="${H+18}" fill="transparent"/>`+
    `<text x="${(a===A1()?i*bw+bw:a===A0?i*bw:i*bw+bw/2).toFixed(1)}" y="${H+14}" font-size="11" text-anchor="${a===A1()?"end":a===A0?"start":"middle"}" fill="${a===y?"#111":"#737373"}" font-weight="${a===y?700:400}">${rot(a)?(a===A0?"<1992":a):""}</text>`+
@@ -1579,11 +1597,11 @@ function statsMapa({z,pp,cc,tt,rr,ncr,dep}){const e=$("#mbStats");if(!e)return;c
  let h=`<h3>En esta parte del mapa</h3><p class="st-lugar">${textoTiempo()?`<b>${textoTiempo()}.</b> `:""}${dep!=null?`Departamento resaltado: ${esc(depNom(dep))}. `:""}Las cifras cambian al mover, acercar o filtrar el mapa.</p>`;
  if(V.p){const ha=pp.reduce((s,x)=>s+(x.hn||0),0),em=pp.filter(x=>x.em===1).length;
   h+=fila(COLOR.p,miles(pp.length),pp.length===1?"petitorio":"petitorios",pp.length?`${miles(Math.round(ha))} ha pedidas · ${pct(em,pp.length)} % de empresas`:"")}
- if(V.c||V.t)h+=fila(COLOR.c,miles(cc.length+tt.length),"concesiones con título",KT.length?`${miles(cc.length)} en las listas de El Peruano · ${miles(tt.length)} solo en el catastro del INGEMMET`:"");
+ if(V.c||V.t)h+=fila(COLOR.c,miles(cc.length+tt.length),"concesiones con título",KT.length?`${miles(cc.length)} en las listas del Diario Oficial El Peruano · ${miles(tt.length)} solo en el catastro del INGEMMET`:"");
  if(V.r&&!tiempoTodo()&&RHAm().size)h+=filaR(fila,dep);else if(V.r&&RF.length){const ins=rr.reduce((s,r)=>s+r.n,0),act=new Map();rr.forEach(r=>Object.entries(r.act).forEach(([a,n])=>act.set(a,(act.get(a)||0)+n)));
   const top=[...act.entries()].sort((a,b)=>b[1]-a[1]).slice(0,2).map(([a,n])=>`${ACT[a]||a.toLowerCase()} (${miles(n)})`).join(", ");
   h+=fila(COLOR.r,miles(rr.length),tiempoTodo()?"derechos con mineros en el REINFO":`derechos con mineros en el REINFO, por el año en que se pidió el derecho (padrón al ${fCorta(DT.padron.fecha)})`,rr.length?`${plural(ins,"inscripción","inscripciones")}; sobre todo ${top}`:"")}
- h+=`<div class="st-fuentes"><p><b>De El Peruano</b> (avisos desde 2013): los petitorios y las concesiones de las listas de títulos.</p><p><b>Complementado</b> con fuentes públicas: las concesiones que solo están en el catastro del INGEMMET (de todos los años) y el REINFO: los derechos con mineros inscritos salen del padrón de hoy del Ministerio de Energía y Minas; para los años pasados se usan las cifras por departamento publicadas cada año (Anuarios Mineros del MINEM y otras fuentes).</p></div>`;
+ h+=`<div class="st-fuentes"><p><b>Del Diario Oficial El Peruano</b> (avisos desde 2013): los petitorios y las concesiones de las listas de títulos.</p><p><b>Complementado</b> con fuentes públicas: las concesiones que solo están en el catastro del INGEMMET (de todos los años) y el REINFO: los derechos con mineros inscritos salen del padrón de hoy del Ministerio de Energía y Minas; para los años pasados se usan las cifras por departamento publicadas cada año (Anuarios Mineros del MINEM y otras fuentes).</p></div>`;
  if(V.p&&pp.length){const a0=2013,a1=+ULT.slice(0,4),c=new Array(a1-a0+1).fill(0);pp.forEach(x=>{const k=+x.f.slice(0,4)-a0;if(k>=0&&k<c.length)c[k]++});
   const mx=Math.max(1,...c),W=280,H=96,bw=W/c.length;
   h+=`<div class="st-graf"><p>Petitorios por año de publicación</p><svg viewBox="0 0 ${W} ${H+16}" role="img" aria-label="Petitorios por año">${c.map((v,i)=>{const bh=v?Math.max(2,v/mx*(H-14)):0;return `<rect x="${(i*bw+1.5).toFixed(1)}" y="${(H-bh).toFixed(1)}" width="${(bw-3).toFixed(1)}" height="${bh.toFixed(1)}" rx="2" fill="${v===mx?"#8f6800":"#e3a600"}"><title>${a0+i}: ${miles(v)}</title></rect>`}).join("")}
@@ -1744,12 +1762,12 @@ function pintarMapaReal(ps){
   MB_CUENTA={p:visV.filter(x=>x.k==="p").length,c:visV.filter(x=>x.k==="c").length,t:vt.length,r:vr.length,dep:lim?dep:null};
   const tx=[];
   if(z<11){if(V.p||V.c)tx.push("Acérquese al mapa para ver la forma de cada área"+(V.p&&V.c?": amarilla si es un petitorio (todavía en trámite), verde si ya es una concesión con título.":"."))}
-  else{if(V.p)tx.push("Cada figura amarilla es el área que pide un petitorio, todavía en trámite, dibujada con las coordenadas de su aviso publicado en El Peruano.");if(V.c)tx.push("Cada figura verde de borde grueso es una concesión con título de las listas publicadas en El Peruano.")}
+  else{if(V.p)tx.push("Cada figura amarilla es el área que pide un petitorio, todavía en trámite, dibujada con las coordenadas de su aviso publicado en el Diario Oficial El Peruano.");if(V.c)tx.push("Cada figura verde de borde grueso es una concesión con título de las listas publicadas en el Diario Oficial El Peruano.")}
   if(V.t&&KT.length)tx.push(z>=8?`Con borde verde delgado, ${plural(vt.length,"concesión titulada","concesiones tituladas")} según el catastro del INGEMMET cuya lista de títulos no está en la página.`:`En verde claro, ${plural(vt.length,"concesión titulada","concesiones tituladas")} que solo están en el catastro del INGEMMET (acérquese para ver sus áreas).`);
   if(V.r&&!tiempoTodo())tx.push(nbR?`En morado, ${plural(nbR,"departamento","departamentos")} con mineros en el REINFO en ${anioVer()}: el círculo son las inscripciones vigentes de ese año.`:"Para ese año no hay una cifra del REINFO por departamento.");
   else if(V.r&&RF.length)tx.push(vr.length?`En morado, ${plural(vr.length,"derecho minero","derechos mineros")} donde trabajan personas inscritas en el REINFO${z<11?" (acérquese para ver sus áreas)":""}.`:"En esta parte del mapa no hay derechos con mineros en el REINFO.");
   if(z>=11&&(V.p||V.c||V.t||V.r))tx.push("Donde dos o más áreas se superponen el color se ve más fuerte: cuantas más se juntan, más intenso.");
-  if(!tiempoTodo()){tx.push(`Línea de tiempo: ${MB_T.anio<=A0?"lo pedido antes de 1992":MB_T.modo==="solo"?`solo ${MB_T.anio}`:`hasta ${MB_T.anio}`}. Los petitorios y las listas de títulos salen de El Peruano, que tiene avisos desde 2013; antes de 2013 solo se ven las concesiones del catastro del INGEMMET, por el año de su petitorio. Del REINFO se ven las cifras publicadas de cada año por departamento.`);
+  if(!tiempoTodo()){tx.push(`Línea de tiempo: ${MB_T.anio<=A0?"lo pedido antes de 1992":MB_T.modo==="solo"?`solo ${MB_T.anio}`:`hasta ${MB_T.anio}`}. Los petitorios y las listas de títulos salen del Diario Oficial El Peruano, que tiene avisos desde 2013; antes de 2013 solo se ven las concesiones del catastro del INGEMMET, por el año de su petitorio. Del REINFO se ven las cifras publicadas de cada año por departamento.`);
    if(V.r&&RF.length)tx.push(textoPadron())}
   {const on=TERR.filter(([k])=>MB_TERR[k]);if(on.length){const lejos=on.filter(([k])=>z<(MINZ[k]||0)).map(q=>q[1].toLowerCase());
    tx.push(`Capas del territorio: ${on.map(q=>q[1].toLowerCase()).join(", ")}, de las capas públicas del INGEMMET y del Ministerio de Energía y Minas consultadas el ${(DT.CAP?fLarga(DT.CAP.fecha):"…")}; los contornos están simplificados. Que un derecho toque una de estas áreas no quiere decir que sea ilegal: quiere decir que conviene revisarlo.`+(lejos.length?` Acérquese al mapa para ver ${lejos.join(" y ")}.`:""))}}
@@ -1953,7 +1971,7 @@ function pintarMas(){const pr=$("#fPr"),di=$("#fDi");if(!pr)return;
 
 /* ---------------------------------------------------------------------- dirección propia y fechas de cada ficha */
 /* La dirección usa el código tal como se publicó («01-00007-25-L» no es «01-00007-25»). Si el mismo código salió en más de un
-   aviso (fe de erratas, nueva publicación, a veces el mismo día), se añade el número del aviso en El Peruano («2577874-2»). */
+   aviso (fe de erratas, nueva publicación, a veces el mismo día), se añade el número del aviso en el Diario Oficial El Peruano («2577874-2»). */
 const refCod=x=>x.k+":"+x.c+((x.k==="p"||x.k==="c")&&(CODN.get(x.k+"|"+x.c)||0)>1?":"+A[x.a].id:"");
 const hoyISO=()=>new Date(Date.now()-5*36e5).toISOString().slice(0,10);
 const vistaFicha=()=>typeof VISTA==="string"&&NAVEGA(VISTA)?VISTA:"explorador";
@@ -1972,7 +1990,7 @@ function abrirPorCodigo(v,otra){const[k,cod0,f]=v.split(":"),cod=(cod0||"").trim
 function fechasFicha(x){const cat=(DT.fuentes_fecha&&DT.fuentes_fecha.catastro)||"";
  const usaCat=x.k==="t"||(x.k==="c"&&x.gf==="catastro")||(x.k==="p"&&x.tit&&x.tit.gf==="catastro");
  const notaCat=`el catastro del INGEMMET se consultó el ${cat} (el demo no guarda la fecha en que el INGEMMET actualizó ese dato)`;
- const filas=[["Publicación en El Peruano",x.k==="t"?"No tiene: su lista de títulos no está en la página de Concesiones Mineras":fDia(x.f)],
+ const filas=[["Publicación en el Diario Oficial El Peruano",x.k==="t"?"No tiene: su lista de títulos no está en la página de Concesiones Mineras":fDia(x.f)],
   ["Extracción de los datos",x.k==="t"?`Descargado del catastro del INGEMMET el ${cat}`:`Leído de la página de Concesiones Mineras, con corte al ${DT.corte}`],
   ["Actualización de la fuente",x.k==="t"?notaCat.charAt(0).toUpperCase()+notaCat.slice(1)+".":`La página publicó su último aviso el ${fLarga(ULT)}.`+(usaCat?` Para el área y la situación de la concesión, ${notaCat}.`:"")],
   ["Consulta",`Hoy, ${fLarga(hoyISO())} (día en que se abre esta ficha)`]];
@@ -2029,7 +2047,7 @@ function filtrosTexto(){const t=[...document.querySelectorAll("#chips .chip")].m
 async function construirXLSX(L){const[cab,F]=filasExport(L),cat=(DT.fuentes_fecha&&DT.fuentes_fecha.catastro)||"";
  const h1=[cab.map(t=>({t,s:1})),...F.map(r=>r.map((v,i)=>i===7?(v==null?null:{n:v,s:6}):i===8||i===9?(v?{d:v}:null):i===10?(v?{url:v,txt:"PDF oficial"}:null):i===11?(v?{url:v,txt:"Ver ficha"}:null):v))];
  const eb=enlaceBusqueda(),N=s=>({t:s,s:5}),W=s=>({t:s,s:4});
- const h2=[[{t:"Concesiones Mineras · El Peruano (demo)",s:5}],["Resultados exportados desde el Explorador. Demo para presentación: no es un servicio oficial de El Peruano."],[],
+ const h2=[[{t:"Concesiones Mineras · Diario Oficial El Peruano (demo)",s:5}],["Resultados exportados desde el Explorador. Demo para presentación: no es un servicio oficial del Diario Oficial El Peruano."],[],
   [N("Generado el"),new Date().toLocaleString("es-PE",{timeZone:"America/Lima",dateStyle:"long",timeStyle:"short"})],[N("Filas exportadas"),{n:F.length}],[N("Filtros usados"),W(filtrosTexto())],[N("Enlace de esta búsqueda"),{url:eb,txt:eb}],[],
   [{t:"Fuente",s:1},{t:"Qué aporta",s:1},{t:"Fecha",s:1}],
   [W("Página de Concesiones Mineras del Diario Oficial El Peruano (Boletín Oficial)"),W("Avisos de petitorios mineros y listas de concesiones otorgadas, cada uno con su PDF oficial"),W(`Avisos publicados hasta el ${fLarga(ULT)}; leídos con corte al ${DT.corte}`)],
@@ -2093,12 +2111,12 @@ function mapaFicha(x,viaje){const fm=$("#fichaMapa");if(fm&&!x.g&&!GEO.listo&&GE
  if(anima)m.setView([-9.3,-75],5);else m.fitBounds(caja,{padding:[28,28]});
  haloPol.bringToFront();pol.bringToFront();encima.forEach(l=>l.bringToFront());
  setTimeout(()=>{if(FM!==m)return;m.invalidateSize();if(anima)m.flyToBounds(caja,{padding:[28,28],duration:3.2});else m.fitBounds(caja,{padding:[28,28]})},anima?600:350)}
-function fichaT(x){return `<span class="badge b-c">Concesión con título</span> <span class="badge b-o">Catastro del INGEMMET</span><h2>${esc(x.n)}</h2><div class="dos" style="margin-top:10px"><div><b>Código</b><br>${esc(x.c)}</div><div><b>Área en el catastro</b><br>${miles(Math.round(x.gha))}${NB}ha</div><div><b>Petitorio formulado</b><br>${fCorta(x.fp)}</div><div><b>Departamento</b><br>${esc(x.dk.map(depNom).join(" / ")||"No legible")}</div></div><p class="nota" style="margin-top:14px">Figura como titulada en el catastro minero del INGEMMET (GEOCATMIN, consultado el ${DT.fuentes_fecha.catastro}). Su lista de títulos no está en la página de Concesiones Mineras, por eso no tiene aviso ni PDF de El Peruano. No se muestran titulares.</p>${x.pet?`<p><a href="#" data-ficha="p:${x.pet.i}">Ver el aviso de su petitorio</a></p>`:""}`}
+function fichaT(x){return `<span class="badge b-c">Concesión con título</span> <span class="badge b-o">Catastro del INGEMMET</span><h2>${esc(x.n)}</h2><div class="dos" style="margin-top:10px"><div><b>Código</b><br>${esc(x.c)}</div><div><b>Área en el catastro</b><br>${miles(Math.round(x.gha))}${NB}ha</div><div><b>Petitorio formulado</b><br>${fCorta(x.fp)}</div><div><b>Departamento</b><br>${esc(x.dk.map(depNom).join(" / ")||"No legible")}</div></div><p class="nota" style="margin-top:14px">Figura como titulada en el catastro minero del INGEMMET (GEOCATMIN, consultado el ${DT.fuentes_fecha.catastro}). Su lista de títulos no está en la página de Concesiones Mineras, por eso no tiene aviso ni PDF del Diario Oficial El Peruano. No se muestran titulares.</p>${x.pet?`<p><a href="#" data-ficha="p:${x.pet.i}">Ver el aviso de su petitorio</a></p>`:""}`}
 function abrirFicha(ref,quieto){if(ref.startsWith("t:")&&!KT.length&&GEO.p){GEO.p.then(()=>abrirFicha(ref,quieto));return}if(ref.startsWith("t:")){abrirModal(fichaT(KT[+ref.slice(2)]));return}FICHA_ACTUAL=ref;const[k,i]=ref.split(":");const x=k==="p"?P[+i]:k==="c"?C[+i]:O.find(o=>o.i===+i);
  let cab="",cu="";
  if(k==="p"){const t=x.tit;
   cab=`<span class="badge b-p">Petitorio ${ayuda("petitorio")}</span>${t?` <span class="badge b-c">Ya tiene título</span>`:""}<h2 id="fichaTit">${esc(x.n)}</h2>`;
-  const pasos=[[x.fp,"Presentación","presentacion",""],[x.fa,"Aviso firmado por la entidad","fechaaviso",""],[x.f,"Publicación en El Peruano","publicacion",""]];
+  const pasos=[[x.fp,"Presentación","presentacion",""],[x.fa,"Aviso firmado por la entidad","fechaaviso",""],[x.f,"Publicación en el Diario Oficial El Peruano","publicacion",""]];
   if(t)pasos.push([t.f,"Título publicado en la lista de concesiones otorgadas","lista","ok"]);
   let prev=null;const linea=pasos.map(([f,n,g,cl])=>{const gap=prev&&f?`<span class="gap">${plural(dias(prev,f),"día","días")} después</span>`:"";if(f)prev=f;return `<li class="${f?cl:"gris"}"><b>${n} ${ayuda(g)}</b><span>${f?fDia(f):"El aviso no trae esta fecha legible"}</span>${gap?"<br>"+gap:""}</li>`}).join("");
   const cerca=x.la!=null?P.filter(q=>q!==x&&q.la!=null&&Math.abs(q.la-x.la)<6&&Math.abs(q.lo-x.lo)<6).map(q=>[q,distKm(x,q)]).filter(([,d])=>d<=5).sort((a,b)=>a[1]-b[1]):null;
@@ -2134,7 +2152,7 @@ $("#fichaCuerpo").addEventListener("click",e=>{const f=e.target.closest("[data-f
 function constanciaHTML(p){const a=A[p.a],inc=puede("constancia_incluida");
  return `<h2>Constancia digital de publicación</h2><p class="nota" style="margin-top:0">Sin plan se paga aparte; con plan va incluida. ${insignia("constancia_incluida")} Ejemplo sin valor oficial.</p>
  <div style="border:1px solid var(--borde);border-radius:12px;padding:22px;margin-top:12px;background:linear-gradient(#fff,#fafafa)">
-  <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:2px solid var(--rojo);padding-bottom:10px"><div><div style="font:700 20px Georgia,serif;color:var(--rojo)">El Peruano</div><div style="font-size:12px;color:var(--tinta2)">Diario Oficial · Boletín Oficial</div></div><div style="text-align:right;font-size:12px;color:var(--tinta2)">Constancia N.º DEMO-${esc(a.id)}<br>Emitida el ${fLarga(ULT)}</div></div>
+  <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:2px solid var(--rojo);padding-bottom:10px"><div><div style="font:700 20px Georgia,serif;color:var(--rojo)">Diario Oficial El Peruano</div><div style="font-size:12px;color:var(--tinta2)">Diario Oficial · Boletín Oficial</div></div><div style="text-align:right;font-size:12px;color:var(--tinta2)">Constancia N.º DEMO-${esc(a.id)}<br>Emitida el ${fLarga(ULT)}</div></div>
   <p style="margin:14px 0 8px">Se deja constancia de que el aviso del petitorio minero que se detalla fue publicado en el Boletín Oficial del Diario Oficial El Peruano:</p>
   <dl class="datos"><dt>Petitorio</dt><dd>${esc(p.n)}</dd><dt>Código</dt><dd>${esc(p.c)}</dd><dt>Titular</dt><dd>${esc(titular(p))}</dd><dt>Fecha de publicación</dt><dd>${fDia(p.f)}</dd><dt>Publicación</dt><dd>${esc(a.id)}, página ${p.pg}</dd><dt>Documento oficial</dt><dd style="word-break:break-all;font-weight:500">${a.u?`<a href="${esc(a.u)}" target="_blank" rel="noopener">${esc(a.u)}</a>`:"No disponible"}</dd></dl>
   <div style="display:flex;gap:14px;align-items:center;margin-top:16px">${qr(a.id)}<p class="nota" style="margin:0">El código de verificación es ilustrativo. En el servicio real llevaría la firma digital de Editora Perú y un enlace para comprobarla.</p></div></div>`}
@@ -2161,7 +2179,7 @@ function iniAlertas(){if(ALE)return;ALE=true;
  ["simCodIn","simMail"].forEach(id=>$("#"+id).addEventListener("input",()=>{clearTimeout(SIM.t);SIM.t=setTimeout(pintarSim,300)}));
  $("#simCrear").addEventListener("click",()=>{REG.alerta=descSim();marcar("planes-registro");ir("planes","planes-registro");pintarRegistro()});
  pintarSim();pintarCaso();
- $("#faqAlertas").innerHTML=faq([["¿De dónde salen los avisos?","Del Boletín Oficial de El Peruano, el mismo día en que se publican. Cada correo trae el enlace al PDF oficial. El aviso temprano de los planes de pago se toma del catastro minero del INGEMMET."],
+ $("#faqAlertas").innerHTML=faq([["¿De dónde salen los avisos?","Del Boletín Oficial del Diario Oficial El Peruano, el mismo día en que se publican. Cada correo trae el enlace al PDF oficial. El aviso temprano de los planes de pago se toma del catastro minero del INGEMMET."],
    ["¿Puedo empezar gratis y cambiar después?","Sí. La alerta gratuita no vence. Al pasar a un plan, sus alertas se mantienen y empiezan a llegar el mismo día."],
   ["¿Qué pasa si una semana no hay avisos en mi zona?","Igual le llega el correo, con la frase «Esta semana no se publicaron petitorios en su zona». Así sabe que su alerta funciona."],
   ["¿Puedo cambiar lo que vigilo?","Sí, desde el enlace de cada correo. La alerta gratuita vigila una zona, una empresa o un código; los planes permiten más."],
@@ -2179,11 +2197,11 @@ function pintarSim(){
  $$("#simTipo button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===SIM.tipo));$$("#simVista button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.d===SIM.disp));
  $("#simZona").classList.toggle("oculto",SIM.tipo!=="zona");$("#simEmp").classList.toggle("oculto",SIM.tipo!=="emp");$("#simCod").classList.toggle("oculto",SIM.tipo!=="cod");
  const{s,L}=selSim(),d=descSim(),m=correoSemanal(d,s,L);
- $("#simSalida").innerHTML=SIM.disp==="cel"?`<div class="telefono"><div class="pantalla"><div class="estado"><span>7:00</span><span>Correo</span></div><div class="notif"><small>Alertas El Peruano · ahora</small><b>${esc(m.asunto)}</b></div><div class="mail">${m.html}</div></div></div>`:`<div class="escritorio"><div class="barra-v"><i></i><i></i><i></i></div><div class="mail">${m.html}</div></div>`;
+ $("#simSalida").innerHTML=SIM.disp==="cel"?`<div class="telefono"><div class="pantalla"><div class="estado"><span>7:00</span><span>Correo</span></div><div class="notif"><small>Alertas · Diario Oficial El Peruano · ahora</small><b>${esc(m.asunto)}</b></div><div class="mail">${m.html}</div></div></div>`:`<div class="escritorio"><div class="barra-v"><i></i><i></i><i></i></div><div class="mail">${m.html}</div></div>`;
 }
-function marcoMail({para,fecha,asunto,cuerpo,pie}){return `<div class="mail-cab"><div><b>De:</b> Alertas El Peruano &lt;alertas@elperuano.pe&gt;</div><div><b>Para:</b> ${esc(para||"usted@ejemplo.pe")}</div><div><b>Fecha:</b> ${esc(fecha)}</div><div class="asunto">${esc(asunto)}</div></div>
- <div class="mail-marca"><span>El Peruano · Concesiones Mineras</span><small>Alertas</small></div><div class="mail-cuerpo">${cuerpo}</div>
- <div class="mail-pie">${pie||`Recibe este correo porque creó una alerta en Concesiones Mineras de El Peruano. <span class="falso">Cambiar mi alerta</span> · <span class="falso">Darme de baja</span>`}</div>`}
+function marcoMail({para,fecha,asunto,cuerpo,pie}){return `<div class="mail-cab"><div><b>De:</b> Alertas · Diario Oficial El Peruano &lt;alertas@elperuano.pe&gt;</div><div><b>Para:</b> ${esc(para||"usted@ejemplo.pe")}</div><div><b>Fecha:</b> ${esc(fecha)}</div><div class="asunto">${esc(asunto)}</div></div>
+ <div class="mail-marca"><span>Diario Oficial El Peruano · Concesiones Mineras</span><small>Alertas</small></div><div class="mail-cuerpo">${cuerpo}</div>
+ <div class="mail-pie">${pie||`Recibe este correo porque creó una alerta en Concesiones Mineras del Diario Oficial El Peruano. <span class="falso">Cambiar mi alerta</span> · <span class="falso">Darme de baja</span>`}</div>`}
 function itemMail(p,extra){return `<div class="mail-item"><b>${esc(p.n)}</b> · ${esc(p.c)}<div class="m">${esc(titular(p))} · ${esc(lugarCorto(p))} · ${esc(area(p))}</div><div class="m">Publicado el ${fLarga(p.f)}${extra||""}</div>${pdf(p.a)?`<a href="${esc(pdf(p.a))}" target="_blank" rel="noopener">Ver el aviso oficial (PDF)</a>`:""} · <a href="#" data-ficha="p:${p.i}">Ficha</a></div>`}
 function correoSemanal(d,s,L){const lunes=s[2],para=$("#simMail")?.value||"";
  const ha=L.reduce((a,p)=>a+(p.hn||0),0),em=L.filter(p=>p.em===1).length;
@@ -2208,11 +2226,11 @@ const EJEMPLOS={
  vecino:()=>{const v=P[EJ.vecino.nuevo],s=P[EJ.vecino.suyo],asunto=`Nuevo petitorio a ${dec(EJ.vecino.km)} km de su derecho ${s.n}`;
   return {asunto,html:marcoMail({fecha:`${fDia(ULT)}, 8:00`,asunto,cuerpo:`<h4>Alguien pidió un área cerca de su derecho</h4>${mapaVecino(v,s)}<p>El petitorio <b>${esc(v.n)}</b> (${esc(area(v))}) se publicó hoy. Entre el centro de esa área y el de su derecho <b>${esc(s.n)}</b> hay <b>${dec(EJ.vecino.km)} km</b>.</p>${itemMail(v,v.fp?` · presentado el ${fLarga(v.fp)}`:"")}<p class="nota">Si el pedido afecta a su derecho, revise el aviso con su asesor legal.</p>`})}},
  propio:()=>{const p=P[EJ.propio],asunto=`Su petitorio ${p.n} salió publicado hoy`;
-  return {asunto,html:marcoMail({fecha:`${fDia(p.f)}, 8:00`,asunto,cuerpo:`<h4>Su aviso ya está en El Peruano</h4><p>El aviso de su petitorio <b>${esc(p.n)}</b> (${esc(p.c)}) se publicó hoy en el Boletín Oficial, página ${p.pg}.</p>${itemMail(p)}<div class="venta"><b>Su constancia digital de publicación está lista.</b> Va incluida en su plan. <a href="#" data-ver-constancia="${p.i}">Ver la constancia</a></div>`})}},
+  return {asunto,html:marcoMail({fecha:`${fDia(p.f)}, 8:00`,asunto,cuerpo:`<h4>Su aviso ya está en el Diario Oficial El Peruano</h4><p>El aviso de su petitorio <b>${esc(p.n)}</b> (${esc(p.c)}) se publicó hoy en el Boletín Oficial, página ${p.pg}.</p>${itemMail(p)}<div class="venta"><b>Su constancia digital de publicación está lista.</b> Va incluida en su plan. <a href="#" data-ver-constancia="${p.i}">Ver la constancia</a></div>`})}},
  plazo:()=>{const p=P[EJ.plazo.p],e=EJ.plazo,asunto=`Quedan 5 días hábiles para publicar el aviso de ${p.n}`;
   return {asunto,html:marcoMail({fecha:`${fDia(masDias(e.vence,-7))}, 8:00`,asunto,cuerpo:`<h4>Recordatorio de plazo</h4><p>Usted registró que le notificaron el aviso de <b>${esc(p.n)}</b> el ${fLarga(e.notif)}. Tiene 30 días hábiles para publicarlo, hasta el <b>${fDia(e.vence)}</b> (D. S. 020-2020-EM, artículo 31).</p><p class="nota">Ejemplo ilustrativo: la fecha de notificación la registra el titular y el cálculo no descuenta feriados. En este caso real el aviso se publicó el ${fLarga(p.f)}.</p>`})}},
  temprano:()=>{const v=P[EJ.vecino.nuevo],s=P[EJ.vecino.suyo],d1=masDias(v.fp,1),asunto=`En el catastro: nuevo petitorio a ${dec(EJ.vecino.km)} km de ${s.n}`;
-  return {asunto,html:marcoMail({fecha:`${fDia(d1)}, 8:00`,asunto,cuerpo:`<h4>Aviso temprano ${ayuda("temprano")}</h4><p>El catastro del INGEMMET registró un nuevo petitorio, <b>${esc(v.n)}</b> (${esc(area(v))}), presentado el ${fLarga(v.fp)}, a ${dec(EJ.vecino.km)} km de su derecho <b>${esc(s.n)}</b>.</p><div class="venta">Este petitorio recién se publicó en El Peruano el <b>${fLarga(v.f)}</b>: con el aviso temprano usted lo habría sabido <b>${plural(dias(d1,v.f),"día","días")} antes</b>.</div><p class="nota">Simulado con la fecha de presentación que trae el aviso.</p>`})}},
+  return {asunto,html:marcoMail({fecha:`${fDia(d1)}, 8:00`,asunto,cuerpo:`<h4>Aviso temprano ${ayuda("temprano")}</h4><p>El catastro del INGEMMET registró un nuevo petitorio, <b>${esc(v.n)}</b> (${esc(area(v))}), presentado el ${fLarga(v.fp)}, a ${dec(EJ.vecino.km)} km de su derecho <b>${esc(s.n)}</b>.</p><div class="venta">Este petitorio recién se publicó en el Diario Oficial El Peruano el <b>${fLarga(v.f)}</b>: con el aviso temprano usted lo habría sabido <b>${plural(dias(d1,v.f),"día","días")} antes</b>.</div><p class="nota">Simulado con la fecha de presentación que trae el aviso.</p>`})}},
  empresa:()=>{const e=EJ.empresa,L=e.pets.map(i=>P[i]),asunto=`${e.nombre} pidió ${e.n30} áreas nuevas en los últimos 30 días`;
   return {asunto,html:marcoMail({fecha:`${fDia(ULT)}, 8:00`,asunto,cuerpo:`<h4>Una empresa que usted sigue</h4><p>Del ${fLarga(masDias(ULT,-29))} al ${fLarga(ULT)} se publicaron <b>${plural(e.n30,"petitorio","petitorios")}</b> a nombre de ${esc(e.nombre)}. Estos son los últimos:</p>${L.map(p=>itemMail(p)).join("")}`})}},
  otorgada:()=>{const c=C[EJ.otorgada.c],p=P[EJ.otorgada.p],asunto=`${c.n} ya tiene título de concesión`;
@@ -2248,7 +2266,7 @@ function pintarCaso(){const v=P[EJ.vecino.nuevo],d1=masDias(v.fp,1),lun=masDias(
  $("#casoTxt").innerHTML=`El petitorio <b>${esc(v.n)}</b> se presentó el ${fLarga(v.fp)}, a ${dec(EJ.vecino.km)} km de un derecho anterior, y su aviso se publicó el ${fLarga(v.f)}. Cada barra mide cuánto habría esperado el titular de ese derecho para enterarse.`;
  const F=[["Sin alerta","Revisar el diario todos los días",null,"#d9d9d9"],["Alerta gratuita","Resumen del lunes siguiente",lun,"#a6a6a6"],["Plan Titular","Aviso el mismo día de la publicación",v.f,"#595959"],["Plan Titular","Aviso temprano desde el catastro",d1,"#c00000"]];
  $("#caso").innerHTML=`<div class="carrera">${F.map(([p,c,f,col])=>{const d=f?dias(v.fp,f):null,w=f?Math.max(1.2,d/tot*100):100;return `<div class="carril"><div class="q"><b>${p}</b><small>${c}</small></div><div class="pista"><i style="width:${w}%;background:${col}"></i><span style="${w>60?`right:${100-w}%;margin-right:10px;color:#fff`:`left:${w}%;margin-left:10px;color:var(--tinta)`}">${f?`${plural(d,"día","días")} · se entera el ${fCorta(f)}`:"Depende de que lo encuentre"}</span></div></div>`}).join("")}</div>
- <div class="dos" style="margin-top:16px"><div class="cifra" style="box-shadow:none;background:var(--cobre-cl);border-color:transparent"><b>${plural(dias(d1,v.f),"día","días")} antes</b><span>con el aviso temprano, frente a la publicación en El Peruano</span></div><div class="cifra" style="box-shadow:none;background:var(--azul-cl);border-color:transparent"><b>${plural(dias(v.f,lun),"día","días")} antes</b><span>con el aviso el mismo día, frente al resumen gratuito del lunes</span></div></div>
+ <div class="dos" style="margin-top:16px"><div class="cifra" style="box-shadow:none;background:var(--cobre-cl);border-color:transparent"><b>${plural(dias(d1,v.f),"día","días")} antes</b><span>con el aviso temprano, frente a la publicación en el Diario Oficial El Peruano</span></div><div class="cifra" style="box-shadow:none;background:var(--azul-cl);border-color:transparent"><b>${plural(dias(v.f,lun),"día","días")} antes</b><span>con el aviso el mismo día, frente al resumen gratuito del lunes</span></div></div>
  <p class="nota">Fechas reales del aviso. El aviso temprano se simula con la fecha de presentación que trae el aviso ${ayuda("temprano")}</p>`}
 function faq(L){return L.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join("")}
 /* ====================================================================== MERCADO */
@@ -2409,7 +2427,7 @@ function descargarPNG(id){const card=$("#g-"+id),svg=card.querySelector("svg.ch"
  const partir=(t,n)=>{const w=t.split(" "),l=[];let s="";w.forEach(x=>{if((s+" "+x).length>n){l.push(s);s=x}else s=s?s+" "+x:x});if(s)l.push(s);return l};
  const ideaL=partir(idea,105).slice(0,2);
  const s=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Segoe UI,Arial,sans-serif"><rect width="${W}" height="${H}" fill="#fff"/><rect width="${W}" height="8" fill="#c00000"/>
- <text x="${pad}" y="56" font-size="15" font-weight="700" fill="#c00000" letter-spacing="1.5">EL PERUANO · CONCESIONES MINERAS</text><text x="${pad}" y="94" font-size="30" font-weight="700" fill="#262626">${esc(titulo)}</text>
+ <text x="${pad}" y="56" font-size="15" font-weight="700" fill="#c00000" letter-spacing="1.5">DIARIO OFICIAL EL PERUANO · CONCESIONES MINERAS</text><text x="${pad}" y="94" font-size="30" font-weight="700" fill="#262626">${esc(titulo)}</text>
  ${ideaL.map((l,i)=>`<text x="${pad}" y="${122+i*22}" font-size="17" fill="#595959">${esc(l)}</text>`).join("")}${new XMLSerializer().serializeToString(clon)}
  <text x="${pad}" y="${H-40}" font-size="14" fill="#737373">${esc(MER.txt&&!/^r[a-z]/.test(id)?MER.txt.charAt(0).toUpperCase()+MER.txt.slice(1)+". ":"")}${esc(card.querySelector(".fuente").textContent)}</text><text x="${pad}" y="${H-20}" font-size="14" fill="#737373">Datos al ${fLarga(ULT)}.</text></svg>`;
  const img=new Image();img.onload=()=>{const cv=document.createElement("canvas");cv.width=W*2;cv.height=H*2;const x=cv.getContext("2d");x.scale(2,2);x.drawImage(img,0,0);cv.toBlob(bl=>{const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=`grafico_${id}.png`;a.click()})};
@@ -2419,7 +2437,7 @@ const INF={tema:"pais",dep:0,emp:"",per:"12m",fmt:"v",listo:false};
 const TEMAS=[["pais","El panorama del Perú","Cuántos petitorios hay, dónde están y quién los pide."],
  ["dep","Mi departamento","Para comunidades, municipios, gremios y prensa local."],
  ["emp","Una empresa","Cuánto pide, dónde y desde cuándo."],
- ["tiempo","¿Cuánto tarda en publicarse?","Del día en que se pide al día en que sale en El Peruano."],
+ ["tiempo","¿Cuánto tarda en publicarse?","Del día en que se pide al día en que sale en el Diario Oficial El Peruano."],
  ["zona","¿Qué significa que pidan un área en mi zona?","Explicación en seis pasos, sin tecnicismos."],
  ["leer","Cómo leer un aviso de petitorio","Qué dice cada parte, con un aviso real."]];
 const GUIA=t=>t==="zona"||t==="leer";
@@ -2449,7 +2467,7 @@ function mapaPlano(L,dep){PROY=PROY||proy();const m=DT.mapa,c=new Map();L.forEac
  if(dep!=null){const n=(m.deps.find(d=>d.i===dep)||{d:""}).d.match(/-?\d+(\.\d+)?/g);if(n){const xs=n.filter((_,i)=>i%2===0).map(Number),ys=n.filter((_,i)=>i%2).map(Number),x0=Math.min(...xs)-8,y0=Math.min(...ys)-8;vb=`${x0} ${y0} ${Math.max(...xs)+8-x0} ${Math.max(...ys)+8-y0}`}}
  return {vb,max,g:m.deps.map(d=>`<path d="${d.d}" fill="${dep!=null&&d.i===dep?"#fff":"#f2f2f2"}" stroke="#bfbfbf" stroke-width=".6"/>`).join("")+[...c.entries()].map(([k,n])=>`<polygon points="${hexPts(k)}" fill="${RINF[niv(n)]}" stroke="#fff" stroke-width=".4"/>`).join("")+m.deps.map(d=>`<path d="${d.d}" fill="none" stroke="${dep!=null&&d.i===dep?"#262626":"#8c8c8c"}" stroke-width="${dep!=null&&d.i===dep?1:.5}"/>`).join("")}}
 function marcoInf(titulo,sub,pie,idea){const V=INF.fmt==="v",W=V?1080:1600,H=V?1350:900,alto=(V?196:150)+(idea?(V?50:40):0),s=Math.min(V?50:48,Math.floor((W-112)/(titulo.length*.53)));
- return {V,W,H,alto,cab:`<rect width="${W}" height="${H}" fill="#fff"/><rect width="${W}" height="${alto}" fill="#c00000"/>`+letra(56,V?58:46,20,"EL PERUANO · BOLETÍN OFICIAL · CONCESIONES MINERAS",'fill="#fff" font-weight="700" letter-spacing="2"')+letra(56,V?122:98,s,titulo,'fill="#fff" font-weight="700"')+letra(56,V?166:132,23,sub,'fill="#fff"')+(idea?`<rect x="56" y="${V?186:146}" width="5" height="${V?34:30}" fill="#fff"/>`+letra(74,V?212:169,V?25:24,idea,'fill="#fff" font-weight="700"'):""),
+ return {V,W,H,alto,cab:`<rect width="${W}" height="${H}" fill="#fff"/><rect width="${W}" height="${alto}" fill="#c00000"/>`+letra(56,V?58:46,20,"DIARIO OFICIAL EL PERUANO · CONCESIONES MINERAS",'fill="#fff" font-weight="700" letter-spacing="2"')+letra(56,V?122:98,s,titulo,'fill="#fff" font-weight="700"')+letra(56,V?166:132,23,sub,'fill="#fff"')+(idea?`<rect x="56" y="${V?186:146}" width="5" height="${V?34:30}" fill="#fff"/>`+letra(74,V?212:169,V?25:24,idea,'fill="#fff" font-weight="700"'):""),
   fin:`<rect y="${H-72}" width="${W}" height="72" fill="#f7eaea"/>`+parrafo(56,pie.length>(V?112:170)?H-43:H-30,16.5,pie,V?118:178,G6)}}
 const envolver=(W,H,g,t)=>({W,H,svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Segoe UI,Arial,sans-serif" role="img" aria-label="${esc(t)}">${g}</svg>`});
 function maxTxt(S,porMes){if(!S.length)return"";const i=S.reduce((m,s,k)=>(s[1]||0)>(S[m][1]||0)?k:m,0),[,v,k]=S[i];if(!v)return"";const em=S.filter(s=>s[1]===v);
@@ -2470,14 +2488,14 @@ function svgInf(){if(INF.tema==="zona")return infZona();if(INF.tema==="leer")ret
  if(L.length&&filas.length){if(tema==="pais"&&filas.length>=3)idea=`${top[0]}, ${top[1]} y ${top[2]} reúnen el ${pct(filas[0][1]+filas[1][1]+filas[2][1],L.length)}${NB}% de los petitorios`;
   else if(tema==="dep")idea=`${corta(top[0],24)} tiene el ${pct(filas[0][1],L.length)}${NB}% de los petitorios de ${depNom(INF.dep)}`;
   else if(tema==="emp")idea=`Pide sobre todo en ${top[0]}: ${miles(filas[0][1])} de sus ${miles(L.length)} petitorios`;
-  else if(tema==="tiempo"&&en6(L)!=null)idea=`${Math.round(en6(L)/10)} de cada 10 petitorios salieron en El Peruano en seis meses o menos`}
+  else if(tema==="tiempo"&&en6(L)!=null)idea=`${Math.round(en6(L)/10)} de cada 10 petitorios salieron en el Diario Oficial El Peruano en seis meses o menos`}
  /* lo que hay hoy en el catastro: concesiones con título y derechos con mineros del REINFO */
  let cat=null;if((tema==="pais"||tema==="dep")&&KT.length){const dk=tema==="dep"?INF.dep:null;let rf=null;
   if(dk==null)rf=RF.length;else{const lim=limitesDep(dk);if(lim)rf=RF.filter(r=>{const k="_d"+dk;if(r[k]===undefined)r[k]=enDep(r,lim);return r[k]}).length}
   cat={ct:dk==null?C.length+KT.length:C.filter(x=>x.dk.includes(dk)).length+KT.filter(x=>x.dk.includes(dk)).length,rf}}
- const M=marcoInf(tit,`Publicados del ${fLarga(a)} al ${fLarga(b)}`,tema==="tiempo"?`Fuente: avisos de la página de Concesiones Mineras de El Peruano. ${miles(con.length)} de ${miles(L.length)} petitorios traen la fecha en que se pidieron.`
-  :cat?`Fuentes: avisos de la página de Concesiones Mineras de El Peruano (${miles(ub)} de ${miles(L.length)} petitorios con ubicación legible) y catastro minero del INGEMMET al ${DT.fuentes_fecha.catastro}. Límites: INEI.`
-  :`Fuente: avisos de la página de Concesiones Mineras de El Peruano. ${miles(ub)} de ${miles(L.length)} petitorios tienen ubicación legible para el mapa. Límites: INEI.`,idea);
+ const M=marcoInf(tit,`Publicados del ${fLarga(a)} al ${fLarga(b)}`,tema==="tiempo"?`Fuente: avisos de la página de Concesiones Mineras del Diario Oficial El Peruano. ${miles(con.length)} de ${miles(L.length)} petitorios traen la fecha en que se pidieron.`
+  :cat?`Fuentes: avisos de la página de Concesiones Mineras del Diario Oficial El Peruano (${miles(ub)} de ${miles(L.length)} petitorios con ubicación legible) y catastro minero del INGEMMET al ${DT.fuentes_fecha.catastro}. Límites: INEI.`
+  :`Fuente: avisos de la página de Concesiones Mineras del Diario Oficial El Peruano. ${miles(ub)} de ${miles(L.length)} petitorios tienen ubicación legible para el mapa. Límites: INEI.`,idea);
  const{V,W,H}=M;let g=M.cab;if(!L.length)return envolver(W,H,g+letra(56,V?300:240,28,"No hay petitorios con esta selección. Pruebe con otro periodo.",N9)+M.fin,tit);
  const ha=L.reduce((s,p)=>s+(p.hn||0),0),em=L.filter(p=>p.em===1).length,na=L.filter(p=>p.em===0).length;
  const kp=tema==="tiempo"?[[Math.round(en6(L)||0)+NB+"%","salió en seis meses o menos"],[pct(con.filter(p=>p.dias>365).length,con.length)+NB+"%","tardó más de un año"],[miles(con.length),"petitorios con las dos fechas"]]
@@ -2508,20 +2526,20 @@ function svgInf(){if(INF.tema==="zona")return infZona();if(INF.tema==="leer")ret
   [[em,"#8a1130"],[na,"#e8a9a9"],[sd,"#d9d9d9"]].forEach(([v,co])=>{const w=sw*v/(em+na+sd||1);if(v)g+=`<rect x="${x.toFixed(1)}" y="${sy}" width="${Math.max(1,w-3).toFixed(1)}" height="22" rx="3" fill="${co}"/>`;x+=w});
   let lx=sx;[["Empresas",em,"#8a1130"],["Personas naturales",na,"#e8a9a9"],["Sin dato legible",sd,"#d9d9d9"]].filter(([,v],i)=>i<2||v).forEach(([n,v,co])=>{const t=`${n} ${pct(v,L.length)}${NB}%`;g+=`<rect x="${lx}" y="${sy+37}" width="15" height="15" rx="3" fill="${co}"/>`+letra(lx+22,sy+50,17.5,t,G6);lx+=t.length*9.2+50})}
  return envolver(W,H,g+M.fin,tit)}
-function infZona(){const M=marcoInf("¿Pidieron un área minera en su zona?","Qué significa y qué puede hacer, en seis pasos","Fuentes: D. S. 020-2020-EM, artículos 38, 111 y 112; texto de los avisos de petitorio de El Peruano. Es una explicación general y no reemplaza una asesoría legal.");
+function infZona(){const M=marcoInf("¿Pidieron un área minera en su zona?","Qué significa y qué puede hacer, en seis pasos","Fuentes: D. S. 020-2020-EM, artículos 38, 111 y 112; texto de los avisos de petitorio del Diario Oficial El Peruano. Es una explicación general y no reemplaza una asesoría legal.");
  const{V,W,H}=M,C6=[["Es un pedido, no un permiso","Un petitorio es la solicitud de una concesión minera sobre un área. Todavía no se ha otorgado nada."],
   ["El título no autoriza a trabajar","El propio aviso lo dice: ni siquiera el título de concesión permite empezar a explorar o explotar. Para eso se necesitan otros permisos."],
   ["Lea el aviso","Trae el nombre del petitorio, su código, quién lo pide, el distrito, las hectáreas y las coordenadas."],
   ["Ubíquelo en el mapa","Con el código puede ver el área exacta en GEOCATMIN, el mapa público del INGEMMET: geocatmin.ingemmet.gob.pe"],
   ["¿Ya tiene una concesión ahí?","El titular de una concesión con título puede oponerse hasta antes de que se expida el título nuevo, ante el INGEMMET o el gobierno regional."],
-  ["Siga qué pasa después","Si se otorga, la concesión sale en la lista de títulos que se publica cada mes en El Peruano. Una alerta le avisa de los nuevos pedidos en su zona."]];
+  ["Siga qué pasa después","Si se otorga, la concesión sale en la lista de títulos que se publica cada mes en el Diario Oficial El Peruano. Una alerta le avisa de los nuevos pedidos en su zona."]];
  const col=V?2:3,fil=V?3:2,sep=24,y0=M.alto+34,w=(W-112-(col-1)*sep)/col,h=(H-72-28-y0-(fil-1)*sep)/fil;
  return envolver(W,H,M.cab+C6.map(([t,d],i)=>{const x=56+(i%col)*(w+sep),y=y0+Math.floor(i/col)*(h+sep);return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="#fff" stroke="#e8a9a9" stroke-width="2"/><circle cx="${x+44}" cy="${y+48}" r="25" fill="#c00000"/>`+letra(x+44,y+57,26,String(i+1),'fill="#fff" font-weight="700" text-anchor="middle"')+parrafo(x+24,y+112,V?25:24,t,V?32:34,N9,1.22)+parrafo(x+24,y+112+(enLineas(t,V?32:34).length)*31+12,V?21.5:20.5,d,V?39:41,G6,1.4)}).join("")+M.fin,"Qué significa que pidan un área minera en su zona")}
 function infLeer(){const p=P.filter(q=>q.em===1&&q.ek.length===1&&q.cv&&q.fp&&q.fa&&q.hn&&q.v&&q.dk.length===1&&q.pr&&q.di&&q.n.length<24&&titular(q).length<34&&A[q.a].u).sort((x,y)=>x.f<y.f?1:-1)[0];
- const M=marcoInf("Cómo leer un aviso de petitorio","Un aviso real de la página de Concesiones Mineras, parte por parte",`Fuente: aviso ${A[p.a].id}, publicado en El Peruano el ${fLarga(p.f)}. El dibujo resume el aviso; el documento oficial es el PDF.`);
+ const M=marcoInf("Cómo leer un aviso de petitorio","Un aviso real de la página de Concesiones Mineras, parte por parte",`Fuente: aviso ${A[p.a].id}, publicado en el Diario Oficial El Peruano el ${fLarga(p.f)}. El dibujo resume el aviso; el documento oficial es el PDF.`);
  const{V,W,H}=M,E=[["Nombre",p.n,"Cómo llama su titular al área que pide."],["Código",p.c,"Su número único, con el año en que se pidió. Sirve para buscarlo en el mapa."],["Presentación",fCorta(p.fp),"El día en que se pidió el área. Aquí empieza el trámite."],
   ["Hectáreas",miles(p.hn),"El tamaño pedido. Cien hectáreas son un cuadrado de un kilómetro por lado."],["Titular",titular(p),"La empresa o persona que pide la concesión."],["Lugar",corta(`${p.di}, ${p.pr}, ${depNom(p.dk[0])}`,34),"Distrito, provincia y departamento donde está el área."],
-  ["Coordenadas",`${p.v.length} vértices`,"Las esquinas del área. Con ellas se dibuja su forma."],["Fecha del aviso",fCorta(p.fa),"El día en que la entidad firmó el aviso para que se publique."],["N.º de publicación",A[p.a].id,"El número con que El Peruano identifica este aviso en su página."]];
+  ["Coordenadas",`${p.v.length} vértices`,"Las esquinas del área. Con ellas se dibuja su forma."],["Fecha del aviso",fCorta(p.fa),"El día en que la entidad firmó el aviso para que se publique."],["N.º de publicación",A[p.a].id,"El número con que el Diario Oficial El Peruano identifica este aviso en su página."]];
  const ax=56,ay=M.alto+34,aw=V?W-112:640,ah=V?500:H-72-28-ay;let g=M.cab+`<rect x="${ax}" y="${ay}" width="${aw}" height="${ah}" fill="#fff" stroke="#8c8c8c" stroke-width="2"/>`+letra(ax+aw/2,ay+40,19,"SECTOR ENERGÍA Y MINAS",'fill="#262626" font-weight="700" text-anchor="middle"')+letra(ax+aw/2,ay+68,22,"PETITORIO DE CONCESIÓN MINERA",'fill="#262626" font-weight="700" text-anchor="middle"');
  const paso=(ah-100)/E.length,fs=V||INF.fmt==="h"?19.5:18,bola=(x,y,i)=>`<circle cx="${x}" cy="${y}" r="15" fill="#c00000"/>`+letra(x,y+6,17,String(i+1),'fill="#fff" font-weight="700" text-anchor="middle"');
  const lv=V?560:aw-160;E.forEach(([t,v],i)=>{const y=ay+98+paso*i+paso/2;g+=bola(ax+34,y-6,i)+letra(ax+62,y,fs,t+":",G6)+letra(ax+256,y,fs,v,N9)});

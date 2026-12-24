@@ -789,6 +789,90 @@ table.tbl-res{width:100%;border-collapse:collapse;font-size:14px}
  .puertas{grid-template-columns:1fr}.cmp-t th,.cmp-t td{min-width:128px;padding:8px}.cmp-t tbody th{min-width:112px}.zonas .z-cab button{margin-left:0}.an-cab h2{font-size:21px}}
 @media print{body.imprime-radar .demobar,body.imprime-radar .cab,body.imprime-radar .pie,body.imprime-radar .cta-movil,body.imprime-radar .an-temas,body.imprime-radar #anCab,body.imprime-radar .rad-elige,body.imprime-radar .an-cab .acc,body.imprime-radar .zonas,body.imprime-radar .rank,body.imprime-radar .dl{display:none!important}
  body.imprime-radar{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}body.imprime-radar .tarj{box-shadow:none;break-inside:avoid}body.imprime-radar .an-panel{padding:0}body.imprime-radar .rad-kpis{grid-template-columns:repeat(3,1fr)}body.imprime-radar .rad-dos{grid-template-columns:1.25fr .75fr}body.imprime-radar .revela{opacity:1!important;transform:none!important}body.imprime-radar details.ayuda-mapa::details-content{content-visibility:visible;display:block}}
+
+/* ===== Explicación interactiva, «Lo último» centrado, 3D y movimiento (23-12-2026) ===== */
+.avance{position:fixed;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,#c00000,#ff5a5f);transform:scaleX(0);transform-origin:0 50%;z-index:2000;pointer-events:none}
+.hero-guia{display:inline-flex;align-items:center;gap:9px;margin-top:14px;color:#fff;font-weight:600;font-size:14.5px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.45);padding-bottom:2px}.hero-guia:hover{border-color:#fff}
+.hero-guia i{width:0;height:0;border:6px solid transparent;border-left:10px solid #ffc400;border-right:0}
+.depo.luz{fill:#e8a0a8!important;filter:drop-shadow(0 1px 0 #c8102e) drop-shadow(0 2px 0 #a00d26) drop-shadow(0 3px 0 #7a0a1e)}
+.hero-luz{position:absolute;left:0;bottom:64px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:7px 12px;color:#fff;font-size:12.5px;line-height:1.3;pointer-events:none;transition:opacity .3s}.hero-luz b{display:block;font-size:15px}.hero-luz.sale,.hero-luz:empty{opacity:0}
+/* Explicación */
+.guia{margin-top:26px;scroll-margin-top:calc(var(--cabH,63px) + 10px)}.guia>h2,.guia>.sub{text-align:center;margin-left:auto;margin-right:auto}.guia>h2{font-size:26px}
+.gu-caja{overflow:hidden}
+.gu-pasos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-bottom:1px solid var(--borde);background:#fafafa}
+.gu-pasos button{position:relative;border:0;background:none;padding:14px 8px 13px;font:inherit;font-size:14px;font-weight:600;color:var(--tinta2);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;line-height:1.2;text-align:center}
+.gu-pasos button i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#e4e4e4;color:#404040;font-size:13.5px;transition:background .25s,color .25s;position:relative;z-index:1}
+.gu-pasos button::before{content:"";position:absolute;top:27px;left:-50%;width:100%;height:3px;background:#e4e4e4;transition:background .3s}.gu-pasos button:first-child::before,.gu-pasos button:last-child::before{content:none}
+.gu-pasos button.hecho i{background:#c00000;color:#fff}.gu-pasos button.hecho::before,.gu-pasos button[aria-selected=true]:not(:first-child)::before{background:#c00000}
+.gu-pasos button[aria-selected=true]{color:var(--tinta);background:#fff}.gu-pasos button[aria-selected=true] i{background:#c00000;color:#fff;box-shadow:0 0 0 5px #f7dfe0}
+.gu-pasos button:last-child{border-left:1px dashed #cfcfcf}.gu-pasos button:last-child i{background:#efd8fb;color:#6a1690}.gu-pasos button:last-child[aria-selected=true] i{background:#8b22bd;color:#fff;box-shadow:0 0 0 5px #f3e2fb}
+.gu-pasos button:hover{color:#c00000}
+.gu-cuerpo{display:grid;grid-template-columns:1.15fr 1fr}
+.gu-esc{background:radial-gradient(520px 320px at 50% 35%,#3a2026,#1b1517);position:relative;display:flex;flex-direction:column;justify-content:center;min-height:430px}
+.gu-esc svg{display:block;width:100%;height:auto;outline-offset:-4px}
+.gu-pie{margin:0;padding:0 18px 14px;color:#f0e6e7;font-size:13.5px;text-align:center;min-height:54px}.gu-pie b{color:#ffd84d}
+.gu-c{fill:#6d7f4e;stroke:#92a56f;stroke-width:1;transition:fill .35s,stroke .35s}
+.gu-v .gu-c{fill:#7d8f5a}
+[data-paso="0"] .gu-c{cursor:pointer}[data-paso="0"] .gu-c:hover{fill:#d9c25a}
+.gu-c.vec{fill:#1f9a55;stroke:#8dffbf}.gu-c.sel{fill:#ffc400;stroke:#7a5200}.gu-c.foco{stroke:#fff;stroke-width:2.5}
+.gu-c.choca{fill:#e5383b;stroke:#fff}.gu-c.tit{fill:#00b050;stroke:#d5ffe6}
+.animar [data-paso="0"] .gu-c.sel{animation:gupulso 2.2s ease-in-out infinite}@keyframes gupulso{50%{fill:#ffe07a}}
+.gu-sup{transition:transform .9s cubic-bezier(.3,.8,.3,1)}[data-paso="4"] .gu-sup{transform:translateY(-62px)}
+.gu-sup .gu-lad{fill:#5a4632}.gu-sub .gu-l1{fill:#7b5b45}.gu-sub .gu-l2{fill:#5e4335}.gu-sub .gu-top{fill:#8a6a52;stroke:#a98a70;stroke-width:.6}.gu-sub .gu-veta{fill:none;stroke:#ffcf4d;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:14 9}
+[data-paso="4"] #guCel .gu-c{fill-opacity:.3;stroke-opacity:.6}[data-paso="4"] #guCel .gu-c.vec{fill:#6d7f4e;stroke:#92a56f}
+.gu-sub .gu-min{fill:#00b050;stroke:#d5ffe6;opacity:0;transition:opacity .6s .3s}[data-paso="4"] [data-paso="4"] #guCel .gu-c{fill-opacity:.3;stroke-opacity:.6}[data-paso="4"] #guCel .gu-c.vec{fill:#6d7f4e;stroke:#92a56f}
+.gu-sub .gu-min{opacity:1}
+.gu-g{opacity:0;transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.3,1.15);pointer-events:none}
+.gu-diario{transform:translate(-60px,60px) rotate(-14deg) scale(.6);transform-origin:120px 110px}[data-paso="1"] .gu-diario{opacity:1;transform:none}
+.gu-lupa{transform:translate(0,30px)}[data-paso="2"] .gu-lupa{opacity:1;transform:none}.animar [data-paso="2"] .gu-lupa g{animation:gulupa 5s ease-in-out infinite}@keyframes gulupa{0%,100%{transform:translate(0,0)}35%{transform:translate(90px,-14px)}70%{transform:translate(40px,46px)}}
+.gu-sello{transform:scale(1.7);transform-origin:500px 90px}[data-paso="3"] .gu-sello{opacity:1;transform:none}
+.gu-rot{transform:translateY(14px)}[data-paso="4"] .gu-rot{opacity:1;transform:none}
+.gu-rf{transform:translateY(-16px)}[data-paso="5"] .gu-rf{opacity:1;transform:none}.animar [data-paso="5"] .gu-rf g{animation:gupico 1.6s ease-in-out infinite}@keyframes gupico{50%{transform:translateY(-5px)}}
+.gu-esc text{font-family:"Segoe UI",Arial,sans-serif}
+.gu-txt{padding:24px 26px 20px;display:flex;flex-direction:column;gap:14px}
+.gu-pan{display:grid;flex:1}.gu-pan>div{grid-area:1/1;visibility:hidden;opacity:0;transform:translateX(18px);transition:opacity .35s,transform .35s}.gu-pan>div.ver{visibility:visible;opacity:1;transform:none}
+.gu-pan h3{font-size:22px;margin:3px 0 8px;line-height:1.2}.gu-pan p{margin:0 0 12px;color:#404040;font-size:16px}.gu-pan .kicker.r{color:#8b22bd}
+.gu-pan p.ley{font-size:12.5px;color:var(--tenue)}
+.gu-lista{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:7px}.gu-lista button{width:100%;display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--borde);background:#fff;border-radius:10px;padding:9px 12px;font:inherit;font-size:14px;cursor:pointer;transition:border-color .2s,background .2s}
+.gu-lista button i{flex:none;width:21px;height:21px;border-radius:6px;border:2px solid #bdbdbd;display:grid;place-items:center;color:#fff}.gu-lista button i svg{width:14px;height:14px;opacity:0}
+.gu-lista button[aria-pressed=true]{background:#e9f7ef;border-color:#2d7a4d}.gu-lista button[aria-pressed=true] i{background:#2d7a4d;border-color:#2d7a4d}.gu-lista button[aria-pressed=true] i svg{opacity:1}
+.gu-lista button:hover{border-color:#c00000}
+.gu-mov{display:flex;gap:8px;align-items:center;border-top:1px solid var(--borde);padding-top:14px}.gu-mov .der{margin-left:auto}
+.gu-caso{border-top:1px solid var(--borde);padding:16px 26px 20px;background:#fafafa}.gu-caso h4{margin:0 0 12px;font-size:14.5px;font-weight:600;text-align:center}.gu-caso h4 span{color:var(--tinta2);font-weight:400}
+.gu-lin{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;margin:0;padding:0}
+.gu-lin li{position:relative;text-align:center;padding:22px 6px 0;font-size:13px;color:var(--tinta2);line-height:1.35}.gu-lin li b{display:block;color:var(--tinta);font-size:14px}
+.gu-lin li::before{content:"";position:absolute;top:6px;left:-50%;width:100%;height:3px;background:#dcdcdc}.gu-lin li:first-child::before{content:none}
+.gu-lin li::after{content:"";position:absolute;top:0;left:50%;width:15px;height:15px;margin-left:-7.5px;border-radius:50%;background:#dcdcdc;transition:background .3s,box-shadow .3s}
+.gu-lin li.ya::after,.gu-lin li.ya::before{background:#c00000}.gu-lin li.aqui::after{box-shadow:0 0 0 5px #f7dfe0}
+.gu-cacc{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+@media (max-width:900px){.gu-cuerpo{grid-template-columns:1fr}.gu-esc{min-height:0;padding-top:4px}}
+@media (max-width:700px){.guia>h2{font-size:22px}.gu-pasos button{font-size:11.5px;padding:11px 2px 9px}.gu-pasos button::before{top:24px}.gu-txt{padding:18px 16px}.gu-caso{padding:16px 10px}.gu-lin li{font-size:11.5px;padding:22px 3px 0}.gu-lin li b{font-size:12.5px}.gu-mov .btn{padding-left:12px;padding-right:12px}}
+/* Lo último: todo centrado y una barra para moverlo */
+.ult>h2{text-align:center;font-size:26px}.ult-tipos{justify-content:center}.ult-tipos button{align-items:center;text-align:center}
+.ult-cab{flex-direction:column;align-items:center;gap:14px}.ult-cab .sub{text-align:center;max-width:760px;margin-left:auto;margin-right:auto}.ult-dias{justify-content:center}.ult-dias button{align-items:center;text-align:center}
+.ult-pista{scrollbar-width:none;cursor:grab}.ult-pista::-webkit-scrollbar{display:none}.ult-pista.arrastra{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto;user-select:none}.ult-pista.arrastra .ult-t{pointer-events:none}.ult-pista.mueve{scroll-snap-type:none;scroll-behavior:auto}
+.ult-t:first-child{margin-left:auto}.ult-t:last-child{margin-right:auto}
+.ult-barra{display:flex;flex-direction:column;align-items:center;gap:6px;margin:8px auto 0;max-width:560px}
+.ult-barra input{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:none;cursor:grab;margin:0}.ult-barra input:active{cursor:grabbing}
+.ult-barra input::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:#dedede}.ult-barra input::-moz-range-track{height:8px;border-radius:9px;background:#dedede}
+.ult-barra input::-webkit-slider-thumb{-webkit-appearance:none;width:var(--w,90px);height:20px;margin-top:-6px;border-radius:12px;border:0;background:#c00000 repeating-linear-gradient(90deg,transparent 0 3px,rgba(255,255,255,.75) 3px 5px) center/15px 8px no-repeat;box-shadow:0 2px 8px rgba(120,0,0,.35)}
+.ult-barra input::-moz-range-thumb{width:var(--w,90px);height:20px;border-radius:12px;border:0;background:#c00000}
+.ult-barra input:focus-visible{outline:2px solid #c00000;outline-offset:3px;border-radius:12px}.ult-barra span{font-size:13px;color:var(--tinta2)}
+.ult-pie{flex-direction:column;text-align:center;margin-top:12px}
+@media (max-width:700px){.ult>h2{font-size:22px}.ult-tipos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}.ult-tipos button{padding:8px 4px 10px}.ult-tipos button b{font-size:13.5px}.ult-tipos button small{font-size:11px}.ult-dias{flex-wrap:wrap;overflow:visible}.ult-dias button{padding:6px 10px}}
+/* 3D: panel de capas, mandos y vuelo */
+.v3d-barra select{background:#232830;color:#fff;border:1px solid #3a414b;border-radius:8px;padding:7px 10px;font:600 13.5px "Segoe UI",system-ui,sans-serif;max-width:190px}
+.v3d-ley{pointer-events:auto;top:12px;bottom:auto;width:250px;max-width:250px;padding:0}.v3d-ley summary{padding:10px 12px;font-weight:700;cursor:pointer;font-size:13.5px}.v3d-ley .cu{padding:0 12px 12px;display:grid;gap:3px}
+.v3d-ley label{display:flex;align-items:center;gap:8px;cursor:pointer;line-height:1.3;padding:4px 0}.v3d-ley label i{flex:none;margin:0}.v3d-ley label b{margin-left:auto;font-weight:600;color:#cfd5dd}.v3d-ley input[type=checkbox]{accent-color:#c00000;width:16px;height:16px;margin:0;flex:none}
+.v3d-ley .rel{border-top:1px solid #343a43;margin-top:6px;padding-top:9px;display:grid;gap:4px}.v3d-ley .rel input{width:100%;accent-color:#c00000}
+.v3d-man{position:absolute;right:10px;top:124px;z-index:2;display:grid;grid-template-columns:repeat(2,38px);gap:5px}
+.v3d-man button{width:38px;height:38px;border-radius:9px;border:1px solid #3a414b;background:rgba(15,17,21,.86);color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}.v3d-man button:hover{background:#c00000}.v3d-man svg{width:20px;height:20px}.v3d-man .doble{grid-column:span 2;width:auto;font:600 12px "Segoe UI",sans-serif}
+.v3d-vuelo{position:absolute;left:50%;bottom:36px;transform:translateX(-50%);z-index:3;background:rgba(15,17,21,.92);border:1px solid #3a414b;border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;width:min(560px,calc(100% - 24px));color:#fff}.v3d-vuelo[hidden]{display:none}
+.v3d-vuelo div{flex:1;min-width:0;font-size:13px;line-height:1.4;color:#cfd5dd}.v3d-vuelo div b{display:block;font-size:16px;color:#fff}.v3d-vuelo button{background:#232830;border:1px solid #3a414b;color:#fff;border-radius:9px;min-width:38px;height:38px;font:600 13px "Segoe UI",sans-serif;cursor:pointer;padding:0 10px}.v3d-vuelo button:hover{background:#c00000}
+@media (max-width:760px){.v3d-ley{width:200px;font-size:12px;top:8px;left:8px}.v3d-vuelo{flex-wrap:wrap;bottom:64px}.v3d-barra{position:relative}.v3d-barra h2{padding-right:84px}.v3d-barra .cerrar3d{position:absolute;right:12px;top:9px}.v3d-vuelo div{flex-basis:100%}.v3d-barra button,.v3d-barra select{padding:6px 9px;font-size:12.5px}.v3d-barra h2 small{display:none}}
+/* Movimiento */
+.animar .cifra,.animar .puertas a{transform-style:preserve-3d;will-change:transform}
+.cifra:hover{box-shadow:0 14px 30px rgba(38,38,38,.13)}
 </style>
 </head>
 <body>
@@ -813,6 +897,7 @@ table.tbl-res{width:100%;border-collapse:collapse;font-size:14px}
  <a class="btn" href="#alertas-prueba" data-ir="alertas-prueba">Crear alerta gratis</a>
 </div></header>
 
+<div class="avance" id="avance" aria-hidden="true"></div>
 <main>
 <!-- ================================================================ INICIO (con la búsqueda y el mapa) -->
 <section class="vista" id="v-inicio" aria-label="Inicio">
@@ -823,11 +908,25 @@ table.tbl-res{width:100%;border-collapse:collapse;font-size:14px}
    <h1>Todos los derechos mineros del Perú, <span>en un solo mapa</span></h1>
    <p class="lead">Busque entre los avisos de la página de Concesiones Mineras, de enero de 2013 al 17 de diciembre de 2026, véalos en el mapa con las concesiones del catastro y los mineros del REINFO, y reciba un aviso cuando pidan un área en su zona.</p>
    <form class="hero-busca" id="fHero" role="search"><input id="qHero" type="search" placeholder="Nombre, empresa, lugar o código" aria-label="Buscar derechos mineros"><button class="btn" type="submit">Buscar</button></form>
+   <a class="hero-guia" href="#inicio-guia"><i></i>¿Es su primera vez? Vea cómo nace una concesión minera</a>
   </div>
-  <figure class="hero-mapa" style="margin:0"><div id="mapaHero"></div><figcaption>Petitorios mineros publicados en los últimos doce meses. Pulse un departamento para verlo en el mapa.</figcaption></figure>
+  <figure class="hero-mapa" style="margin:0"><div id="mapaHero"></div><div class="hero-luz" id="heroLuz" aria-hidden="true"></div><figcaption>Petitorios mineros publicados en los últimos doce meses. Pulse un departamento para verlo en el mapa.</figcaption></figure>
  </div></div>
  <div class="cont"><div class="cifras" id="cifrasInicio"></div></div>
  
+ <div class="cont">
+  <div class="bloque guia" id="inicio-guia">
+   <h2>Cómo nace una concesión minera</h2>
+   <p class="sub">Del pedido al permiso para trabajar. Arme su propio petitorio sobre el terreno y siga sus pasos.</p>
+   <div class="tarj gu-caja" id="guCaja" data-paso="0">
+    <div class="gu-pasos" id="guPasos" role="tablist" aria-label="Pasos de una concesión minera"></div>
+    <div class="gu-cuerpo"><div class="gu-esc"><div id="guEsc"></div><p class="gu-pie" id="guPie" aria-live="polite"></p></div>
+     <div class="gu-txt"><div class="gu-pan" id="guPan"></div>
+      <div class="gu-mov"><button class="btn sec chico" type="button" id="guAtras">Atrás</button><button class="btn sec chico" type="button" id="guAuto" aria-pressed="false">Ver todo seguido</button><button class="btn chico der" type="button" id="guSigue">Siguiente</button></div></div></div>
+    <div class="gu-caso" id="guCaso"></div>
+   </div>
+  </div>
+ </div>
  <div class="cont">
   <div class="bloque ult" id="inicio-ultimo">
    <h2>Lo último que se publicó</h2>
@@ -841,6 +940,7 @@ table.tbl-res{width:100%;border-collapse:collapse;font-size:14px}
     <div class="ult-pista" id="ultimos" tabindex="0" aria-label="Petitorios publicados ese día"></div>
     <button class="ult-fl" type="button" data-fl="1" aria-label="Siguientes">›</button>
    </div>
+   <div class="ult-barra" id="ultBarraC"><input type="range" id="ultBarra" min="0" max="1000" value="0" step="1" aria-label="Mover las tarjetas"><span id="ultPos"></span></div>
    <div class="ult-r" id="ultR" hidden></div>
    <div class="ult-pie"><span class="nota" id="ultNota"></span><button class="btn chico" type="button" id="ultMapa">Ver estos petitorios en el mapa</button></div>
   </div>
@@ -1038,17 +1138,20 @@ table.tbl-res{width:100%;border-collapse:collapse;font-size:14px}
 <div class="v3d" id="v3d" hidden role="dialog" aria-modal="true" aria-labelledby="v3dTit">
  <div class="v3d-barra">
   <h2 id="v3dTit">Vista en 3D</h2>
+  <select id="v3dDep" aria-label="Departamento en 3D"></select>
+  <button type="button" id="v3dVolar" aria-pressed="false">Recorrido</button>
   <button type="button" id="v3dGiro" aria-pressed="false">Girar</button>
-  <button type="button" id="v3dExa" aria-pressed="false" title="Exagera el relieve para que se note más">Relieve ×2</button>
   <button type="button" id="v3dFondo" aria-pressed="false">Ver mapa de calles</button>
   <button type="button" class="cerrar3d" id="v3dCerrar">Volver</button>
  </div>
- <div class="v3d-cuerpo"><div id="v3dMapa"></div><div class="v3d-carga" id="v3dCarga"></div><div class="v3d-msg" id="v3dMsg" hidden></div><div class="v3d-ley" id="v3dLey"></div></div>
+ <div class="v3d-cuerpo"><div id="v3dMapa"></div><div class="v3d-carga" id="v3dCarga"></div><div class="v3d-msg" id="v3dMsg" hidden></div><div class="v3d-ley" id="v3dLey"></div>
+  <div class="v3d-man" id="v3dMan" role="group" aria-label="Mover la cámara"><button type="button" data-cam="izq" aria-label="Girar a la izquierda" title="Girar a la izquierda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 108-8H6"/><path d="M9 1L6 4l3 3"/></svg></button><button type="button" data-cam="der" aria-label="Girar a la derecha" title="Girar a la derecha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 11-8-8h6"/><path d="M15 1l3 3-3 3"/></svg></button><button type="button" data-cam="sube" aria-label="Ver más desde arriba" title="Ver más desde arriba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M6 11l6-6 6 6"/></svg></button><button type="button" data-cam="baja" aria-label="Ver más de costado" title="Ver más de costado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg></button><button type="button" class="doble" data-cam="casa">Centrar</button></div>
+  <div class="v3d-vuelo" id="v3dVuelo" hidden aria-live="polite"></div></div>
 </div>
 <a class="cta-movil" id="ctaMovil" href="#alertas-prueba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 1112 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 21a2 2 0 004 0"/></svg>Crear mi alerta gratis</a>
 
 <footer class="pie"><div class="cont">
- <p>Fuente: avisos publicados en la página de Concesiones Mineras del Diario Oficial El Peruano, de enero de 2013 al 17 de diciembre de 2026. Los nombres, códigos, lugares, fechas y hectáreas se tomaron del texto de cada aviso; en los avisos escaneados se leyeron con reconocimiento automático de texto por inteligencia artificial y pueden tener alguna diferencia con el aviso impreso. Concesiones con título, áreas de los derechos y capas del territorio: catastro minero del INGEMMET (GEOCATMIN). Mineros en formalización: padrón del REINFO del Ministerio de Energía y Minas. Límites departamentales: INEI (2007), del repositorio público peru-geojson (licencia MPL-2.0). Mapas de fondo: OpenStreetMap, Esri y OpenTopoMap, con su crédito en cada mapa.</p>
+ <p>Fuente: avisos publicados en la página de Concesiones Mineras del Diario Oficial El Peruano, de enero de 2013 al 17 de diciembre de 2026. Los nombres, códigos, lugares, fechas y hectáreas se tomaron del texto de cada aviso; en los avisos escaneados se leyeron con reconocimiento automático de texto por inteligencia artificial y pueden tener alguna diferencia con el aviso impreso. Concesiones con título, áreas de los derechos y capas del territorio: catastro minero del INGEMMET (GEOCATMIN). Mineros en formalización: padrón del REINFO del Ministerio de Energía y Minas. Límites departamentales: INEI (2007), del repositorio público peru-geojson (licencia MPL-2.0). Mapas de fondo: OpenStreetMap, Esri y OpenTopoMap, con su crédito en cada mapa. Ciudades de la vista 3D: Wikidata.</p>
  <p>El registro, los correos, los pagos y la constancia son simulados.</p>
 </div></footer>
 
@@ -1220,7 +1323,7 @@ function mapaSVG(lista,o={}){
 /* ====================================================================== navegación */
 const VISTAS=["inicio","explorador","mapa","estadisticas","alertas"];let VISTA="",MB_PEND=false;
 /* Planes está dentro de Alertas y las estadísticas dentro de Inicio: los enlaces viejos llevan a esos bloques */
-const ALIAS={planes:"alertas-planes",mercado:"estadisticas-petitorios",radar:"estadisticas-radar",comparador:"estadisticas-empresas",estReinfo:"estadisticas-reinfo",buscar:"mapa",informes:"estadisticas",infografias:"estadisticas"},NAVEGA=v=>VISTAS.includes(v)||v in ALIAS;
+const ALIAS={guia:"inicio-guia",explicacion:"inicio-guia",planes:"alertas-planes",mercado:"estadisticas-petitorios",radar:"estadisticas-radar",comparador:"estadisticas-empresas",estReinfo:"estadisticas-reinfo",buscar:"mapa",informes:"estadisticas",infografias:"estadisticas"},NAVEGA=v=>VISTAS.includes(v)||v in ALIAS;
 /* Dentro de otra página el demo no puede cambiar su dirección: se intenta y, si no se puede, la sección se muestra igual */
 function marcar(t){try{history.pushState(null,"","#"+t)}catch(e){}}
 /* Baja hasta un elemento moviendo solo el demo: scrollIntoView movería también la página donde está incrustado y escondería el menú */
@@ -1300,7 +1403,7 @@ function iniInicio(){
  ].map(([b,s,d,g,c],i)=>{const u=["p",RF.length?"r":"p","c"][i];return `<div class="cifra" style="--c:${c}"><b>${b}</b><div><span>${s} ${ayuda(g)}</span><small>${d}</small><a class="cifra-ult" href="#inicio-ultimo" data-ult="${u}">Ver lo último ↓</a></div></div>`}).join("");
  $("#cifrasInicio").addEventListener("click",e=>{const a=e.target.closest("[data-ult]");if(!a)return;e.preventDefault();pintarTipo(a.dataset.ult);$("#inicio-ultimo").scrollIntoView({behavior:"smooth",block:"start"})});
  $("#fHero").addEventListener("submit",e=>{e.preventDefault();buscarDesde($("#qHero").value.trim())});
- iniUltimo();enVivo();iniSubnav();iniGancho();iniCtaMovil();
+ iniGuia();iniUltimo();enVivo();iniSubnav();iniGancho();iniCtaMovil();iniMovimiento();
  const t=PL.planes.find(x=>x.clave==="titular");
  $("#franjaPlanes").innerHTML=`<div><h3>Gratis para empezar. Y un plan para cuidar sus derechos.</h3><p>El Plan Titular avisa el mismo día si alguien pide un área cerca de sus derechos.</p></div><a class="btn" href="#planes" data-ir="planes">Ver los planes</a>`;
  topo();
@@ -1360,9 +1463,9 @@ function iniUltimo(){
   if(r){CAPAS.forEach(k=>MB_VER[k]=!!SOLO.r[k]);const s=$("#pmSolo");if(s){s.value="r";s.dispatchEvent(new Event("change"))}}
   marcar("mapa");ir("mapa")});
  $("#ultR").addEventListener("click",e=>{if(e.target.closest("[data-irr]")){e.preventDefault();marcar("estadisticas");ir("estadisticas","estReinfo")}});
- pintarTipo("p")}
+ iniBarraUlt();pintarTipo("p")}
 function pintarTipo(k){ULTI.tipo=k;$$("#ultTipos button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tipo===k)));
- const r=k==="r";$("#ultDias").hidden=r;$(".ult-carril").hidden=r;$("#ultR").hidden=!r;
+ const r=k==="r";$("#ultDias").hidden=r;$(".ult-carril").hidden=r;$("#ultBarraC").hidden=r;$("#ultR").hidden=!r;
  if(r){pausarUlt();pintarReinfoUlt();return}
  const dias=diasUlt(k),cuenta=d=>ULT_DE[k]().filter(x=>x.f===d).length;
  $("#ultDias").innerHTML=dias.map(d=>`<button type="button" data-dia="${d}"><b>${diaCorto(d)}</b><small>${k==="p"?plural(cuenta(d),"petitorio","petitorios"):plural(cuenta(d),"concesión","concesiones")}</small></button>`).join("");
@@ -1381,7 +1484,7 @@ function pintarUltimo(d){ULTI.dia=d;const k=ULTI.tipo,L=ULT_DE[k]().filter(x=>x.
   $("#ultimos").innerHTML=L.map(tarjetaUltC).join("");
   $("#ultNota").textContent="Ordenadas de la resolución más reciente a la más antigua. Pulse una tarjeta para ver su ficha y la lista oficial.";
   $("#ultMapa").textContent=L.length===1?"Ver esta concesión en el mapa":`Ver las ${miles(L.length)} en el mapa`}
- $("#ultimos").scrollLeft=0;
+ $("#ultimos").scrollLeft=0;barraUlt();
  clearInterval(ULTI.t);if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&L.length>3)ULTI.t=setInterval(()=>moverUlt(1,true),4500)}
 function pintarReinfoUlt(){const PD=DT.padron,F=(PD.fotos||[]).filter(f=>f[0]<PD.fecha),ins=RF.reduce((s,r)=>s+r.n,0);
  const pr=[...RHAm().values()].filter(x=>x.f<PD.fecha&&!x.padron).pop(),cambio=F.length?(()=>{const a=F[F.length-1],dv=PD.vigentes-a[1];return ` Desde la revisión anterior, del ${fLarga(a[0])}, ${dv===0?"no cambió el número de vigentes":`hay ${miles(Math.abs(dv))} ${dv>0?"vigentes más":"vigentes menos"}`}.`})():pr?(()=>{const dv=PD.vigentes-pr.v;return ` Al ${fLarga(pr.f)} había ${miles(pr.v)} vigentes, según el ${esc(fuenteR(pr).n.replace(/, pág\. \d+$/,""))}: ${dv===0?"la misma cifra que hoy":`hoy hay ${miles(Math.abs(dv))} ${dv>0?"más":"menos"}`}.`})():"";
@@ -1393,6 +1496,18 @@ function pintarReinfoUlt(){const PD=DT.padron,F=(PD.fotos||[]).filter(f=>f[0]<PD
   +`<p class="ult-rnota">El padrón no dice qué día se inscribió cada minero: por eso aquí no hay una lista de los últimos inscritos. <a href="#estReinfo" data-irr>Ver cómo cambió el REINFO año por año y por departamento</a></p>`;
  $("#ultNota").textContent="Fuente: padrón del REINFO del Ministerio de Energía y Minas y catastro minero del INGEMMET.";
  $("#ultMapa").textContent="Ver los derechos con mineros del REINFO en el mapa"}
+/* La barra y las tarjetas son lo mismo visto dos veces: mover una mueve la otra. También se pueden arrastrar las tarjetas */
+function barraUlt(){const s=$("#ultimos"),b=$("#ultBarra"),mx=s.scrollWidth-s.clientWidth,n=s.children.length;$("#ultBarraC").hidden=ULTI.tipo==="r"||mx<8;if(mx<8)return;
+ if(document.activeElement!==b||!b.matches(":active"))b.value=Math.round(s.scrollLeft/mx*1000);
+ b.style.setProperty("--w",Math.max(54,Math.round(b.clientWidth*s.clientWidth/s.scrollWidth))+"px");const c=s.firstElementChild.offsetWidth+12,i=Math.min(n,Math.floor((s.scrollLeft+c*.5)/c)+1),f=Math.min(n,Math.max(i,Math.round((s.scrollLeft+s.clientWidth)/c)));
+ const t=i===f?`${i} de ${n}`:`${i} a ${f} de ${n}`;$("#ultPos").textContent=`${t}. Arrastre la barra o las tarjetas.`;b.setAttribute("aria-valuetext",t)}
+function iniBarraUlt(){const s=$("#ultimos"),b=$("#ultBarra");let x0=null,s0=0,movio=false;
+ s.addEventListener("scroll",barraUlt,{passive:true});addEventListener("resize",barraUlt);
+ b.addEventListener("input",()=>{pausarUlt();s.classList.add("mueve");s.scrollLeft=b.value/1000*(s.scrollWidth-s.clientWidth)});b.addEventListener("change",()=>setTimeout(()=>s.classList.remove("mueve"),60));
+ s.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button)return;x0=e.clientX;s0=s.scrollLeft;movio=false});
+ addEventListener("pointermove",e=>{if(x0==null)return;const d=e.clientX-x0;if(!movio&&Math.abs(d)<6)return;movio=true;s.classList.add("arrastra");s.scrollLeft=s0-d});
+ addEventListener("pointerup",()=>{if(x0==null)return;x0=null;s.classList.remove("arrastra")});
+ s.addEventListener("dragstart",e=>e.preventDefault());addEventListener("click",e=>{if(movio&&s.contains(e.target)){e.stopPropagation();e.preventDefault()}movio=false},true)}
 function moverUlt(dir,solo){const s=$("#ultimos"),c=s.querySelector(".ult-t");if(!c)return;const paso=c.offsetWidth+12;
  if(solo&&s.scrollLeft+s.clientWidth>=s.scrollWidth-4){s.scrollTo({left:0,behavior:"smooth"});return}
  s.scrollBy({left:dir*paso,behavior:"smooth"})}
@@ -1893,7 +2008,7 @@ function cargarML(){if(window.maplibregl)return Promise.resolve();return ML3D_P?
  const s=document.createElement("script");s.src=ML3D.js;s.integrity=ML3D.sj;s.crossOrigin="anonymous";s.onload=()=>ok();s.onerror=()=>{ML3D_P=null;s.remove();mal(new Error("sin MapLibre"))};document.head.appendChild(s)})}
 const soporta3D=()=>{try{const c=document.createElement("canvas");return !!(c.getContext("webgl2")||c.getContext("webgl"))}catch(e){return false}};
 const deRef=ref=>{const[k,i]=ref.split(":");return k==="p"?P[+i]:k==="c"?C[+i]:k==="t"?KT[+i]:RF[+i]};
-const V3={m:null,giro:0,exa:1.5,calle:false};
+const V3={m:null,giro:0,exa:1.8,calle:false,nom:true,L:[],casa:null,ver:null,vuelo:null};
 const ESRI_SAT="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
 const DEM="https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png";
 function estilo3D(){return{version:8,sources:{
@@ -1905,35 +2020,36 @@ function estilo3D(){return{version:8,sources:{
   {id:"sombra",type:"hillshade",source:"dems",paint:{"hillshade-exaggeration":.3,"hillshade-shadow-color":"#000000","hillshade-highlight-color":"#ffffff"}}],
  terrain:{source:"dem",exaggeration:V3.exa}}}
 function geo3D(L,maxPol){const pol=[],pts=[];let np=0;
- L.forEach(x=>{const pr={k:x.k,ref:x.k+":"+x.i};const a=x.g?areaLL(x):null;
+ L.forEach(x=>{const pr={k:x.k,ref:x.k+":"+x.i,o:(x.i*7919+(x.k==="r"?311:0))%9973};const a=x.g?areaLL(x):null;
   if(a&&a.length>2&&np<maxPol){np++;const r=a.map(([y,lo])=>[lo,y]),f=r[0],u=r[r.length-1];if(f[0]!==u[0]||f[1]!==u[1])r.push(f);pol.push({type:"Feature",properties:pr,geometry:{type:"Polygon",coordinates:[r]}})}
   const[la,lo]=centroLL(x);if(la!=null&&!isNaN(la))pts.push({type:"Feature",properties:pr,geometry:{type:"Point",coordinates:[lo,la]}})});
  return{pol:{type:"FeatureCollection",features:pol},pts:{type:"FeatureCollection",features:pts}}}
 const COL3D=a=>["match",["get","k"],"p",a.p,"r",a.r,a.c];
 function msg3D(t){$("#v3dCarga").hidden=true;const e=$("#v3dMsg");e.hidden=!t;e.textContent=t||""}
 function girar3D(si){const b=$("#v3dGiro");cancelAnimationFrame(V3.giro);V3.giro=0;b.setAttribute("aria-pressed",String(!!si));if(!si||!V3.m)return;
- let t=performance.now();const f=a=>{if(!V3.m)return;V3.m.setBearing(V3.m.getBearing()+(a-t)*.006);t=a;V3.giro=requestAnimationFrame(f)};V3.giro=requestAnimationFrame(f)}
-function cerrar3D(){girar3D(false);$("#v3d").hidden=true;document.body.classList.remove("con-3d");if(V3.m){V3.m.remove();V3.m=null}}
+ let t=performance.now();const t0=t;const f=a=>{if(!V3.m)return;if(a-t0>6e4){girar3D(false);return}V3.m.setBearing(V3.m.getBearing()+(a-t)*.006);t=a;V3.giro=requestAnimationFrame(f)};V3.giro=requestAnimationFrame(f)}
+function cerrar3D(){pararVuelo();girar3D(false);$("#v3d").hidden=true;document.body.classList.remove("con-3d");if(V3.m){V3.m.remove();V3.m=null}}
 async function abrir3D({titulo,sub,L,centro,zoom,caja,foco,borde}){
  const o=$("#v3d");$("#v3dTit").innerHTML=`${esc(titulo)}<small>${sub}</small>`;o.hidden=false;document.body.classList.add("con-3d");msg3D("");$("#v3dCarga").hidden=false;
  const V=MB_VER,ley=[[L.some(x=>x.k==="p"),"Petitorio en trámite",COLOR.p],[L.some(x=>x.k==="c"||x.k==="t"),"Concesión con título",COLOR.c],[L.some(x=>x.k==="r"),"Derecho con mineros en el REINFO",COLOR.r]].filter(q=>q[0]);
- $("#v3dLey").innerHTML=(foco?`<div><i style="background:transparent;border-color:#fff;border-width:2.5px"></i>${esc(corta(foco.n,30))}</div>`:"")+ley.map(([,t,c])=>`<div><i style="background:${c}"></i>${t}</div>`).join("")+`<div style="color:#aab0ba">Arrastre con dos dedos o con el botón derecho para inclinar y girar.</div>`;
+ pararVuelo();V3.L=L;V3.casa=null;panel3D(L,foco);
  setTimeout(()=>$("#v3dCerrar").focus({preventScroll:true}),50);
  if(!soporta3D()){msg3D("Este navegador no puede dibujar mapas en 3D (necesita WebGL). Pruebe con Chrome, Edge o Firefox actualizados.");return}
  try{await cargarML()}catch(e){msg3D("La vista 3D necesita internet para cargar el relieve y la imagen de satélite. Revise su conexión e inténtelo de nuevo.");return}
  if(o.hidden)return;if(V3.m){V3.m.remove();V3.m=null}
- V3.calle=false;$("#v3dFondo").setAttribute("aria-pressed","false");$("#v3dFondo").textContent="Ver mapa de calles";$("#v3dExa").setAttribute("aria-pressed",String(V3.exa>1.5));
- const g=geo3D(L,6000),m=V3.m=new maplibregl.Map({container:"v3dMapa",style:estilo3D(),center:[centro[1],centro[0]],zoom:Math.max(3,zoom),pitch:0,bearing:0,maxPitch:82,attributionControl:{compact:true},fadeDuration:200});
+ V3.calle=false;$("#v3dFondo").setAttribute("aria-pressed","false");$("#v3dFondo").textContent="Ver mapa de calles";
+ const g=geo3D(L,6000),m=V3.m=new maplibregl.Map({container:"v3dMapa",style:estilo3D(),center:[centro[1],centro[0]],zoom:Math.max(3,zoom),pitch:0,bearing:0,maxPitch:82,minZoom:4,maxBounds:[[-96,-27],[-54,8]],attributionControl:{compact:true},fadeDuration:200});
  m.addControl(new maplibregl.NavigationControl({visualizePitch:true}),"top-right");m.addControl(new maplibregl.ScaleControl({unit:"metric"}),"bottom-right");
  m.on("error",e=>{if(e&&e.error&&/WebGL|context/i.test(String(e.error.message||"")))msg3D("No se pudo dibujar el mapa en 3D en este equipo.")});
- m.on("load",()=>{$("#v3dCarga").hidden=true;
+ m.on("load",()=>{$("#v3dCarga").hidden=true;try{m.setSky({"sky-color":"#5fa8e6","horizon-color":"#dcebf7","fog-color":"#c9d8e4","sky-horizon-blend":.7,"horizon-fog-blend":.6,"fog-ground-blend":.86})}catch(e){}
   const lin=Object.keys(DT.LD||{}).flatMap(i=>(limitesDep(+i)||[]).map(r=>r.map(([a,b])=>[b,a])));
   m.addSource("deps",{type:"geojson",data:{type:"Feature",properties:{},geometry:{type:"MultiLineString",coordinates:lin}}});
   m.addLayer({id:"deps",type:"line",source:"deps",paint:{"line-color":"#ffffff","line-opacity":.55,"line-width":1.2,"line-dasharray":[2,2]}});
   m.addSource("pol",{type:"geojson",data:g.pol});m.addSource("pts",{type:"geojson",data:g.pts});
-  m.addLayer({id:"d-relleno",type:"fill",source:"pol",minzoom:8,paint:{"fill-color":COL3D(COLOR),"fill-opacity":["interpolate",["linear"],["zoom"],8,.25,11,.34,14,.2]}});
+  m.addLayer({id:"d-relleno",type:"fill",source:"pol",minzoom:8,paint:{"fill-color":COL3D(COLOR),"fill-opacity":foco?["interpolate",["linear"],["zoom"],8,.24,12,.17,15,.1]:["interpolate",["linear"],["zoom"],8,.36,11,.34,14,.2]}});
   m.addLayer({id:"d-borde",type:"line",source:"pol",minzoom:8,paint:{"line-color":COL3D(CLARO),"line-width":["interpolate",["linear"],["zoom"],8,.6,13,2.6]}});
-  m.addLayer({id:"d-punto",type:"circle",source:"pts",maxzoom:11,paint:{"circle-color":COL3D(COLOR),"circle-radius":["interpolate",["linear"],["zoom"],3,1.6,6,2.4,10,5],"circle-stroke-color":"#ffffff","circle-stroke-width":["interpolate",["linear"],["zoom"],4,.3,10,1],"circle-opacity":.95,"circle-pitch-alignment":"map"}});
+  m.addLayer({id:"d-punto",type:"circle",source:"pts",maxzoom:11,layout:{"circle-sort-key":["get","o"]},paint:{"circle-color":COL3D(COLOR),"circle-radius":["interpolate",["linear"],["zoom"],3,1.6,6,2.4,10,5],"circle-stroke-color":"#ffffff","circle-stroke-width":["interpolate",["linear"],["zoom"],4,.3,10,1],"circle-opacity":.95,"circle-pitch-alignment":"map"}});
+  m.addSource("sel",{type:"geojson",data:{type:"FeatureCollection",features:[]}});m.addLayer({id:"sel-halo",type:"line",source:"sel",paint:{"line-color":"#000","line-width":9,"line-opacity":.5,"line-blur":3}});m.addLayer({id:"sel",type:"line",source:"sel",paint:{"line-color":"#fff","line-width":4}});filtrar3D();rotulos3D(m);
   if(foco&&foco.g){const r=areaLL(foco).map(([y,lo])=>[lo,y]);r.push(r[0]);m.addSource("foco",{type:"geojson",data:{type:"Feature",properties:{},geometry:{type:"Polygon",coordinates:[r]}}});
    m.addLayer({id:"foco-halo",type:"line",source:"foco",paint:{"line-color":"#000000","line-width":8,"line-opacity":.55,"line-blur":2}});
    m.addLayer({id:"foco-linea",type:"line",source:"foco",paint:{"line-color":"#ffffff","line-width":3.5}});
@@ -1941,28 +2057,63 @@ async function abrir3D({titulo,sub,L,centro,zoom,caja,foco,borde}){
   const dur=ANIMAR?3200:0;
   if(borde&&borde.length){m.addSource("borde",{type:"geojson",data:{type:"Feature",properties:{},geometry:{type:"MultiLineString",coordinates:borde.map(r=>r.map(([a,b])=>[b,a]))}}});
    m.addLayer({id:"borde-halo",type:"line",source:"borde",paint:{"line-color":"#000000","line-width":7,"line-opacity":.45,"line-blur":2}});m.addLayer({id:"borde",type:"line",source:"borde",paint:{"line-color":"#ffffff","line-width":2.6}})}
-  if(caja){const cam=m.cameraForBounds([[caja[1],caja[0]],[caja[3],caja[2]]],{padding:50})||{};m.easeTo({center:cam.center||m.getCenter(),zoom:Math.min(foco?14:13,(cam.zoom||zoom)+(foco?-1.3:.35)),pitch:64,bearing:-28,duration:dur})}else m.easeTo({pitch:62,bearing:-25,zoom:Math.max(3,zoom+.3),duration:dur});
+  m.once("moveend",()=>{if(V3.m===m)V3.casa={center:m.getCenter(),zoom:m.getZoom(),pitch:m.getPitch(),bearing:m.getBearing()}});
+  if(caja){const cam=m.cameraForBounds([[caja[1],caja[0]],[caja[3],caja[2]]],{padding:50})||{};const cc=cam.center||m.getCenter();m.easeTo({center:caja[2]-caja[0]>12?[cc.lng,cc.lat-1.6]:cc,zoom:Math.min(foco?14:13,(cam.zoom||zoom)+(foco?-1.3:caja[2]-caja[0]>12?.1:.35)),pitch:caja[2]-caja[0]>12?38:64,bearing:caja[2]-caja[0]>12?-14:-28,duration:dur})}else m.easeTo({pitch:62,bearing:-25,zoom:Math.max(3,zoom+.3),duration:dur});
   if(ANIMAR)m.once("moveend",()=>{if(V3.m===m)girar3D(true)})});
  const capas=["d-relleno","d-punto"];
- m.on("click",e=>{const f=m.queryRenderedFeatures(e.point,{layers:capas.filter(c=>m.getLayer(c))})[0];if(!f)return;const x=deRef(f.properties.ref);
+ m.on("click",e=>{const f=m.queryRenderedFeatures(e.point,{layers:capas.filter(c=>m.getLayer(c))})[0];if(!f)return;const x=deRef(f.properties.ref);pararVuelo();marca3D(x);
   new maplibregl.Popup({maxWidth:"300px"}).setLngLat(e.lngLat).setHTML(x.k==="r"?popupR(x):popupX(x)).addTo(m)});
  capas.forEach(c=>{m.on("mouseenter",c,()=>m.getCanvas().style.cursor="pointer");m.on("mouseleave",c,()=>m.getCanvas().style.cursor="")});
- ["mousedown","touchstart","wheel"].forEach(ev=>m.on(ev,()=>girar3D(false)))}
+ ["mousedown","touchstart","wheel"].forEach(ev=>m.on(ev,()=>{girar3D(false);if(V3.vuelo)clearTimeout(V3.vuelo.t)}))}
+/* Capitales de provincia (Wikidata, datos libres CC0): se dibujan como rótulos de pie para que se lean desde cualquier lado */
+const LUG3=[["Tingo María",-9.302,-76.003,0],["Lima",-12.06,-77.037,1],["Arequipa",-16.399,-71.537,1],["Cajamarca",-7.157,-78.517,1],["Abancay",-13.633,-72.883,1],["Pucallpa",-8.383,-74.55,1],["Piura",-5.201,-80.625,1],["Chiclayo",-6.772,-79.838,1],["Tacna",-18.056,-70.248,1],["Huancayo",-12.067,-75.217,1],["Cerro de Pasco",-10.686,-76.263,1],["Chachapoyas",-6.23,-77.87,1],["Huaraz",-9.533,-77.533,1],["Tumbes",-3.571,-80.46,1],["Cusco",-13.517,-71.979,1],["Iquitos",-3.733,-73.25,1],["Trujillo",-8.112,-79.029,1],["Puno",-15.843,-70.024,1],["Moyobamba",-6.033,-76.967,1],["Ayacucho",-13.163,-74.224,1],["Huánuco",-9.929,-76.24,1],["Puerto Maldonado",-12.6,-69.183,1],["Ica",-14.067,-75.733,1],["Huancavelica",-12.785,-74.971,1],["Moquegua",-17.2,-70.933,1],["Callao",-12.052,-77.139,1],["Jesús",-10.078,-76.631,0],["Pisco",-13.71,-76.203,0],["Huarmey",-10.069,-78.152,0],["Sullana",-4.904,-80.685,0],["Matucana",-11.845,-76.386,0],["Huaral",-11.501,-77.209,0],["Coracora",-15.017,-73.78,0],["Lambayeque",-6.7,-79.9,0],["Ayabaca",-4.64,-79.715,0],["Bagua Grande",-5.757,-78.445,0],["Bagua",-5.633,-78.533,0],["Chincheros",-13.518,-73.723,0],["Jauja",-11.775,-75.5,0],["Tarapoto",-6.483,-76.367,0],["Chincha Alta",-13.45,-76.133,0],["Huacho",-11.107,-77.605,0],["Oxapampa",-10.58,-75.4,0],["La Merced",-11.062,-75.335,0],["Carhuaz",-9.281,-77.646,0],["Chiquián",-10.151,-77.156,0],["Chulucanas",-5.109,-80.162,0],["San Pablo",-7.115,-78.822,0],["Jaén",-5.699,-78.801,0],["Nazca",-14.829,-74.944,0],["La Oroya",-11.533,-75.9,0],["Tarma",-11.417,-75.683,0],["Yauyos",-12.459,-75.907,0],["San Vicente de Cañete",-13.078,-76.387,0],["Iñapari",-10.945,-69.577,0],["Santo Tomás",-14.45,-72.082,0],["Huanta",-12.94,-74.248,0],["Urubamba",-13.304,-72.117,0],["Huancabamba",-5.239,-79.451,0],["Chacas",-9.162,-77.366,0],["Aplao",-16.083,-72.5,0],["Vilcashuamán",-13.653,-73.954,0],["Lámud",-6.139,-77.952,0],["Quillabamba",-12.863,-72.693,0],["Barranca",-10.754,-77.761,0],["Tarata",-17.474,-70.031,0],["Cajatambo",-10.473,-76.994,0],["Palpa",-14.534,-75.185,0],["Junín",-11.15,-75.983,0],["Aguaytía",-9.037,-75.507,0],["San Miguel",-13.013,-73.981,0],["Zarumilla",-3.501,-80.272,0],["Chota",-6.561,-78.649,0],["Paucartambo",-13.316,-71.592,0],["Locumba",-17.614,-70.763,0],["Otuzco",-7.902,-78.566,0],["Satipo",-11.254,-74.637,0],["Casma",-9.474,-78.311,0],["Mendoza",-6.394,-77.486,0],["Aija",-9.767,-77.633,0],["Llamellín",-9.101,-77.017,0],["Ambo",-10.131,-76.205,0],["Zorritos",-3.681,-80.68,0],["Corongo",-8.57,-77.898,0],["San Luis",-9.091,-77.327,0],["Canta",-11.467,-76.624,0],["Celendín",-6.866,-78.145,0],["Oyón",-10.668,-76.772,0],["Ascope",-7.714,-79.108,0],["Saposoa",-6.936,-76.772,0],["Bolívar",-7.154,-77.701,0],["Picota",-6.921,-76.33,0],["Huaytará",-13.604,-75.353,0],["Chupaca",-12.062,-75.287,0],["Jumbilla",-5.904,-77.798,0],["Cajabamba",-7.624,-78.046,0],["Huacrachuco",-8.607,-77.149,0],["Puerto Esperanza",-9.799,-70.753,0],["Santa María de Nieva",-4.593,-77.864,0],["Churcampa",-12.723,-74.421,0],["San Marcos",-7.335,-78.17,0],["Sicuani",-14.269,-71.226,0],["Concepción",-11.919,-75.313,0],["Yurimaguas",-5.9,-76.083,0],["Andahuaylas",-13.658,-73.383,0],["Chimbote",-9.075,-78.594,0],["La Unión",-9.818,-76.801,0],["Juliaca",-15.491,-70.127,0],["Tambobamba",-13.946,-72.175,0],["Antabamba",-14.365,-72.878,0],["Chalhuanca",-14.295,-73.244,0],["Chuquibambilla",-14.105,-72.708,0],["Yungay",-9.139,-77.744,0],["Moho",-15.361,-69.5,0],["Huancapi",-13.75,-74.064,0],["Caravelí",-15.773,-73.366,0],["Ilo",-17.649,-71.331,0],["San Pedro de Lloc",-7.427,-79.504,0],["Paita",-5.085,-81.114,0],["Camaná",-16.624,-72.711,0],["Caraz",-9.048,-77.811,0],["Huamachuco",-7.812,-78.049,0],["Recuay",-9.722,-77.456,0],["Ferreñafe",-6.639,-79.788,0],["Yunguyo",-16.244,-69.093,0],["Chivay",-15.633,-71.6,0],["Mollendo",-17.017,-72.017,0],["Acomayo",-13.917,-71.681,0],["Juli",-16.212,-69.46,0],["Cotahuasi",-15.213,-72.888,0],["Huancané",-15.202,-69.761,0],["Azángaro",-14.91,-70.197,0],["Lampa",-15.364,-70.366,0],["Juanjuí",-7.18,-76.726,0],["Pampas",-12.399,-74.867,0],["Pausa",-15.28,-73.346,0],["Puquio",-14.694,-74.124,0],["Querobamba",-14.012,-73.839,0],["Chepén",-7.227,-79.43,0],["Urcos",-13.686,-71.623,0],["Yanaoca",-14.218,-71.432,0],["Paruro",-13.763,-71.849,0],["Sihuas",-8.558,-77.626,0],["Lamas",-6.422,-76.516,0],["Cabana",-8.396,-78.016,0],["Chuquibamba",-15.839,-72.651,0],["Nauta",-4.508,-73.583,0],["Ocros",-10.404,-77.396,0],["Caballococha",-3.906,-70.516,0],["San Lorenzo",-4.831,-76.554,0],["Contamana",-7.349,-75.009,0],["Piscobamba",-8.883,-77.35,0],["Huari",-9.347,-77.171,0],["Pomabamba",-8.82,-77.461,0],["Atalaya",-10.733,-73.75,0],["Omate",-16.674,-70.97,0],["Panao",-9.901,-75.998,0],["Contumazá",-7.367,-78.805,0],["Cascas",-7.48,-78.818,0],["Tocache",-8.189,-76.51,0],["Bellavista",-7.067,-76.585,0],["Julcán",-8.05,-78.5,0],["Lircay",-12.99,-74.72,0],["Rioja",-6.063,-77.168,0],["Chavinillo",-9.859,-76.608,0],["Santiago de Chuco",-8.15,-78.178,0],["Tayabamba",-8.277,-77.296,0],["Yanahuanca",-10.491,-76.514,0],["Requena",-5.057,-73.852,0],["Huacaybamba",-9.038,-76.953,0],["Cangallo",-13.629,-74.144,0],["Ayaviri",-14.882,-70.59,0],["Putina",-14.914,-69.874,0],["Sandia",-14.233,-69.433,0],["Calca",-13.322,-71.954,0],["Candarave",-17.271,-70.252,0],["Virú",-8.414,-78.752,0],["Llata",-9.55,-76.817,0],["Acobamba",-12.841,-74.571,0],["Sancos",-13.767,-74.317,0],["Yauri",-14.801,-71.428,0],["Macusani",-14.069,-70.431,0],["Ilave",-16.087,-69.635,0],["Castrovirreyna",-13.278,-75.316,0],["Cutervo",-6.381,-78.818,0],["Anta",-13.471,-72.148,0],["Bambamarca",-6.68,-78.519,0],["Puerto Inca",-9.379,-74.964,0],["San Miguel de Pallaques",-7.001,-78.849,0],["San Ignacio de la Frontera",-5.145,-79.002,0],["San José de Sisa",-6.614,-76.694,0],["Santa Cruz de Succhubamba",-6.626,-78.944,0],["Talara",-4.583,-81.267,0],["Sechura",-5.558,-80.822,0],["Salvación",-12.836,-71.361,0],["San Antonio del Estecho",-2.453,-72.67,0]];
+function rotulos3D(m){const F=[];LUG3.forEach(([n,y,x,g],i)=>{const c=document.createElement("canvas"),q=c.getContext("2d"),t=g?30:24,f=`${g?700:600} ${t}px "Segoe UI",Arial,sans-serif`;q.font=f;c.width=Math.ceil(q.measureText(n).width)+44;c.height=t+18;q.font=f;q.textBaseline="middle";q.lineJoin="round";q.beginPath();q.arc(14,c.height/2,g?8:6,0,7);q.fillStyle="#fff";q.fill();q.lineWidth=3;q.strokeStyle="#000";q.stroke();q.lineWidth=7;q.strokeStyle="rgba(0,0,0,.85)";q.strokeText(n,30,c.height/2);q.fillStyle="#fff";q.fillText(n,30,c.height/2);
+ m.addImage("lug"+i,q.getImageData(0,0,c.width,c.height),{pixelRatio:2});F.push({type:"Feature",properties:{im:"lug"+i,g,o:g?0:1},geometry:{type:"Point",coordinates:[x,y]}})});
+ m.addSource("lug",{type:"geojson",data:{type:"FeatureCollection",features:F}});const lay={"icon-image":["get","im"],"icon-anchor":"left","icon-offset":[-14,0],"symbol-sort-key":["get","o"],"icon-padding":6,visibility:V3.nom?"visible":"none"};
+ m.addLayer({id:"nom",type:"symbol",source:"lug",minzoom:6.8,filter:["==",["get","g"],0],layout:lay});m.addLayer({id:"nom-g",type:"symbol",source:"lug",filter:["==",["get","g"],1],layout:lay})}
+/* Panel del 3D: cada capa se prende y se apaga; el relieve se exagera con una barra */
+const TIPO3={p:["Petitorios en trámite",COLOR.p],c:["Concesiones con título",COLOR.c],r:["Mineros en el REINFO",COLOR.r]},G3=k=>k==="t"?"c":k;
+function panel3D(L,foco){const n={p:0,c:0,r:0};L.forEach(x=>n[G3(x.k)]++);V3.ver={p:true,c:true,r:true};
+ $("#v3dLey").innerHTML=`<details${innerWidth>760?" open":""}><summary>Qué se ve</summary><div class="cu">${foco?`<div><i style="background:transparent;border-color:#fff;border-width:2.5px"></i>${esc(corta(foco.n,30))}</div>`:""}${["p","c","r"].filter(k=>n[k]).map(k=>`<label><input type="checkbox" data-c3="${k}" checked><i style="background:${TIPO3[k][1]}"></i>${TIPO3[k][0]}<b>${miles(n[k])}</b></label>`).join("")}<label><input type="checkbox" id="v3dNom"${V3.nom?" checked":""}>Nombres de ciudades</label><div class="rel"><label for="v3dExa">Altura del relieve <b id="v3dExaT"></b></label><input type="range" id="v3dExa" min="1" max="4" step="0.2" value="${V3.exa}"></div></div></details>`;textoExa();
+ const d=$("#v3dDep");d.innerHTML=`<option value="">Todo el Perú</option>`+DT.deps.map((q,i)=>[q,i]).sort((a,b)=>a[0].localeCompare(b[0],"es")).map(([q,i])=>`<option value="${i}">${esc(q)}</option>`).join("");d.value=V3.dep==null?"":String(V3.dep);if(foco)d.insertAdjacentHTML("afterbegin",`<option value="x" selected>Elija un departamento</option>`)}
+const textoExa=()=>{const e=$("#v3dExaT");if(e)e.textContent=V3.exa<=1?"real":`${dec(V3.exa)} veces`};
+function filtrar3D(){const m=V3.m;if(!m||!m.getLayer("d-punto"))return;const ks=[...(V3.ver.p?["p"]:[]),...(V3.ver.c?["c","t"]:[]),...(V3.ver.r?["r"]:[])];["d-relleno","d-borde","d-punto"].forEach(c=>m.setFilter(c,["in",["get","k"],["literal",ks]]))}
+function marca3D(x){const m=V3.m;if(!m||!m.getSource("sel"))return;const a=x&&x.g?areaLL(x).map(([y,l])=>[l,y]):null;m.getSource("sel").setData({type:"FeatureCollection",features:a?[{type:"Feature",properties:{},geometry:{type:"Polygon",coordinates:[[...a,a[0]]]}}]:[]})}
+$("#v3dLey").addEventListener("input",e=>{const c=e.target.dataset.c3;if(c){V3.ver[c]=e.target.checked;filtrar3D()}
+ else if(e.target.id==="v3dNom"){V3.nom=e.target.checked;["nom","nom-g"].forEach(k=>{if(V3.m&&V3.m.getLayer(k))V3.m.setLayoutProperty(k,"visibility",V3.nom?"visible":"none")})}
+ else if(e.target.id==="v3dExa"){V3.exa=+e.target.value;textoExa();if(V3.m&&V3.m.getSource("dem"))V3.m.setTerrain({source:"dem",exaggeration:V3.exa})}});
+$("#v3dMan").addEventListener("click",e=>{const b=e.target.closest("[data-cam]"),m=V3.m;if(!b||!m)return;girar3D(false);const o={duration:ANIMAR?600:0},k=b.dataset.cam;
+ if(k==="casa"){pararVuelo();marca3D(null);if(V3.casa)m.easeTo({...V3.casa,duration:ANIMAR?1200:0});return}
+ if(k==="izq")o.bearing=m.getBearing()+30;if(k==="der")o.bearing=m.getBearing()-30;if(k==="sube")o.pitch=Math.max(0,m.getPitch()-16);if(k==="baja")o.pitch=Math.min(80,m.getPitch()+16);m.easeTo(o)});
+/* Cambiar de departamento sin salir del 3D: reúne sus derechos y vuelve a dibujar */
+$("#v3dDep").addEventListener("change",e=>{const v=e.target.value;if(v==="x")return;abrir3DDep(v===""?null:+v)});
+async function abrir3DDep(dep){$("#v3dCarga").hidden=false;if(RESTO.p)await RESTO.p;if(GEO.p)await GEO.p;const lim=dep!=null?limitesDep(dep):null,de=x=>dep==null||x.dk.includes(dep),L=[...P.filter(p=>!p.tit&&de(p)),...C.filter(de),...KT.filter(de),...RF.filter(r=>!lim||(r["_d"+dep]??=enDep(r,lim)))].filter(x=>centroLL(x)[0]!=null);
+ let caja=[-18.4,-81.4,0,-68.6];if(lim){let s=90,n=-90,w=180,e=-180;lim.forEach(a=>a.forEach(([y,x])=>{s=Math.min(s,y);n=Math.max(n,y);w=Math.min(w,x);e=Math.max(e,x)}));caja=[s,w,n,e]}
+ V3.dep=dep;return abrir3D({titulo:`${dep!=null?depNom(dep):"El Perú"} en 3D`,sub:`${plural(L.length,"derecho","derechos")} sobre el relieve real. Acérquese para ver la forma de cada área.`,L,centro:[(caja[0]+caja[2])/2,(caja[1]+caja[3])/2],zoom:5,caja,borde:lim})}
+/* Recorrido: vuela por las áreas más grandes de las capas prendidas, separadas entre sí */
+const ha3=x=>x.hn||x.gha||0;
+function paradas3D(){const o=[],a=V3.L.filter(x=>x.g&&V3.ver[G3(x.k)]&&centroLL(x)[0]!=null).sort((p,q)=>ha3(q)-ha3(p));for(const sep of[.25,.06,.01]){for(const x of a){if(o.length>=6)break;const[y,l]=centroLL(x);if(!o.includes(x)&&o.every(q=>{const[y2,l2]=centroLL(q);return Math.hypot(y-y2,l-l2)>sep}))o.push(x)}if(o.length>=6)break}return o}
+function volar3D(){if(V3.vuelo){pararVuelo();return}if(!V3.m)return;const L=paradas3D();if(!L.length){$("#v3dVuelo").hidden=false;$("#v3dVuelo").innerHTML=`<div>No hay áreas dibujadas para recorrer. Prenda una capa.</div><button type="button" data-vu="fin">Cerrar</button>`;return}V3.vuelo={L,i:0,t:null};$("#v3dVolar").setAttribute("aria-pressed","true");parada3D(0)}
+function parada3D(i){const v=V3.vuelo,m=V3.m;if(!v||!m)return;clearTimeout(v.t);girar3D(false);v.i=(i+v.L.length)%v.L.length;const x=v.L[v.i],[s,w,n,e]=cajaP(x),cam=m.cameraForBounds([[w,s],[e,n]],{padding:120})||{};marca3D(x);
+ $("#v3dVuelo").hidden=false;$("#v3dVuelo").innerHTML=`<div><b>${esc(x.n)}</b>${v.i+1} de ${v.L.length} · ${x.k==="p"?"Petitorio en trámite":x.k==="r"?"Derecho con mineros del REINFO":"Concesión con título"}${ha3(x)?` · ${miles(ha3(x))}${NB}ha`:""}${x.dk&&x.dk.length?` · ${esc(x.dk.map(depNom).join(" / "))}`:""}</div>${x.k==="r"?"":`<button type="button" data-ficha="${x.k}:${x.i}">Ver ficha</button>`}<button type="button" data-vu="-1" aria-label="Anterior">‹</button><button type="button" data-vu="1" aria-label="Siguiente">›</button><button type="button" data-vu="fin">Terminar</button>`;
+ m.flyTo({center:cam.center||centroLL(x).slice().reverse(),zoom:Math.max(8.5,Math.min(13,(cam.zoom||11)-.4)),pitch:66,bearing:(v.i*55)%360-40,duration:ANIMAR?4500:0,essential:true});if(ANIMAR)v.t=setTimeout(()=>parada3D(v.i+1),10500)}
+function pararVuelo(){if(V3.vuelo)clearTimeout(V3.vuelo.t);V3.vuelo=null;$("#v3dVuelo").hidden=true;$("#v3dVolar").setAttribute("aria-pressed","false")}
+$("#v3dVolar").addEventListener("click",volar3D);
+$("#v3dVuelo").addEventListener("click",e=>{const b=e.target.closest("[data-vu]");if(!b){if(V3.vuelo)clearTimeout(V3.vuelo.t);return}b.dataset.vu==="fin"?pararVuelo():parada3D(V3.vuelo.i+ +b.dataset.vu)});
 /* Desde el mapa: lo que se ve en la parte del mapa que está en pantalla, con las mismas capas y la misma línea de tiempo */
 function abrir3DMapa(){if(!MB)return;const V=MB_VER,dep=BUS.dep!==""?+BUS.dep:null,lim=dep!=null?limitesDep(dep):null,bb=MB.getBounds().pad(.3),con=(MB_DATOS&&MB_DATOS.con)||[],L=[];
  con.forEach(x=>{if((x.k==="p"?V.p:V.c)&&enTiempo(x)&&bb.contains(centroLL(x)))L.push(x)});
  if(V.t)KT.forEach(x=>{if((dep==null||x.dk.includes(dep))&&enTiempo(x)&&bb.contains(centroLL(x)))L.push(x)});
  if(V.r&&tiempoTodo())RF.forEach(r=>{if(bb.contains(centroLL(r))&&(!lim||(r["_d"+dep]??=enDep(r,lim))))L.push(r)});
- const c=MB.getCenter(),z=MB.getZoom(),lugar=dep!=null?depNom(dep):"esta parte del mapa";
+ V3.dep=dep;const c=MB.getCenter(),z=MB.getZoom(),lugar=dep!=null?depNom(dep):"esta parte del mapa";
  let caja=null;if(lim){let s=90,n=-90,w=180,e=-180;lim.forEach(an=>an.forEach(([y,x])=>{if(y<s)s=y;if(y>n)n=y;if(x<w)w=x;if(x>e)e=x}));caja=z<8?[s,w,n,e]:null}
  abrir3D({titulo:`${dep!=null?depNom(dep):"El mapa"} en 3D`,sub:`${plural(L.length,"derecho","derechos")} de ${esc(lugar)} sobre el relieve real${textoTiempo()?" · "+esc(textoTiempo()):""}. Acérquese para ver la forma de cada área.`,L,centro:[c.lat,c.lng],zoom:z-1,caja,borde:lim})}
 /* Desde la ficha: el área elegida y lo que la rodea, con un vuelo que da la vuelta alrededor */
 function abrir3DFicha(x){if(!x||!x.g)return;const[s,w,n,e]=cajaP(x),dy=Math.max(.02,(n-s)*1.5),dx=Math.max(.02,(e-w)*1.5),L=[x];
- for(const q of [...P,...C,...KT,...RF]){if(q===x||!q.g)continue;const[s2,w2,n2,e2]=cajaP(q);if(s2<n+dy&&n2>s-dy&&w2<e+dx&&e2>w-dx)L.push(q);if(L.length>600)break}
- const c=centroLL(x);abrir3D({titulo:x.n,sub:`${x.k==="p"?"Petitorio en trámite":"Concesión con título"} · código ${esc(x.c)} · con ${plural(L.length-1,"derecho vecino","derechos vecinos")} alrededor`,L,centro:c,zoom:8,caja:[s,w,n,e],foco:x})}
+ for(const q of [...P.filter(p=>!p.tit),...C,...KT,...RF]){if(q===x||!q.g||(q.mismo&&q.mismo===x.mismo))continue;const[s2,w2,n2,e2]=cajaP(q);if(s2<n+dy&&n2>s-dy&&w2<e+dx&&e2>w-dx)L.push(q);if(L.length>600)break}
+ V3.dep=null;const c=centroLL(x);abrir3D({titulo:x.n,sub:`${x.k==="p"?"Petitorio en trámite":"Concesión con título"} · código ${esc(x.c)} · con ${plural(L.length-1,"derecho vecino","derechos vecinos")} alrededor`,L,centro:c,zoom:8,caja:[s,w,n,e],foco:x})}
 $("#v3dCerrar").addEventListener("click",cerrar3D);
 $("#v3dGiro").addEventListener("click",()=>girar3D($("#v3dGiro").getAttribute("aria-pressed")!=="true"));
-$("#v3dExa").addEventListener("click",()=>{V3.exa=V3.exa>1.5?1.5:3;$("#v3dExa").setAttribute("aria-pressed",String(V3.exa>1.5));if(V3.m)V3.m.setTerrain({source:"dem",exaggeration:V3.exa})});
 $("#v3dFondo").addEventListener("click",()=>{if(!V3.m)return;V3.calle=!V3.calle;V3.m.setLayoutProperty("osm","visibility",V3.calle?"visible":"none");V3.m.setLayoutProperty("sat","visibility",V3.calle?"none":"visible");
  $("#v3dFondo").setAttribute("aria-pressed",String(V3.calle));$("#v3dFondo").textContent=V3.calle?"Ver satélite":"Ver mapa de calles"});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#v3d").hidden&&!modal.classList.contains("ver")&&!ficha.classList.contains("ver"))cerrar3D()});
@@ -2613,6 +2764,79 @@ function pintarComparador(){const D=CMP.L.map(datosCmp);CMP.D=D;
   <div class="envoltura"><table class="cmp-t">${cab}<tbody>${fila("Petitorios en los últimos doce meses",d=>`<b>${miles(d.n12)}</b><small>${miles(d.n0)} en los doce anteriores</small>`)}${fila("Petitorios desde 2013",d=>`<b>${miles(d.tot)}</b><small>Del ${fCorta(d.f0)} al ${fCorta(d.f1)}</small>`)}${fila("Hectáreas pedidas desde 2013",d=>`<b>${miles(d.ha)}</b><small>${d.prom!=null?`${miles(d.prom)}${NB}ha por petitorio, en promedio`:"Áreas no legibles"}</small>`)}${fila("Ya tienen título",d=>`<b>${miles(d.tit)}</b><small>${pct(d.tit,d.tot)}${NB}% de sus petitorios</small>`)}${fila("En comunidades campesinas o nativas",d=>`<b>${miles(d.com)}</b><small>${pct(d.com,d.tot)}${NB}% de sus petitorios</small>`)}${fila("Departamentos",d=>`<b>${miles(d.dep.size)}</b><small>${esc(JUNTO([...d.dep].sort((a,b)=>b[1]-a[1]).map(q=>depNom(q[0]))))}</small>`)}${fila("Sus áreas",d=>`<button class="btn sec chico" type="button" data-vmapa="${esc(d.k)}">Ver en el mapa</button>`)}</tbody></table></div></div>
  <div class="tarj graf" id="g-rempresas" style="margin-bottom:14px"><div class="graf-cab"><h3>Petitorios por año de cada empresa</h3><button class="btn sec chico dl" type="button" data-png="rempresas" aria-label="Descargar el gráfico como imagen">${ICO.dl}PNG</button></div><p class="idea">${D.map((d,i)=>`${esc(corta(d.n,34))} (${["rojo","azul","ámbar","negro"][i]})`).join(", ")}. La línea se corta en 2018 y 2019, años sin avisos en la página.</p><p class="rad-ley" style="margin:0 0 8px">${ley}</p><div class="rueda"><svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Petitorios por año de cada empresa" font-family="Segoe UI,Arial,sans-serif">${g}</svg></div><div class="fuente">* ${y1} hasta el ${fCorta(ULT)}. ${FUENTE}</div></div>
  <div class="tarj cmp-caja"><h3>Dónde pide cada una</h3><div class="envoltura"><table class="cmp-t deps">${cab}<tbody>${deps.map(([k])=>`<tr><th scope="row">${esc(depNom(k))}</th>${D.map((d,i)=>{const v=d.dep.get(k)||0;return `<td><b>${v?miles(v):"–"}</b>${v?`<i class="br" style="--c:${CMP_C[i]};--w:${(v/md*100).toFixed(1)}%"></i>`:""}</td>`}).join("")}</tr>`).join("")}</tbody></table></div><p class="nota">Petitorios desde 2013. Uno que abarca dos departamentos se cuenta en los dos. «Ya tienen título» se busca por el código en las listas del Diario Oficial El Peruano y en el catastro del INGEMMET. Los avisos no dicen qué sustancia se busca; por eso no se compara.</p></div>`}
+/* ====================================================================== CÓMO NACE UNA CONCESIÓN
+   Escena dibujada (no es un lugar real) donde el usuario arma un petitorio de cuadros de 100 ha y lo ve pasar por el trámite.
+   Fuentes: Reglamento de Procedimientos Mineros (D. S. 020-2020-EM), arts. 31, 33, 35, 37, 38, 111 y 112; guía del INGEMMET en gob.pe.
+   Abajo, un caso real de una empresa con las fechas de sus propios avisos. */
+const GU={paso:0,sel:new Set(["2,2","3,2","2,3","3,3"]),vec:new Set(["5,1","6,1","5,2","6,2","5,3"]),per:new Set(),foco:"3,3",t:null,caso:null,NX:7,NY:6,visto:false};
+const GU_N=["El petitorio","El aviso","La revisión","La concesión","Los permisos","El REINFO"];
+const guXY=(i,j,z=0)=>[304+(i-j)*43,96+(i+j)*21+z],guP=(L)=>L.map(q=>q.map(n=>n.toFixed(1)).join(",")).join(" "),guCel=(i,j,z)=>guP([guXY(i,j,z),guXY(i+1,j,z),guXY(i+1,j+1,z),guXY(i,j+1,z)]);
+function guLados(z1,z2,cl){const{NX,NY}=GU;return `<polygon class="${cl}" points="${guP([guXY(0,NY,z1),guXY(NX,NY,z1),guXY(NX,NY,z2),guXY(0,NY,z2)])}"/><polygon class="${cl}" style="filter:brightness(.78)" points="${guP([guXY(NX,NY,z1),guXY(NX,0,z1),guXY(NX,0,z2),guXY(NX,NY,z2)])}"/>`}
+function dibGuia(){const{NX,NY}=GU,c=[],m=[];for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){c.push(`<polygon class="gu-c" data-q="${i},${j}" points="${guCel(i,j)}"/>`);m.push(`<polygon class="gu-min" data-m="${i},${j}" points="${guCel(i,j,14)}" visibility="hidden"/>`)}
+ const cerro=(i,j,h,w=34)=>{const[x,y]=guXY(i+.5,j+.5);return `<path d="M${x-w} ${y+7}L${x-4} ${y-h}L${x+w} ${y+7}Q${x} ${y+17} ${x-w} ${y+7}Z" fill="#5b6a43"/><path d="M${x-4} ${y-h}L${x+w} ${y+7}Q${x+10} ${y+15} ${x+2} ${y+11}Z" fill="#46532f"/><path d="M${x-4} ${y-h}l-8 14 7-3 5 5 7-4z" fill="#f4f4f4"/>`},
+  arbol=(i,j)=>{const[x,y]=guXY(i,j);return `<path d="M${x} ${y-20}l8 17h-16z" fill="#2f5d34"/><rect x="${x-1.5}" y="${y-4}" width="3" height="6" fill="#4b3623"/>`},casa=(i,j)=>{const[x,y]=guXY(i,j);return `<path d="M${x-13} ${y-10}l13 6v13l-13-6z" fill="#e9dcc9"/><path d="M${x} ${y-4}l13-6v13l-13 6z" fill="#cdbba2"/><path d="M${x-15} ${y-10}l9-12 13-1 8 12-15 7z" fill="#b5382c"/>`},
+  min=(i,j)=>{const[x,y]=guXY(i+.5,j+.5);return `<g transform-origin="${x} ${y}"><circle cx="${x}" cy="${y-22}" r="7.5" fill="#f1c9a5"/><path d="M${x-9} ${y-23}a9 9 0 0118 0z" fill="#ffd400"/><path d="M${x-9} ${y+4}q0-17 9-17t9 17z" fill="#c02cff"/><path d="M${x+7} ${y-5}l14-15M${x+13} ${y-23}q9 0 12 9" stroke="#eee" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>`};
+ const[lx,ly]=guXY(0,NY,14);
+ $("#guEsc").innerHTML=`<svg viewBox="0 0 640 470" role="application" tabindex="0" aria-label="Terreno dividido en cuadros de 100 hectáreas. Use las flechas para moverse y la barra espaciadora para pedir o soltar un cuadro.">
+  <g class="gu-sub">${guLados(14,58,"gu-l1")}${guLados(58,92,"gu-l2")}<polygon class="gu-top" points="${guP([guXY(0,0,14),guXY(NX,0,14),guXY(NX,NY,14),guXY(0,NY,14)])}"/>${m.join("")}<path class="gu-veta" d="M${lx+20} ${ly+38}q50 6 90 34t120 20"/></g>
+  <g class="gu-sup">${guLados(0,14,"gu-lad")}<g id="guCel">${c.join("")}</g><g pointer-events="none">${cerro(0,0,52)}${cerro(1.1,.1,38,28)}${cerro(0,1.2,34,26)}${arbol(1.4,4.6)}${arbol(1.9,5.1)}${arbol(.9,5.2)}${arbol(4.6,.6)}${casa(5.4,4.7)}${arbol(6.2,5.1)}</g>
+   <g class="gu-g gu-rf">${min(5,1)}${min(6,2)}${min(1,3)}</g></g>
+  <g class="gu-g gu-rot"><g font-size="14" font-weight="700"><rect x="14" y="40" width="196" height="46" rx="9" fill="#fff"/><text x="26" y="59" fill="#262626">El terreno</text><text x="26" y="77" fill="#595959" font-weight="400" font-size="12.5">tiene su propio dueño</text><rect x="430" y="394" width="196" height="46" rx="9" fill="#00b050"/><text x="442" y="413" fill="#fff">La concesión</text><text x="442" y="431" fill="#fff" font-weight="400" font-size="12.5">son los minerales de abajo</text></g></g>
+  <g class="gu-g gu-diario"><rect x="26" y="24" width="190" height="168" rx="4" fill="#fbf8f1" stroke="#d8d0be"/><text x="121" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#262626">Diario Oficial El Peruano</text><path d="M38 54h166" stroke="#262626"/><text x="38" y="72" font-size="11" font-weight="700" fill="#c00000">AVISO DE PETITORIO MINERO</text><g fill="#cfc8b8"><rect x="38" y="82" width="76" height="5"/><rect x="38" y="93" width="70" height="5"/><rect x="38" y="104" width="76" height="5"/><rect x="38" y="115" width="58" height="5"/><rect x="38" y="164" width="166" height="5"/><rect x="38" y="175" width="120" height="5"/></g><g id="guMini"></g><text x="38" y="150" font-size="11.5" font-weight="600" fill="#262626" id="guMiniT"></text></g>
+  <g class="gu-g gu-lupa"><g><circle cx="270" cy="190" r="44" fill="rgba(255,255,255,.14)" stroke="#fff" stroke-width="6"/><path d="M302 222l38 40" stroke="#fff" stroke-width="11" stroke-linecap="round"/></g></g>
+  <g class="gu-g gu-sello"><circle cx="540" cy="76" r="52" fill="#fff"/><circle cx="540" cy="76" r="45" fill="none" stroke="#00803a" stroke-width="3"/><path d="M520 74l14 14 27-29" fill="none" stroke="#00803a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><text x="540" y="112" text-anchor="middle" font-size="12" font-weight="800" fill="#00803a">TÍTULO</text></g></svg>`}
+const guChoca=()=>[...GU.sel].filter(q=>GU.vec.has(q)),guLibre=()=>[...GU.sel].filter(q=>!GU.vec.has(q)),guCu=n=>plural(n,"cuadro","cuadros");
+function guUnidos(S){const L=[...S];if(!L.length)return true;const v=new Set([L[0]]),p=[L[0]];while(p.length){const[i,j]=p.pop().split(",").map(Number);for(const q of[`${i+1},${j}`,`${i-1},${j}`,`${i},${j+1}`,`${i},${j-1}`])if(S.has(q)&&!v.has(q)){v.add(q);p.push(q)}}return v.size===S.size}
+function guToca(q){if(GU.paso!==0)return;const S=new Set(GU.sel);let m="";if(S.has(q)){S.delete(q);if(!S.size)m="Un petitorio necesita al menos un cuadro.";else if(!guUnidos(S))m="No puede quitar ese: los cuadros deben tocarse por un lado."}
+ else{S.add(q);if(S.size>10)m="Un petitorio suele pedir hasta 1 000 ha: diez cuadros. Suelte uno para pedir otro.";else if(!guUnidos(S))m="Ese cuadro no toca a los suyos: deben tocarse por un lado."}
+ if(m){pintarGuia(m);return}GU.sel=S;pintarGuia()}
+function pintarGuia(aviso){const p=GU.paso,ch=guChoca(),li=guLibre(),n=GU.sel.size;$("#guCaja").dataset.paso=p;
+ $$("#guPasos button").forEach((b,i)=>{b.setAttribute("aria-selected",String(i===p));b.tabIndex=i===p?0:-1;b.classList.toggle("hecho",i<p&&i<5)});$$("#guPan>div").forEach((d,i)=>{d.classList.toggle("ver",i===p);d.setAttribute("aria-hidden",String(i!==p))});
+ $$("#guCel .gu-c").forEach(e=>{const q=e.dataset.q,s=GU.sel.has(q),v=GU.vec.has(q);e.classList.toggle("sel",p<3&&s&&!(p===2&&v));e.classList.toggle("choca",p===2&&s&&v);e.classList.toggle("tit",(p===3||p===5)&&s&&!v);e.classList.toggle("vec",v&&!(s&&p<3));e.classList.toggle("foco",p===0&&GU.foco===q&&document.activeElement===$("#guEsc svg"))});
+ $$("#guEsc [data-m]").forEach(e=>e.setAttribute("visibility",li.includes(e.dataset.m)?"visible":"hidden"));
+ const xs=[...GU.sel].map(q=>q.split(",").map(Number)),x0=Math.min(...xs.map(q=>q[0])),y0=Math.min(...xs.map(q=>q[1])),t=Math.min(16,76/Math.max(1,...xs.map(q=>q[0]-x0+1)),56/Math.max(1,...xs.map(q=>q[1]-y0+1)));$("#guMini").innerHTML=xs.map(([i,j])=>`<rect x="${126+(i-x0)*t}" y="${82+(j-y0)*t}" width="${t}" height="${t}" fill="#ffc400" stroke="#7a5200" stroke-width=".8"/>`).join("");$("#guMiniT").textContent=`${miles(n*100)} ha`;
+ $("#guPie").innerHTML=aviso?`<b>${aviso}</b>`:[`Su petitorio: <b>${guCu(n)}, ${miles(n*100)}${NB}ha</b>. Pulse los cuadros del terreno para pedir más o soltar. Lo verde ya es de otra concesión.`,
+  `Su petitorio de <b>${miles(n*100)}${NB}ha</b> sale publicado con sus coordenadas: cualquiera puede ver qué se pide y dónde.`,
+  ch.length?`Usted pidió <b>${guCu(ch.length)} que ya ${ch.length===1?"es":"son"} de otra concesión</b> (en rojo): esa parte se respeta y queda fuera. Vuelva al paso 1 para cambiarlo.`:`Ninguno de sus cuadros pisa la concesión verde: <b>su área está libre</b>. Pruebe en el paso 1 qué pasa si la pisa.`,
+  li.length?`Su concesión: <b>${miles(li.length*100)}${NB}ha</b>${ch.length?`. Pidió ${miles(n*100)}, pero ${miles(ch.length*100)} ya eran de otro`:""}.`:`Todo lo que pidió ya era de otra concesión: <b>no queda área para darle un título</b>.`,
+  GU.per.size===4?`<b>Listo: con los cuatro permisos ya puede empezar a trabajar.</b>`:`Marque los permisos: lleva <b>${GU.per.size} de 4</b>. Todavía no puede trabajar.`,
+  `En morado, mineros inscritos en el REINFO: trabajan ahí, pero <b>eso no los hace dueños de la concesión</b>.`][p];
+ $("#guAtras").disabled=p===0;$("#guSigue").textContent=p===4?"¿Y el REINFO?":p===5?"Empezar de nuevo":"Siguiente";
+ $$("#guCaso li").forEach((l,i)=>{l.classList.toggle("ya",i<=Math.min(p,3));l.classList.toggle("aqui",i===p)})}
+function irGuia(p){GU.paso=(p+6)%6;pintarGuia()}
+function autoGuia(si){clearInterval(GU.t);GU.t=null;const b=$("#guAuto");b.setAttribute("aria-pressed",String(si));b.textContent=si?"Pausar":"Ver todo seguido";if(si)GU.t=setInterval(()=>{if(document.hidden)return;if(GU.paso===5){autoGuia(false);return}irGuia(GU.paso+1)},9000)}
+function iniGuia(){dibGuia();
+ $("#guPasos").innerHTML=GU_N.map((t,i)=>`<button type="button" role="tab" data-p="${i}"><i>${i<5?i+1:"?"}</i>${t}</button>`).join("");
+ const per=["Certificación ambiental","Visto bueno del Ministerio de Cultura","Acuerdo con el dueño del terreno, o servidumbre","Autorización para explorar o explotar"];
+ $("#guPan").innerHTML=[["Paso 1 de 5","¿Qué es un petitorio?",`<p>Es el <b>pedido</b> de una concesión minera. Quien lo presenta señala un área del mapa, por cuadros de 100 hectáreas, y la solicita para buscar o sacar minerales.</p><p>Se presenta ante el INGEMMET. Los pequeños productores y los mineros artesanales lo hacen ante su gobierno regional.</p><p><b>Pedir no es tener:</b> con un petitorio todavía no se puede trabajar.</p>`],
+  ["Paso 2 de 5","¿Por qué se publica?",`<p>Para que todos se enteren. El aviso sale una vez en el <b>Diario Oficial El Peruano</b> y otra en el diario de avisos judiciales de la capital del departamento. Los de Lima salen solo en el primero.</p><p>El solicitante tiene <b>30 días hábiles</b> para publicarlo desde que se lo notifican.</p><p class="ley">D. S. 020-2020-EM, artículos 31 y 33.</p>`],
+  ["Paso 3 de 5","¿Qué se revisa?",`<p>Que los requisitos estén completos y que el área esté <b>libre</b>. Si toca bosques o áreas naturales protegidas, también opinan el SERFOR o el SERNANP.</p><p>El titular de una concesión puede <b>oponerse</b> si el pedido pisa la suya, hasta antes de que salga el nuevo título. Por eso conviene mirar los avisos.</p><p class="ley">D. S. 020-2020-EM, artículos 111 y 112; guía del trámite del INGEMMET.</p>`],
+  ["Paso 4 de 5","¿Cuándo es una concesión?",`<p>Cuando se firma el <b>título</b>. Desde ahí su dueño tiene derecho sobre los minerales de esa área.</p><p>En los primeros 15 días de cada mes sale en el Diario Oficial El Peruano la lista de los títulos dados el mes anterior.</p><p class="ley">D. S. 020-2020-EM, artículos 37 y 38.</p>`],
+  ["Paso 5 de 5","¿Ya se puede trabajar?",`<p><b>Todavía no.</b> La concesión da derecho a los minerales, no al terreno de encima. Antes de empezar hacen falta, entre otros:</p><ul class="gu-lista">${per.map((q,i)=>`<li><button type="button" data-per="${i}" aria-pressed="false"><i>${ICO.check}</i>${q}</button></li>`).join("")}</ul><p class="ley">D. S. 020-2020-EM, artículo 37.</p>`],
+  ["Es otra cosa","¿Qué es el REINFO?",`<p>Es el <b>registro de los mineros pequeños y artesanales que se están formalizando</b>. No es un petitorio ni una concesión: muchos trabajan en un área cuyo título es de otra persona o empresa.</p>${DT.padron?`<p>Al ${fLarga(DT.padron.fecha)} había <b>${miles(DT.padron.vigentes)} inscripciones vigentes</b>.</p>`:""}<p><b>Está por cerrar.</b> La ley publicada el 18 de diciembre de 2026 lo termina el 31 de diciembre de 2026. Solo quienes sigan vigentes tendrán todo el 2027 para adecuarse.</p><p class="ley">Fuente: <a href="https://elperuano.pe/noticia/311418-presidenta-fujimori-promulga-autografa-de-ley-de-la-pequena-mineria-y-mineria-artesal" target="_blank" rel="noopener">Diario Oficial El Peruano, 18 de diciembre de 2026</a>.</p>`]].map(([k,h,b],i)=>`<div role="tabpanel"><div class="kicker${i===5?" r":""}">${k}</div><h3>${h}</h3>${b}</div>`).join("");
+ const caja=$("#guCaja"),svg=$("#guEsc svg");
+ $("#guPasos").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b){autoGuia(false);irGuia(+b.dataset.p)}});
+ $("#guPasos").addEventListener("keydown",e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();autoGuia(false);irGuia(GU.paso+d);$$("#guPasos button")[GU.paso].focus()});
+ $("#guAtras").addEventListener("click",()=>{autoGuia(false);if(GU.paso)irGuia(GU.paso-1)});$("#guSigue").addEventListener("click",()=>{autoGuia(false);irGuia(GU.paso+1)});
+ $("#guAuto").addEventListener("click",()=>{const si=!GU.t;if(si&&GU.paso===5)irGuia(0);autoGuia(si)});
+ $("#guCel").addEventListener("click",e=>{const c=e.target.closest("[data-q]");if(c){autoGuia(false);GU.foco=c.dataset.q;guToca(c.dataset.q)}});
+ svg.addEventListener("keydown",e=>{if(GU.paso!==0)return;const d={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]}[e.key];if(d){e.preventDefault();const[i,j]=GU.foco.split(",").map(Number);GU.foco=`${Math.min(6,Math.max(0,i+d[0]))},${Math.min(5,Math.max(0,j+d[1]))}`;pintarGuia()}else if(e.key===" "||e.key==="Enter"){e.preventDefault();guToca(GU.foco)}});
+ ["focus","blur"].forEach(v=>svg.addEventListener(v,()=>pintarGuia()));
+ $("#guPan").addEventListener("click",e=>{const b=e.target.closest("[data-per]");if(!b)return;autoGuia(false);const k=b.dataset.per;GU.per.has(k)?GU.per.delete(k):GU.per.add(k);b.setAttribute("aria-pressed",String(GU.per.has(k)));pintarGuia()});
+ $("#guCaso").addEventListener("click",e=>{const b=e.target.closest("[data-gc]");if(!b||!GU.caso)return;autoGuia(false);if(b.dataset.gc==="ficha")abrirFicha("c:"+GU.caso.c.i);else{b.disabled=true;(GEO.p||Promise.resolve()).then(()=>{b.disabled=false;abrir3DFicha(C[GU.caso.c.i].g?C[GU.caso.c.i]:P[GU.caso.p.i])})}});
+ pintarGuia();const caso=()=>{casoGuia();pintarGuia()};RESTO.p&&!RESTO.listo?RESTO.p.then(caso):caso();
+ /* Avanza sola la primera vez que se ve entera, y se detiene apenas alguien la toca o pasa el puntero */
+ if(ANIMAR&&"IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!GU.visto){GU.visto=true;autoGuia(true)}else if(!es[0].isIntersecting&&GU.t)autoGuia(false)},{threshold:.55});io.observe(caja);["pointerdown","focusin"].forEach(v=>caja.addEventListener(v,e=>{GU.visto=true;if(!e.target.closest("#guAuto"))autoGuia(false)}));caja.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"&&GU.t)autoGuia(false)})}}
+/* El caso real: el último petitorio de una empresa que tiene en la página su aviso y su título, con todas sus fechas en orden */
+function casoGuia(){const L=C.filter(c=>c.pet&&c.pet.em===1&&c.fr&&c.pet.fp&&c.pet.fp<c.pet.f&&c.pet.f<c.fr&&c.fr<c.f&&c.pet.hn>=300&&!/ilegible/.test(c.pet.t||"")),d12=masDias(ULT,-364),R1=L.filter(c=>c.f>=d12),c=L.find(q=>q.c==="69-00046-25")||(R1.length?R1:L).sort((a,b)=>dias(a.pet.fp,a.f)-dias(b.pet.fp,b.f))[0],e=$("#guCaso");
+ if(!c){e.hidden=true;return}const p=c.pet;GU.caso={c,p};const d=(a,b)=>plural(dias(a,b),"día","días");
+ e.innerHTML=`<h4>Un caso real: ${esc(p.n)} <span>· ${esc(area(p))} en ${esc(lugarCorto(p))} · ${esc(titular(p))}</span></h4><ol class="gu-lin"><li><b>${fCorta(p.fp)}</b>Presentó su petitorio</li><li><b>${fCorta(p.f)}</b>Salió su aviso, ${d(p.fp,p.f)} después</li><li><b>${d(p.f,c.fr)}</b>Entre el aviso y el título</li><li><b>${fCorta(c.fr)}</b>Recibió su título. Salió en la lista el ${fCorta(c.f)}</li></ol><div class="gu-cacc"><button class="btn sec chico" type="button" data-gc="ficha">Ver su ficha y sus avisos</button><button class="btn sec chico" type="button" data-gc="3d">Ver su área en 3D</button></div>`}
+/* Movimiento de la página: barra de avance, departamentos que se encienden uno a uno y tarjetas que se inclinan con el puntero */
+function iniMovimiento(){const a=$("#avance");let pend=false;const av=()=>{pend=false;const h=document.documentElement.scrollHeight-innerHeight;a.style.transform=`scaleX(${h>40?Math.min(1,scrollY/h):0})`};addEventListener("scroll",()=>{if(!pend){pend=true;requestAnimationFrame(av)}},{passive:true});
+ if(!ANIMAR)return;
+ const d12=masDias(ULT,-364),c=new Map();P.forEach(p=>{if(p.f>=d12)p.dk.forEach(k=>c.set(k,(c.get(k)||0)+1))});const L=[...c].sort((x,y)=>y[1]-x[1]).slice(0,12),m=$("#mapaHero"),t=$("#heroLuz");let i=-1,quieto=false;m.addEventListener("pointerenter",()=>{quieto=true;m.querySelectorAll(".luz").forEach(x=>x.classList.remove("luz"));t.classList.add("sale")});m.addEventListener("pointerleave",()=>quieto=false);
+ const paso=()=>{if(quieto||document.hidden||VISTA!=="inicio"||scrollY>700||!L.length)return;i=(i+1)%L.length;m.querySelectorAll(".luz").forEach(x=>x.classList.remove("luz"));const q=m.querySelector(`.depo[data-i="${L[i][0]}"]`);if(q)q.classList.add("luz");t.classList.add("sale");setTimeout(()=>{if(quieto)return;t.innerHTML=`<b>${esc(depNom(L[i][0]))}</b>${plural(L[i][1],"petitorio","petitorios")} en doce meses`;t.classList.remove("sale")},300)};setTimeout(paso,1200);setInterval(paso,3200);
+ if(matchMedia("(hover:hover)").matches)$$("#cifrasInicio .cifra,.puertas a").forEach(e=>{e.addEventListener("pointermove",v=>{const r=e.getBoundingClientRect(),x=(v.clientX-r.left)/r.width-.5,y=(v.clientY-r.top)/r.height-.5;e.style.transition="transform .08s";e.style.transform=`perspective(700px) rotateX(${(-y*7).toFixed(2)}deg) rotateY(${(x*7).toFixed(2)}deg) translateY(-3px)`});e.addEventListener("pointerleave",()=>{e.style.transition="transform .35s";e.style.transform=""})})}
 /* ====================================================================== INFOGRAFÍAS */
 const INF={tema:"pais",dep:0,emp:"",per:"12m",fmt:"v",listo:false};
 const TEMAS=[["pais","El panorama del Perú","Cuántos petitorios hay, dónde están y quién los pide."],
